@@ -67,7 +67,7 @@ reading.doc.getElementById('main-content').getBoundingClientRect=()=>({top:420})
 Object.defineProperty(reading.window,'scrollY',{value:250});
 let scroll;reading.window.scrollTo=value=>{scroll=value;};
 await reading.window.switchTab('tab-tst');
-assert.equal(scroll.top,488,'Switching aligns the reading area below the measured sticky controls');
+assert.equal(scroll.top,588,'Switching aligns the reading area below the measured sticky controls');
 assert.equal(scroll.behavior,'smooth');
 reading.window.matchMedia=()=>({matches:true});
 await reading.window.switchTab('tab-vmo');

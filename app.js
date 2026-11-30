@@ -23,10 +23,11 @@
   let focusBeforeToc = null;
 
   function syncStickyOffset() {
-    const navHeight = qs('.nav-tabs-wrapper')?.getBoundingClientRect().height || 0;
-    const controlsHeight = qs('.controls-sticky')?.getBoundingClientRect().height || 0;
-    document.documentElement.style.setProperty('--nav-height', `${Math.ceil(navHeight)}px`);
-    document.documentElement.style.setProperty('--content-offset', `${Math.ceil(navHeight + controlsHeight + 12)}px`);
+    const controls = qs('.controls-sticky');
+    const controlsHidden = document.body.classList.contains('controls-hidden');
+    const controlsHeight = (!controlsHidden && controls) ? controls.getBoundingClientRect().height : 0;
+    document.documentElement.style.setProperty('--nav-height', '0px');
+    document.documentElement.style.setProperty('--content-offset', `${Math.ceil(controlsHeight + 12)}px`);
   }
   if (window.ResizeObserver) {
     const observer = new ResizeObserver(syncStickyOffset);
@@ -178,7 +179,8 @@
       const focusWasToggle = document.activeElement === moduleToggle;
       closeModuleNavigation(true);
       if (!compactNavigation.matches && focusWasToggle) moduleNavigation.querySelector('.tab-btn.active')?.focus();
-      syncStickyOffset();
+      document.body.classList.remove('controls-hidden');
+    syncStickyOffset();
     });
   }
 
@@ -378,6 +380,7 @@
       clearSearch();
     }
 
+    document.body.classList.remove('controls-hidden');
     syncStickyOffset();
     const readingRoot = qs('#main-content');
     const offset = parseFloat(document.documentElement.style.getPropertyValue('--content-offset')) || 0;
@@ -665,13 +668,53 @@
     localStorage.setItem('vmo-theme', d ? 'dark' : 'light');
   });
 
-  // 9. Nút Về đầu trang (Back to Top)
+  // 9. Nút Về đầu trang (Back to Top) & Tự động thu gọn thanh điều khiển khi cuộn đọc đề
   const top = qs('#backToTop');
+  const navWrapper = qs('.nav-tabs-wrapper');
+  const controlsSticky = qs('.controls-sticky');
+  const navQuickTopBtn = qs('#navQuickTopBtn');
+  let lastScrollY = window.scrollY || 0;
+
+  function setControlsHidden(hidden) {
+    const changed = document.body.classList.toggle('controls-hidden', hidden);
+    if (changed) syncStickyOffset();
+  }
+
   window.addEventListener('scroll', () => {
-    if (top) top.classList.toggle('visible', window.scrollY > 700);
+    const currentY = Math.max(0, window.scrollY || 0);
+    if (top) top.classList.toggle('visible', currentY > 700);
+
+    const navBottom = navWrapper ? navWrapper.getBoundingClientRect().bottom : 0;
+    const scrolledPastNav = currentY > 40 && navBottom <= 0;
+    document.body.classList.toggle('nav-scrolled-past', scrolledPastNav);
+
+    const delta = currentY - lastScrollY;
+    lastScrollY = currentY;
+
+    const keepVisible = !scrolledPastNav
+      || document.body.classList.contains('toc-open')
+      || document.body.classList.contains('trend-practice-open')
+      || (controlsSticky && controlsSticky.contains(document.activeElement))
+      || (moduleNavigation && !moduleNavigation.hidden && compactNavigation.matches);
+
+    if (keepVisible) {
+      setControlsHidden(false);
+    } else if (delta > 10) {
+      setControlsHidden(true);
+    } else if (delta < -10) {
+      setControlsHidden(false);
+    }
   }, { passive: true });
+
   top?.addEventListener('click', () => {
+    setControlsHidden(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  navQuickTopBtn?.addEventListener('click', () => {
+    setControlsHidden(false);
+    const navTop = navWrapper ? Math.max(0, (window.scrollY || 0) + navWrapper.getBoundingClientRect().top - 8) : 0;
+    window.scrollTo({ top: navTop, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
 
   // 10. IntersectionObserver để làm nổi bật mục lục khi cuộn
@@ -731,6 +774,7 @@
       if (module) { node.parentElement.hidden = !policy.moduleAllowed(user, module);node.parentElement.style.display = node.parentElement.hidden ? 'none' : ''; }
     });
     window.refreshModuleNavigation?.();
+    document.body.classList.remove('controls-hidden');
     syncStickyOffset();
   };
   window.addEventListener('langchange', () => window.refreshEducationAccess());
