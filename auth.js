@@ -78,6 +78,62 @@ const VMOAuth = (() => {
     } catch { return { success: false, message: 'Không thể kết nối máy chủ xác thực.' }; }
   }
 
+  async function register({ fullName = '', username = '', email = '', password = '', educationLevels, remember = true } = {}) {
+    const uClean = String(username || '').trim().toLowerCase();
+    if (!uClean || !password) {
+      return { success: false, message: 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!' };
+    }
+    try {
+      const response = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({
+          action: 'register',
+          fullName: String(fullName || '').trim(),
+          username: uClean,
+          email: String(email || '').trim().toLowerCase(),
+          password,
+          ...(Array.isArray(educationLevels) ? { educationLevels } : {})
+        })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        return { success: false, message: data.error || 'Đăng ký thất bại!' };
+      }
+      if (data.user) setSession(data.user, remember);
+      return { success: true, user: data.user, message: data.message };
+    } catch {
+      return { success: false, message: 'Không thể kết nối máy chủ xác thực.' };
+    }
+  }
+
+  function startOAuth(provider) {
+    const cleanProvider = String(provider || '').toLowerCase();
+    if (!['google', 'facebook'].includes(cleanProvider)) return;
+    window.location.href = `/api/auth?provider=${encodeURIComponent(cleanProvider)}`;
+  }
+
+  async function completeOAuthLogin(redirectUrl = 'index.html') {
+    try {
+      const response = await fetch('/api/auth', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'me' })
+      });
+      if (!response.ok) return false;
+      const data = await response.json();
+      if (!data.success || !data.user) return false;
+      clearSession();
+      setSession(data.user, true);
+      window.location.replace(redirectUrl);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async function getBootstrapStatus() {
     try {
       const response = await fetch('/api/auth', {
@@ -88,10 +144,10 @@ const VMOAuth = (() => {
       });
       const data = await response.json();
       return response.ok && data.success
-        ? { success: true, needsBootstrap: Boolean(data.needsBootstrap) }
-        : { success: false, needsBootstrap: false };
+        ? { success: true, needsBootstrap: Boolean(data.needsBootstrap), oauth: data.oauth || { google: false, facebook: false } }
+        : { success: false, needsBootstrap: false, oauth: { google: false, facebook: false } };
     } catch {
-      return { success: false, needsBootstrap: false };
+      return { success: false, needsBootstrap: false, oauth: { google: false, facebook: false } };
     }
   }
 
@@ -248,6 +304,9 @@ const VMOAuth = (() => {
     setSession,
     clearSession,
     login,
+    register,
+    startOAuth,
+    completeOAuthLogin,
     getBootstrapStatus,
     bootstrapAdmin,
     listUsers,

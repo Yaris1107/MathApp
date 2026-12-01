@@ -22,7 +22,6 @@
       'statArchive': 'Archived DN-QN Exams',
 
       // 2. Navigation Tabs
-      'tabPrimary': '🌱 Primary School',
       'tabAdmissionMaterials': '📚 Grade-10 math knowledge system',
       'tabAdmission': '🎓 Specialized grade-10 admissions',
       'tabDanang': '📚 VMO Topic Materials',
@@ -371,7 +370,6 @@
     const heroSlogan = document.querySelector('.hero-slogan');
     if (heroSlogan) setNodeText(heroSlogan, 'Hiểu sâu bản chất · Rèn tư duy sắc bén · Vững bước đến kỳ thi lớn.', UI_TRANSLATIONS.en.heroSlogan, isEn);
     const statLabels = {
-      primary: ['🌱 Tiểu học', '🌱 Primary school'],
       admission: ['🎓 Đề thi vào lớp 10 chuyên', '🎓 Grade-10 specialized exams'],
       danang: ['📚 Tài liệu chuyên đề VMO', '📚 VMO topic materials'],
       topics: ['🏷️ Đề theo chuyên đề', '🏷️ Problems by topic'],
@@ -413,7 +411,6 @@
 
     // 3. Thanh Tab Navigation (Định vị chính xác theo ID và hành vi onclick, không dùng chỉ mục mảng)
     const tabMap = [
-      ['tab-btn-primary', '🌱 Tiểu học', UI_TRANSLATIONS.en.tabPrimary],
       ['tab-btn-admission-materials', '📚 Hệ thống kiến thức 10 chuyên', UI_TRANSLATIONS.en.tabAdmissionMaterials],
       ['tab-btn-admission', '🎓 Đề thi vào lớp 10 chuyên', UI_TRANSLATIONS.en.tabAdmission],
       ['tab-btn-danang', '📚 Tài liệu chuyên đề VMO', UI_TRANSLATIONS.en.tabDanang],
@@ -593,12 +590,6 @@
 
     const mockP = document.querySelector('#tab-mock .section-header-box p');
     if (mockP) setNodeText(mockP, 'Đầy đủ 2 bộ đề thi thử 2 ngày chuẩn cấu trúc VMO (tổng cộng 4 buổi thi 180 phút), cấu trúc bám sát Sở GD&ĐT Đà Nẵng: Ngày 1 (4 câu × 5 điểm), Ngày 2 (3 câu 7-6-7 điểm). Mỗi bài tập đều tích hợp AI Hướng dẫn giải, lời giải chi tiết và barem điểm từng bước.', 'Complete 2 sets of standard 2-day VMO mock exams (4 exam sessions of 180 minutes each), strictly matching Da Nang DOET exam specifications: Day 1 (4 problems × 5 points), Day 2 (3 problems 7-6-7 points). Each problem includes AI Solution Guide, detailed solutions, and step-by-step scoring rubrics.', isEn);
-
-    // Primary tab
-    const primaryTitle = document.querySelector('#tab-primary [data-level-title="primary"]');
-    if (primaryTitle) setNodeText(primaryTitle, 'Tiểu học', 'Primary School', isEn);
-    const primaryEmpty = document.querySelector('#tab-primary [data-level-empty]');
-    if (primaryEmpty) setNodeText(primaryEmpty, 'Kho học liệu của cấp học này đang được xây dựng. Bạn có thể sử dụng Hỗ trợ giải toán.', 'Learning materials for this level are under construction. You can use Math Problem Support.', isEn);
 
     // Books tab
     const booksH2 = document.querySelector('#tab-books .book-dashboard h2');

@@ -23,13 +23,11 @@
   let focusBeforeToc = null;
 
   const HERO_LEVEL_CHIPS = {
-    primary: ['primary', 'support'],
     lower_secondary: ['admission', 'support'],
     upper_secondary: ['mock', 'support', 'tst', 'vmo', 'olympic', 'regional', 'olympic30', 'duyenhai'],
     university: ['university-materials', 'books', 'university', 'support']
   };
   const HERO_CHIP_META = {
-    primary: { module: 'primary', vi: '🌱 Tiểu học', en: '🌱 Primary school', unitVi: 'đề', unitEn: 'exams' },
     admission: { module: 'admission', vi: '🎓 Đề thi vào lớp 10 chuyên', en: '🎓 Grade-10 specialized exams', unitVi: 'đề', unitEn: 'exams' },
     mock: { module: 'mock', vi: '🎯 Bộ đề thi thử VMO', en: '🎯 VMO practice exams', unitVi: 'đề', unitEn: 'exams' },
     support: { module: 'support', vi: '🧩 Hỗ trợ giải toán', en: '🧩 Problem-solving support', unitVi: 'bài toán', unitEn: 'problems' },
@@ -120,44 +118,44 @@
     if (compactNavigation.matches && restoreFocus && focusWasInside) moduleToggle.focus();
   }
 
-  const levelNames={primary:['Tiểu học','Primary school'],lower_secondary:['Trung học cơ sở','Lower secondary'],upper_secondary:['Trung học phổ thông','Upper secondary'],university:['Đại học','University']};
-  let navigationLevel='upper_secondary';
-  const lastLevelModule=new Map();
-  function syncLevelNavigation(){
-    const policy=window.MathAppEducation,user=window.VMOAuth?.getSession?.(),en=window.currentLang==='en';
-    const grants=policy?policy.assigned(user):Object.keys(levelNames);
-    const active=moduleNavigation?.querySelector('.tab-btn.active:not([hidden])');
-    const activeLevel=active?.closest('[data-navigation-level]')?.dataset.navigationLevel;
-    if(activeLevel){navigationLevel=activeLevel;lastLevelModule.set(activeLevel,active.id);}
-    if(!grants.includes(navigationLevel))navigationLevel=grants[0]||'';
-    qsa('[data-navigation-level]').forEach(group=>{group.hidden=group.dataset.navigationLevel!==navigationLevel||![...group.querySelectorAll('.tab-btn')].some(b=>!b.hidden);group.setAttribute('aria-label',levelNames[group.dataset.navigationLevel][en?1:0]);});
-    qsa('.education-level-button').forEach(button=>{const level=button.dataset.educationLevel;button.hidden=!grants.includes(level);button.setAttribute('aria-pressed',String(level===navigationLevel));button.textContent=levelNames[level][en?1:0];});
-    const select=qs('#educationLevelSelect');
-    if(select){select.setAttribute('aria-label',en?'Education level':'Cấp học');[...select.options].forEach(o=>{o.hidden=!grants.includes(o.value);o.disabled=o.hidden;o.textContent=levelNames[o.value][en?1:0];});select.value=navigationLevel;select.disabled=!grants.length;}
-    qs('.education-level-bar')?.setAttribute('aria-label',en?'Education level':'Cấp học');
-    const summary=qs('#educationAccessSummary');if(summary)summary.classList.toggle('levels-assigned',!!grants.length);
+  const levelNames = { lower_secondary: ['Trung học cơ sở', 'Lower secondary'], upper_secondary: ['Trung học phổ thông', 'Upper secondary'], university: ['Đại học', 'University'] };
+  let navigationLevel = 'upper_secondary';
+  const lastLevelModule = new Map();
+  function syncLevelNavigation() {
+    const policy = window.MathAppEducation, user = window.VMOAuth?.getSession?.(), en = window.currentLang === 'en';
+    const grants = policy ? policy.assigned(user) : Object.keys(levelNames);
+    const active = moduleNavigation?.querySelector('.tab-btn.active:not([hidden])');
+    const activeLevel = active?.closest('[data-navigation-level]')?.dataset.navigationLevel;
+    if (activeLevel) { navigationLevel = activeLevel; lastLevelModule.set(activeLevel, active.id); }
+    if (!grants.includes(navigationLevel)) navigationLevel = grants[0] || '';
+    qsa('[data-navigation-level]').forEach(group => { group.hidden = group.dataset.navigationLevel !== navigationLevel || ![...group.querySelectorAll('.tab-btn')].some(b => !b.hidden); group.setAttribute('aria-label', levelNames[group.dataset.navigationLevel][en ? 1 : 0]); });
+    qsa('.education-level-button').forEach(button => { const level = button.dataset.educationLevel; button.hidden = !grants.includes(level); button.setAttribute('aria-pressed', String(level === navigationLevel)); button.textContent = levelNames[level][en ? 1 : 0]; });
+    const select = qs('#educationLevelSelect');
+    if (select) { select.setAttribute('aria-label', en ? 'Education level' : 'Cấp học');[...select.options].forEach(o => { o.hidden = !grants.includes(o.value); o.disabled = o.hidden; o.textContent = levelNames[o.value][en ? 1 : 0]; }); select.value = navigationLevel; select.disabled = !grants.length; }
+    qs('.education-level-bar')?.setAttribute('aria-label', en ? 'Education level' : 'Cấp học');
+    const summary = qs('#educationAccessSummary'); if (summary) summary.classList.toggle('levels-assigned', !!grants.length);
     renderHeroStatsForLevel(navigationLevel);
   }
-  window.chooseEducationLevel=async level=>{
-    const control=qs(`.education-level-button[data-education-level="${level}"]`);
-    if(!control||control.hidden)return;
-    const group=qs(`[data-navigation-level="${level}"]`);
-    const remembered=qs('#'+(lastLevelModule.get(level)||'missing-module'));
-    const next=remembered&&!remembered.hidden?remembered:group?.querySelector('.tab-btn:not([hidden])');
-    if(next)await window.switchTab(next.id.replace('tab-btn-','tab-'),next);
+  window.chooseEducationLevel = async level => {
+    const control = qs(`.education-level-button[data-education-level="${level}"]`);
+    if (!control || control.hidden) return;
+    const group = qs(`[data-navigation-level="${level}"]`);
+    const remembered = qs('#' + (lastLevelModule.get(level) || 'missing-module'));
+    const next = remembered && !remembered.hidden ? remembered : group?.querySelector('.tab-btn:not([hidden])');
+    if (next) await window.switchTab(next.id.replace('tab-btn-', 'tab-'), next);
   };
-  qsa('.education-level-button').forEach(button=>{
-    button.addEventListener('click',()=>window.chooseEducationLevel(button.dataset.educationLevel));
-    button.addEventListener('keydown',event=>{
-      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-      const buttons=qsa('.education-level-button:not([hidden])');const i=buttons.indexOf(button);
-      const next=event.key==='Home'?buttons[0]:event.key==='End'?buttons.at(-1):buttons[(i+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length];
-      event.preventDefault();next?.focus();next?.click();
+  qsa('.education-level-button').forEach(button => {
+    button.addEventListener('click', () => window.chooseEducationLevel(button.dataset.educationLevel));
+    button.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      const buttons = qsa('.education-level-button:not([hidden])'); const i = buttons.indexOf(button);
+      const next = event.key === 'Home' ? buttons[0] : event.key === 'End' ? buttons.at(-1) : buttons[(i + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length];
+      event.preventDefault(); next?.focus(); next?.click();
     });
   });
-  qs('#educationLevelSelect')?.addEventListener('change',event=>window.chooseEducationLevel(event.target.value));
+  qs('#educationLevelSelect')?.addEventListener('change', event => window.chooseEducationLevel(event.target.value));
 
-  window.refreshModuleNavigation = function() {
+  window.refreshModuleNavigation = function () {
     if (!moduleNavigation) return;
     const active = moduleNavigation.querySelector('.tab-btn.active');
     moduleNavigation.querySelectorAll('.tab-btn').forEach(button => {
@@ -205,7 +203,7 @@
       closeModuleNavigation(true);
       if (!compactNavigation.matches && focusWasToggle) moduleNavigation.querySelector('.tab-btn.active')?.focus();
       document.body.classList.remove('controls-hidden');
-    syncStickyOffset();
+      syncStickyOffset();
     });
   }
 
@@ -310,7 +308,7 @@
   }
 
   let catalogStatsVersion = 0;
-  window.refreshVMOCatalogStats = async function() {
+  window.refreshVMOCatalogStats = async function () {
     const version = ++catalogStatsVersion;
     const stats = staticCatalogStats();
     const apply = () => {
@@ -329,7 +327,6 @@
         duyenhai: formatCount(stats.examCounts?.['duyen-hai-bac']),
         admission: formatCount(stats.examCounts?.['specialized-admission']),
         university: formatCount(stats.examCounts?.university),
-        primary: formatCount(stats.examCounts?.primary),
         'university-materials': formatCount(stats.universityMaterialsCount ?? 10),
         books: formatCount(stats.booksCount ?? 1),
         mockSets: formatCount(mock.sets)
@@ -338,7 +335,7 @@
 
     // A dash means unavailable/loading; zero is reserved for a successful count.
     qs('.hero-stats')?.setAttribute('aria-busy', 'true');
-    const databaseKeys = ['mock', 'support', 'tst', 'vmo', 'olympic', 'regional', 'olympic30', 'duyenhai', 'admission', 'university', 'primary', 'university-materials', 'books', 'mockSets', 'examples'];
+    const databaseKeys = ['mock', 'support', 'tst', 'vmo', 'olympic', 'regional', 'olympic30', 'duyenhai', 'admission', 'university', 'university-materials', 'books', 'mockSets', 'examples'];
     renderCatalogStats(Object.fromEntries(databaseKeys.map(key => [key, '—'])));
     renderCatalogStats({ chapters: formatCount(stats.chapters), theory: formatCount(stats.theory) });
     if (!window.VMODataService?.getHomeStats) { qs('.hero-stats')?.setAttribute('aria-busy', 'false'); return; }
@@ -395,12 +392,12 @@
   // Khởi động MathJax typeset an toàn
   function typeset(el) {
     if (el && window.renderMathInContainer) {
-      window.renderMathInContainer(el).catch(() => {});
+      window.renderMathInContainer(el).catch(() => { });
       return;
     }
     if (window.MathJax && window.MathJax.typesetPromise) {
       const target = el || qs('.tab-pane.active');
-      if (target) MathJax.typesetPromise([target]).catch(() => {});
+      if (target) MathJax.typesetPromise([target]).catch(() => { });
     }
   }
 
@@ -431,7 +428,7 @@
     const isCoach = tabId === 'tab-coach';
     if (qs('#sidebar-support')) qs('#sidebar-support').style.display = isSupport ? 'block' : 'none';
     const isBooks = tabId === 'tab-books';
-    if(qs('#sidebar-books'))qs('#sidebar-books').style.display=isBooks?'block':'none';
+    if (qs('#sidebar-books')) qs('#sidebar-books').style.display = isBooks ? 'block' : 'none';
     const isUniversityMaterials = tabId === 'tab-university-materials';
     if (qs('#sidebar-university-materials')) qs('#sidebar-university-materials').style.display = isUniversityMaterials ? 'block' : 'none';
     const isUniversity = tabId === 'tab-university';
@@ -530,7 +527,7 @@
     }
 
     if (!open) {
-      if (window.renderMathInContainer) window.renderMathInContainer(content, true).catch(() => {});
+      if (window.renderMathInContainer) window.renderMathInContainer(content, true).catch(() => { });
       else typeset(content);
     }
   };
@@ -561,15 +558,15 @@
     };
     const fallback = () => {
       const area = document.createElement('textarea');
-      area.value = text;area.style.cssText = 'position:fixed;left:-9999px';
-      document.body.appendChild(area);area.select();
+      area.value = text; area.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(area); area.select();
       let ok = false;
       try { ok = document.execCommand?.('copy') === true; } catch { /* browser denies clipboard */ }
-      area.remove();btn.focus();
+      area.remove(); btn.focus();
       if (ok) success();
       else window.prompt(isEn ? 'Copy problem text:' : 'Sao chép nội dung bài toán:', text);
     };
-    if (!navigator.clipboard?.writeText) { fallback();return; }
+    if (!navigator.clipboard?.writeText) { fallback(); return; }
     navigator.clipboard.writeText(text).then(success, fallback);
   };
 
@@ -636,7 +633,7 @@
     clearTimeout(catalogSearchTimer);
     const version = ++catalogSearchVersion;
     const raw = search ? search.value.trim() : '';
-    if (qs('.tab-pane.active')?.id === 'tab-university-materials') { const input=qs('#universityMaterialsSearch');if(input){input.value=raw;input.dispatchEvent(new Event('input'));}return; }
+    if (qs('.tab-pane.active')?.id === 'tab-university-materials') { const input = qs('#universityMaterialsSearch'); if (input) { input.value = raw; input.dispatchEvent(new Event('input')); } return; }
     if (!raw) {
       clearSearch();
       return;
@@ -684,7 +681,7 @@
     const filter = qs(`#${id.slice(4)}FilterPills .pill.active`)?.dataset.filter || 'ALL';
     return filter === 'ALL' || card.dataset.filter === filter;
   }
-  window.refreshGradeCatalogFilter = function(id) {
+  window.refreshGradeCatalogFilter = function (id) {
     qsa(`#${id} .exam-card`).forEach(card => card.classList.toggle('hidden-by-search', !gradeMatches(card)));
   };
 
@@ -742,7 +739,7 @@
     if (allShown) typeset(qs('#book-content'));
   });
 
-  window.printVMODocument = async function() {
+  window.printVMODocument = async function () {
     try {
       const mockPane = await ensureTabContent('tab-mock');
       window.reinitAIGuide?.(mockPane);
@@ -832,7 +829,7 @@
 
     qsa('#book-content h1[id], #book-content h2[id]').forEach(h => obs.observe(h));
   }
-  window.refreshEducationAccess = function() {
+  window.refreshEducationAccess = function () {
     const policy = window.MathAppEducation;
     if (!policy) return;
     const user = window.VMOAuth?.getSession?.();
@@ -842,7 +839,7 @@
       button.hidden = !allowed;
       button.style.display = allowed ? '' : 'none';
       const pane = qs('#' + button.id.replace('tab-btn-', 'tab-'));
-      if (pane && !allowed) { pane.classList.remove('active');pane.hidden = true; }
+      if (pane && !allowed) { pane.classList.remove('active'); pane.hidden = true; }
       else if (pane) pane.hidden = false;
       if (!allowed) button.classList.remove('active');
     });
@@ -852,8 +849,8 @@
     if (summary) summary.textContent = grants.length
       ? (isEn ? 'Your levels: ' : 'Cấp học được truy cập: ') + grants.map(level => policy.labels[level][isEn ? 1 : 0]).join(' · ')
       : (isEn ? 'Awaiting education level assignment by Admin.' : 'Đang chờ Admin phân cấp học cho tài khoản.');
-    for (const [key, icon] of [['primary', '🌱'], ['university', '🎓']]) {
-      const button = qs('#tab-btn-' + key);if (button) button.textContent = icon + ' ' + policy.labels[key][isEn ? 1 : 0];
+    for (const [key, icon] of [['university', '🎓']]) {
+      const button = qs('#tab-btn-' + key); if (button) button.textContent = icon + ' ' + policy.labels[key][isEn ? 1 : 0];
     }
     qsa('[data-level-title]').forEach(node => { node.textContent = policy.labels[node.dataset.levelTitle][isEn ? 1 : 0]; });
     qsa('[data-level-empty]').forEach(node => { node.textContent = isEn ? 'Learning materials for this level are being prepared. You can use Math support.' : 'Kho học liệu của cấp học này đang được xây dựng. Bạn có thể sử dụng Hỗ trợ giải toán.'; });
@@ -866,11 +863,11 @@
       qsa('.tab-pane').forEach(pane => pane.classList.remove('active'));
       qs('#tab-pending')?.classList.add('active');
       qsa('#mainSidebar > div').forEach(node => { node.style.display = 'none'; });
-      const activeLabel = qs('#activeModuleLabel');if (activeLabel) activeLabel.textContent = isEn ? 'Awaiting level assignment' : 'Chờ phân cấp học';
+      const activeLabel = qs('#activeModuleLabel'); if (activeLabel) activeLabel.textContent = isEn ? 'Awaiting level assignment' : 'Chờ phân cấp học';
     }
     qsa('.hero-stats [data-catalog-stat]').forEach(node => {
       const key = node.dataset.catalogStat;
-      const module = { support: 'support', mock: 'mock', mockSets: 'mock', tst: 'tst', vmo: 'vmo', olympic: 'olympic', regional: 'history', olympic30: 'olympic30', duyenhai: 'duyenhai', admission: 'admission', primary: 'primary', university: 'university', 'university-materials': 'university-materials', books: 'books' }[key];
+      const module = { support: 'support', mock: 'mock', mockSets: 'mock', tst: 'tst', vmo: 'vmo', olympic: 'olympic', regional: 'history', olympic30: 'olympic30', duyenhai: 'duyenhai', admission: 'admission', university: 'university', 'university-materials': 'university-materials', books: 'books' }[key];
       const chip = node.closest('.stat-chip') || node.parentElement;
       if (module && chip) { chip.hidden = !policy.moduleAllowed(user, module); chip.style.display = chip.hidden ? 'none' : ''; }
     });

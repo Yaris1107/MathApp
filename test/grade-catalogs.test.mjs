@@ -130,7 +130,7 @@ role='student';educationLevels=['university'];
 let courseSummary=await call(null,{resource:'exam_catalog',category:'university',courseId:'mth-141',view:'summary'});
 assert.equal(courseSummary.code,200);assert.equal(courseSummary.body.items.length,1);assert.equal(courseSummary.body.items[0].courseCode,'MTH 141');
 assert.equal((await call(null,{resource:'exam_catalog',category:'university',courseId:'fake',view:'summary'})).code,400);
-for(const grants of [['upper_secondary'],['lower_secondary'],['primary']]){
+for(const grants of [['upper_secondary'],['lower_secondary']]){
  educationLevels=grants;
  assert.equal((await call(null,{resource:'exam_catalog',category:'university',view:'summary'})).body.items.length,0,'Other levels cannot read university exams');
 }

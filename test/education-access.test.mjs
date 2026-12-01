@@ -15,7 +15,7 @@ const teacher={...lower,sub:'teacher-id',username:'teacher',role:'teacher'};
 assert.deepEqual(assigned({role:'student'}),['lower_secondary','upper_secondary'],'Existing accounts retain current catalog');
 assert.deepEqual(assigned(member([])),[]);
 assert.equal(valid(['lower_secondary','upper_secondary']),true);
-for(const value of [null,'upper_secondary',['fake'],['primary','primary']])assert.equal(valid(value),false);
+for(const value of [null,'upper_secondary',['fake'],['lower_secondary','lower_secondary']])assert.equal(valid(value),false);
 for(const [user,admission,vmo] of [[lower,true,false],[upper,false,true],[both,true,true],[teacher,true,false],[admin,true,true]]){
  assert.equal(moduleAllowed(user,'admission'),admission);assert.equal(moduleAllowed(user,'mock'),vmo);
  assert.equal(moduleAllowed(user,'danang'),vmo);assert.equal(moduleAllowed(user,'support'),true);
@@ -28,7 +28,7 @@ const unverifiedSolution={contentKey:'q1',referenceSolution:'pending answer',ref
 assert.equal(hideUnverifiedReferenceSolution(unverifiedSolution,lower).referenceSolution,undefined,'Unverified answers stay hidden from students');
 assert.equal(hideUnverifiedReferenceSolution(unverifiedSolution,teacher).referenceSolution,'pending answer','Teachers can review unverified answers');
 assert.equal(hideUnverifiedReferenceSolution({...unverifiedSolution,referenceSolutionVerified:true},lower).referenceSolution,'pending answer','Verified answers remain visible');
-assert.equal(contentAllowed(member(['primary']),{educationLevel:'primary'}),true);
+assert.equal(contentAllowed(member(['university']),{educationLevel:'university'}),true);
 assert.equal(contentAllowed(lower,{educationLevel:'university',sourceGroup:'specialized_admission'}),false);
 function match(row,query={}) {
  return Object.entries(query).every(([key,v])=>{
@@ -56,7 +56,7 @@ const db={collection(name){if(!records.has(name))records.set(name,[]);const rows
  async updateOne(query,update){const row=rows.find(row=>match(row,query));if(row)Object.assign(row,update.$set);return{matchedCount:row?1:0};},
  async deleteOne(query){const i=rows.findIndex(row=>match(row,query));if(i>=0)rows.splice(i,1);return{deletedCount:i>=0?1:0};}
  };}};
-for(const [user,count] of [[lower,1],[upper,1],[both,2],[member(['primary']),0],[member(['university']),0],[member([]),0]]){
+for(const [user,count] of [[lower,1],[upper,1],[both,2],[member(['university']),0],[member([]),0]]){
  const scoped=educationDb(db,user);assert.equal((await scoped.collection('exams').find({}).toArray()).length,count);
  assert.equal(await scoped.collection('exams').countDocuments({}),count);
  assert.equal((await scoped.collection('exams').aggregate([{$match:{status:'published'}}]).toArray()).length,count);
@@ -76,7 +76,7 @@ let session=lower;
 function route(path,deps){const code=read(path).replace(/^import[\s\S]*?;\n/gm,'').replace('export default async function','async function').replaceAll('export function','function').replaceAll('export const','const');return new Function(...Object.keys(deps),code+';return handler;')(...Object.values(deps));}
 const auth=route('api/auth.js',{getDb:async()=>db,getSession:()=>session,assigned,valid,recordActivity:async()=>{}});
 async function assign(user,educationLevels){session=user;const res=response();await auth({method:'POST',body:{action:'update_education_levels',targetUsername:'member',educationLevels}},res);return res;}
-for(const user of [lower,teacher])assert.equal((await assign(user,['primary'])).code,403);
+for(const user of [lower,teacher])assert.equal((await assign(user,['university'])).code,403);
 assert.equal((await assign(admin,['lower_secondary','upper_secondary'])).code,200);
 assert.deepEqual(records.get('users')[0].educationLevels,['lower_secondary','upper_secondary']);
 assert.equal((await assign(admin,['bogus'])).code,400);
@@ -91,12 +91,12 @@ const forbidden=response();await data({method:'POST',body:{action:'submit_soluti
 const trends=route('api/ai-exam-trends.js',{getSession:()=>session,prepare:()=>{},allows});
 const trendRes=response();await trends({method:'POST',body:{}},trendRes);assert.equal(trendRes.code,403,'No THPT trend evidence for a THCS account');
 const html=read('index.html');
-for(const user of [lower,member(['primary']),member(['university']),member([])])assert.ok(!filterAppShell(html,user).includes('id="book-content"'),'THPT book is removed from server HTML, not just hidden');
+for(const user of [lower,member(['university']),member([])])assert.ok(!filterAppShell(html,user).includes('id="book-content"'),'THPT book is removed from server HTML, not just hidden');
 assert.ok(filterAppShell(html,upper).includes('id="book-content"'));
 let res=response();await serveEducationPage({query:{resource:'app_shell'}},res,null);assert.equal(res.code,302);assert.equal(res.headers.Location,'/login.html');
 res=response();await serveEducationPage({query:{resource:'protected_asset',file:'On_luyen_VMO_Da_Nang_2026_2027.pdf'}},res,lower);assert.equal(res.code,403);
 res=response();await serveEducationPage({query:{resource:'protected_asset',file:'../index.html'}},res,upper);assert.equal(res.code,404);
-for(const user of [lower,upper,both,member(['primary']),member(['university']),member([]),admin]){
+for(const user of [lower,upper,both,member(['university']),member([]),admin]){
  const dom=new JSDOM(filterAppShell(html,user),{url:'https://example.test/',runScripts:'outside-only'});const {window}=dom;
  window.VMOAuth={getSession:()=>user};window.scrollTo=()=>{};window.matchMedia=()=>({matches:false,addEventListener(){}});
  window.eval(read('education_access.js'));window.eval(read('app.js'));await new Promise(resolve=>window.setTimeout(resolve,0));

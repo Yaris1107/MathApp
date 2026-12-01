@@ -160,12 +160,6 @@ assert.deepEqual(
 );
 assert.equal(builtDom.window.document.querySelector('.hero-stats [data-catalog-stat="university-materials"]').textContent, '10');
 assert.equal(builtDom.window.document.querySelector('.hero-stats [data-catalog-stat="university"]').textContent, '12');
-await builtDom.window.chooseEducationLevel('primary');
-assert.deepEqual(
-  [...builtDom.window.document.querySelectorAll('.hero-stats [data-catalog-stat]')].map(n => n.dataset.catalogStat),
-  ['primary', 'support']
-);
-assert.equal(builtDom.window.document.querySelector('.hero-stats [data-catalog-stat="primary"]').textContent, '04');
 await builtDom.window.chooseEducationLevel('upper_secondary');
 assert.equal(builtDom.window.document.querySelectorAll('.hero-stats .stat-chip').length, 8);
 builtDom.window.close();

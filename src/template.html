@@ -191,23 +191,17 @@ try { if (localStorage.getItem('vmo-theme') !== 'light') document.body.classList
   <div class="nav-tabs-container module-navigation-shell">
     <div class="education-level-bar" role="group" aria-label="Cấp học">
       <div class="education-level-buttons">
-        <button type="button" class="education-level-button" data-education-level="primary" aria-pressed="false">Tiểu học</button>
         <button type="button" class="education-level-button" data-education-level="lower_secondary" aria-pressed="false">Trung học cơ sở</button>
         <button type="button" class="education-level-button" data-education-level="upper_secondary" aria-pressed="true">Trung học phổ thông</button>
         <button type="button" class="education-level-button" data-education-level="university" aria-pressed="false">Đại học</button>
       </div>
-      <select id="educationLevelSelect" aria-label="Cấp học"><option value="primary">Tiểu học</option><option value="lower_secondary">Trung học cơ sở</option><option value="upper_secondary" selected>Trung học phổ thông</option><option value="university">Đại học</option></select>
+      <select id="educationLevelSelect" aria-label="Cấp học"><option value="lower_secondary">Trung học cơ sở</option><option value="upper_secondary" selected>Trung học phổ thông</option><option value="university">Đại học</option></select>
     </div>
     <button id="moduleNavigationToggle" class="module-navigation-toggle" type="button" aria-controls="moduleNavigation" aria-expanded="false">
       <span class="module-navigation-summary"><span class="module-navigation-caption" id="moduleNavigationCaption">Đang xem</span><span id="activeModuleLabel">📚 Tài liệu chuyên đề VMO</span></span>
       <span class="module-navigation-action"><span id="moduleNavigationAction">Chọn mục</span><span class="module-navigation-chevron" aria-hidden="true">⌄</span></span>
     </button>
     <nav class="nav-tabs module-navigation" id="moduleNavigation" aria-label="Nội dung theo cấp học">
-      <div class="navigation-group" data-navigation-level="primary" role="group" aria-label="Tiểu học" hidden>
-        <div class="navigation-group-items">
-          <button class="tab-btn" id="tab-btn-primary" type="button" onclick="switchTab('tab-primary',this)">🌱 Tiểu học</button>
-        </div>
-      </div>
       <div class="navigation-group" data-navigation-level="lower_secondary" role="group" aria-label="Trung học cơ sở" hidden>
         <div class="navigation-group-items">
           <button class="tab-btn" id="tab-btn-admission-materials" type="button" onclick="switchTab('tab-admission-materials',this)">📚 Hệ thống kiến thức 10 chuyên</button>
@@ -341,7 +335,6 @@ try { if (localStorage.getItem('vmo-theme') !== 'light') document.body.classList
     <!-- INJECT:SIDEBAR_HISTORY -->
   </aside>
   <main>
-    <div class="tab-pane" id="tab-primary"><section class="feed-container"><h2 data-level-title="primary">Tiểu học</h2><p data-level-empty>Kho học liệu của cấp học này đang được xây dựng. Bạn có thể sử dụng Hỗ trợ giải toán.</p></section></div>
 <!-- EDUCATION:university:START -->
 <style>
 /* Dedicated toolbar: nested selects must not inherit flex-basis from university materials. */

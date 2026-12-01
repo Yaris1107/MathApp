@@ -350,6 +350,116 @@
       font-size: 0.8rem;
       color: #94a3b8;
     }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 14px;
+      color: #64748b;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    .oauth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-oauth {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-oauth:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-oauth-google:hover {
+      border-color: #ea4335;
+      background: #fffafa;
+    }
+
+    .btn-oauth-facebook {
+      background: #1877f2;
+      border-color: #1877f2;
+      color: #ffffff;
+    }
+
+    .btn-oauth-facebook:hover {
+      background: #166fe5;
+      border-color: #166fe5;
+    }
+
+    .reg-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 480px) {
+      .oauth-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
   <link rel="stylesheet" href="theme-violet.css?v=20261117_violet">
 </head>
@@ -368,11 +478,16 @@
     <div class="login-card">
       <div class="login-header">
         <div class="login-badge">🇻🇳 VMO ĐÀ NẴNG 2026 - 2027</div>
-        <h1 class="login-title">ĐĂNG NHẬP HỆ THỐNG</h1>
-        <p class="login-subtitle">Vui lòng đăng nhập để truy cập tài liệu ôn luyện chuyên sâu và ngân hàng đề thi TST toàn quốc</p>
+        <h1 class="login-title" id="authPageTitle">ĐĂNG NHẬP HỆ THỐNG</h1>
+        <p class="login-subtitle" id="authPageSubtitle">Vui lòng đăng nhập hoặc đăng ký tài khoản để truy cập tài liệu ôn luyện chuyên sâu và ngân hàng đề thi</p>
       </div>
 
       <div id="alertBox" class="alert-box"></div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Chế độ xác thực">
+        <button type="button" id="tabAuthLogin" class="auth-tab-btn active" role="tab" aria-selected="true">Đăng nhập</button>
+        <button type="button" id="tabAuthRegister" class="auth-tab-btn" role="tab" aria-selected="false">Đăng ký</button>
+      </div>
 
       <section id="bootstrapPanel" class="bootstrap-panel" aria-live="polite">
         <h2>Khởi tạo quản trị viên đầu tiên</h2>
@@ -435,6 +550,80 @@
           <span>→</span>
         </button>
       </form>
+
+      <form id="registerForm" class="login-form" autocomplete="on" hidden>
+        <div class="input-group">
+          <label for="regFullName">Họ và tên</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🪪</span>
+            <input type="text" id="regFullName" name="fullName" placeholder="Nhập họ và tên của bạn" maxlength="120" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="regUsername">Tên đăng nhập</label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input type="text" id="regUsername" name="username" placeholder="3–64 ký tự (a-z, 0-9, ., _, -)" minlength="3" maxlength="64" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="regEmail">Email (tùy chọn)</label>
+          <div class="input-wrapper">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="regEmail" name="email" placeholder="example@gmail.com">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="regLevel">Cấp học quan tâm</label>
+          <select id="regLevel" class="reg-select">
+            <option value="lower_secondary,upper_secondary" selected>Trung học cơ sở &amp; Trung học phổ thông</option>
+            <option value="lower_secondary">Trung học cơ sở (Ôn thi 10 chuyên)</option>
+            <option value="upper_secondary">Trung học phổ thông (VMO / TST / Olympic)</option>
+            <option value="university">Đại học (Toán cao cấp)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="regPassword">Mật khẩu</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="regPassword" name="password" placeholder="Tối thiểu 8 ký tự" minlength="8" maxlength="128" required>
+            <button type="button" id="btnToggleRegPw" class="toggle-pw-btn" title="Hiện/Ẩn mật khẩu">👁️</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="regPasswordConfirm">Xác nhận mật khẩu</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="regPasswordConfirm" name="passwordConfirm" placeholder="Nhập lại mật khẩu" minlength="8" maxlength="128" required>
+          </div>
+        </div>
+
+        <button type="submit" id="btnRegister" class="btn-login">
+          <span>Đăng ký tài khoản</span>
+          <span>→</span>
+        </button>
+      </form>
+
+      <div class="auth-divider"><span id="oauthDividerText">Hoặc tiếp tục với</span></div>
+      <div class="oauth-grid">
+        <button type="button" id="btnGoogleAuth" class="btn-oauth btn-oauth-google">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12S6.7 21.6 12 21.6c6.9 0 9.1-4.8 9.1-7.3 0-.5-.1-.9-.1-1.3H12z"/>
+          </svg>
+          <span>Google</span>
+        </button>
+        <button type="button" id="btnFacebookAuth" class="btn-oauth btn-oauth-facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#FFFFFF" d="M13.5 21v-8.2h2.7l.4-3.2h-3.1V7.6c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3z"/>
+          </svg>
+          <span>Facebook</span>
+        </button>
+      </div>
     <div class="login-footer">
       <p>© 2026 - 2027 Hệ thống Dữ liệu Bồi dưỡng Học sinh Giỏi Toán Quốc gia</p>
       <p style="margin-top: 4px; font-size: 0.75rem; color: #cbd5e1;">Biên soạn: Trần Hoàng Kiên - THPT Phan Châu Trinh - Tp Đà Nẵng</p>
@@ -500,11 +689,112 @@
     // Kiểm tra thông báo lý do chuyển hướng (ví dụ tự động đăng xuất sau 5 phút)
     const urlParams = new URLSearchParams(window.location.search);
     const reason = urlParams.get('reason');
-    if (reason === 'idle_timeout') {
+    const oauthState = urlParams.get('oauth');
+    const oauthError = urlParams.get('oauth_error');
+    const oauthProvider = urlParams.get('provider') || '';
+
+    if (oauthState === 'success') {
+      showAlert('✅ Xác thực thành công! Đang chuyển hướng vào trang chính...', true, '✅ Authentication successful. Redirecting…');
+      VMOAuth.completeOAuthLogin('index.html');
+    } else if (oauthError === 'not_configured') {
+      const envHint = oauthProvider === 'facebook'
+        ? 'FACEBOOK_APP_ID và FACEBOOK_APP_SECRET'
+        : 'GOOGLE_CLIENT_ID và GOOGLE_CLIENT_SECRET';
+      showAlert(
+        `Chức năng đăng nhập/đăng ký bằng ${oauthProvider || 'OAuth'} chưa được cấu hình biến môi trường (${envHint}) trên Vercel.`,
+        false,
+        `${oauthProvider || 'OAuth'} sign-in is not configured yet (${envHint} required on Vercel).`
+      );
+    } else if (oauthError === 'cancelled') {
+      showAlert('Bạn đã hủy quá trình xác thực.', false, 'Authentication was cancelled.');
+    } else if (oauthError) {
+      showAlert('Không thể xác thực qua ' + (oauthProvider || 'OAuth') + '. Vui lòng thử lại.', false, 'Unable to authenticate via ' + (oauthProvider || 'OAuth') + '. Please try again.');
+    } else if (reason === 'idle_timeout') {
       showAlert('⏱️ Phiên làm việc đã tự động kết thúc sau 30 phút không hoạt động để bảo vệ an toàn tài khoản. Vui lòng đăng nhập lại.', false, '⏱️ Your session ended automatically after 30 minutes of inactivity. Please sign in again.');
     } else if (reason === 'user_action') {
       showAlert('✅ Bạn đã đăng xuất thành công khỏi hệ thống.', true, '✅ You have signed out successfully.');
     }
+
+    const tabAuthLogin = document.getElementById('tabAuthLogin');
+    const tabAuthRegister = document.getElementById('tabAuthRegister');
+    const registerForm = document.getElementById('registerForm');
+    const authPageTitle = document.getElementById('authPageTitle');
+    const authPageSubtitle = document.getElementById('authPageSubtitle');
+    const btnRegister = document.getElementById('btnRegister');
+    const btnToggleRegPw = document.getElementById('btnToggleRegPw');
+    const regPasswordInput = document.getElementById('regPassword');
+    const btnGoogleAuth = document.getElementById('btnGoogleAuth');
+    const btnFacebookAuth = document.getElementById('btnFacebookAuth');
+
+    function setAuthMode(mode) {
+      const isRegister = mode === 'register';
+      tabAuthLogin.classList.toggle('active', !isRegister);
+      tabAuthRegister.classList.toggle('active', isRegister);
+      tabAuthLogin.setAttribute('aria-selected', String(!isRegister));
+      tabAuthRegister.setAttribute('aria-selected', String(isRegister));
+      loginForm.hidden = isRegister;
+      registerForm.hidden = !isRegister;
+      alertBox.style.display = 'none';
+      if (authPageTitle) {
+        authPageTitle.textContent = isRegister
+          ? loginText('ĐĂNG KÝ TÀI KHOẢN', 'CREATE ACCOUNT')
+          : loginText('ĐĂNG NHẬP HỆ THỐNG', 'SIGN IN');
+      }
+      if (authPageSubtitle) {
+        authPageSubtitle.textContent = isRegister
+          ? loginText('Tạo tài khoản mới hoặc đăng ký nhanh qua Google / Facebook', 'Create a new account or register quickly with Google / Facebook')
+          : loginText('Vui lòng đăng nhập hoặc đăng ký tài khoản để truy cập tài liệu ôn luyện chuyên sâu và ngân hàng đề thi', 'Please sign in or register to access study materials and exam banks');
+      }
+    }
+
+    tabAuthLogin?.addEventListener('click', () => setAuthMode('login'));
+    tabAuthRegister?.addEventListener('click', () => setAuthMode('register'));
+    if (urlParams.get('mode') === 'register') setAuthMode('register');
+
+    btnToggleRegPw?.addEventListener('click', () => {
+      const isPw = regPasswordInput.type === 'password';
+      regPasswordInput.type = isPw ? 'text' : 'password';
+      btnToggleRegPw.textContent = isPw ? '🙈' : '👁️';
+    });
+
+    btnGoogleAuth?.addEventListener('click', () => VMOAuth.startOAuth('google'));
+    btnFacebookAuth?.addEventListener('click', () => VMOAuth.startOAuth('facebook'));
+
+    registerForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('regFullName').value.trim();
+      const username = document.getElementById('regUsername').value.trim().toLowerCase();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = regPasswordInput.value;
+      const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+      const educationLevels = document.getElementById('regLevel').value.split(',').filter(Boolean);
+
+      if (!/^[a-z0-9_.-]{3,64}$/.test(username)) {
+        showAlert('Tên đăng nhập phải gồm 3–64 ký tự chữ thường, số, dấu chấm, gạch dưới hoặc gạch ngang.', false, 'Username must be 3–64 lowercase letters, numbers, dots, underscores, or hyphens.');
+        return;
+      }
+      if (password.length < 8) {
+        showAlert('Mật khẩu phải có ít nhất 8 ký tự.', false, 'Password must be at least 8 characters.');
+        return;
+      }
+      if (password !== passwordConfirm) {
+        showAlert('Mật khẩu xác nhận không khớp.', false, 'Password confirmation does not match.');
+        return;
+      }
+
+      btnRegister.disabled = true;
+      btnRegister.innerHTML = `<span>${loginText('Đang tạo tài khoản...', 'Creating account…')}</span>`;
+
+      const res = await VMOAuth.register({ fullName, username, email, password, educationLevels, remember: true });
+      if (res.success) {
+        showAlert('✅ Đăng ký thành công! Đang chuyển hướng vào trang chính...', true, '✅ Registration successful! Redirecting…');
+        setTimeout(() => window.location.replace('index.html'), 450);
+        return;
+      }
+      showAlert(res.message || 'Không thể đăng ký tài khoản.', false);
+      btnRegister.disabled = false;
+      btnRegister.innerHTML = `<span>${loginText('Đăng ký tài khoản', 'Create account')}</span><span>→</span>`;
+    });
 
     // Toggle show/hide password
     btnTogglePw.addEventListener('click', () => {
