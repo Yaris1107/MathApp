@@ -45,7 +45,7 @@
   border: 1px solid #bfdbfe;
   background: #f8fafc;
   border-radius: 8px;
-  overflow: hidden;
+  overflow: clip;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
   animation: aiSlideDown 0.25s ease-out;
 }
@@ -1054,12 +1054,19 @@ body.dark .ai-explain-chat-input:focus {
   .ai-problem-split.is-active > .ai-problem-split-left {
     position: sticky;
     top: 16px;
-    max-height: calc(100vh - 32px);
+    max-height: calc(100vh - 110px);
     overflow-y: auto;
-    padding-right: 6px;
+    overscroll-behavior: contain;
+    padding-right: 8px;
+    scrollbar-gutter: stable;
   }
   .ai-problem-split.is-active > .ai-problem-split-right {
     min-width: 0;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+    scrollbar-gutter: stable;
   }
 
   .ai-guide-body.ai-guide-split-active {
@@ -1071,12 +1078,19 @@ body.dark .ai-explain-chat-input:focus {
   .ai-guide-body.ai-guide-split-active > .ai-guide-main-col {
     position: sticky;
     top: 16px;
-    max-height: calc(100vh - 32px);
+    max-height: calc(100vh - 110px);
     overflow-y: auto;
-    padding-right: 6px;
+    overscroll-behavior: contain;
+    padding-right: 8px;
+    scrollbar-gutter: stable;
   }
   .ai-guide-body.ai-guide-split-active > .ai-guide-insights-col {
     min-width: 0;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+    scrollbar-gutter: stable;
     display: flex;
     flex-direction: column;
     gap: 14px;
