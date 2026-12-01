@@ -26,7 +26,27 @@
    */
   function autoFormatLatex(input) {
     if (!input || typeof input !== 'string') return '';
-    let s = input;
+    let s = input
+      .replace(/[\u200B-\u200D\uFEFF]/g, '')
+      .replace(/\u00A0/g, ' ')
+      .replace(/\t(o|ext|ag|heta|imes|au|an|riangle|op|ilde)\b/g, '\\t$1')
+      .replace(/\f(rac|orall)\b/g, '\\f$1')
+      .replace(/\r(ight|ho|angle)\b/g, '\\r$1')
+      .replace(/\x08(egin|eta|inom|igcup|igcap|ar|mod|oxed)\b/g, '\\b$1')
+      .replace(/(?<![a-zA-Z\\])fty\b/g, '\\infty')
+      .replace(/\\\\([\[\]()])/g, '\\$1')
+      .replace(/\\\$/g, '$')
+      .replace(/\\begin\{align\*?\}/g, '\\begin{aligned}')
+      .replace(/\\end\{align\*?\}/g, '\\end{aligned}');
+
+    // Sửa lỗi Missing open brace cho _\frac / ^\frac và Double sub/sup
+    s = s
+      .replace(/([_^])(\\(?:frac|dfrac|tfrac|binom)\{[^{}]*\}\{[^{}]*\}|\\sqrt(?:\[[^\[\]]*\])?\{[^{}]*\})/g, '$1{$2}')
+      .replace(/([A-Za-z0-9\)\}])_([A-Za-z0-9])_([A-Za-z0-9])/g, '$1_{$2_$3}')
+      .replace(/([A-Za-z0-9\)\}])\^([A-Za-z0-9])\^([A-Za-z0-9])/g, '$1^{$2^$3}');
+
+    // Bọc \begin{aligned}...\end{aligned} hoặc cases/matrix nếu chưa có delimiter
+    s = s.replace(/(?<!\$\$|\\\[)\s*(\\begin\{(?:aligned\*?|alignedat\*?|cases|gathered|matrix|pmatrix|bmatrix)\}[\s\S]*?\\end\{(?:aligned\*?|alignedat\*?|cases|gathered|matrix|pmatrix|bmatrix)\})\s*(?!\$\$|\\\])/g, (_, block) => `\n$$\n${block}\n$$\n`);
 
     const protectedMath = [];
     function protect(math) {
@@ -96,7 +116,25 @@
     });
 
     const escaped = esc(textWithoutMath);
-    return escaped.replace(new RegExp(`${marker}(\\d+)${marker}`, 'g'), (_, idx) => math[Number(idx)]);
+    return escaped.replace(new RegExp(`${marker}(\\d+)${marker}`, 'g'), (_, idx) => {
+      let expr = math[Number(idx)] || '';
+      let depth = 0;
+      for (let i = 0; i < expr.length; i++) {
+        if (expr[i] === '\\' && (expr[i + 1] === '{' || expr[i + 1] === '}')) { i++; continue; }
+        if (expr[i] === '{') depth++;
+        else if (expr[i] === '}') depth--;
+      }
+      if (depth > 0) {
+        const closingMatch = expr.match(/(\$\$|\\\]|\\\)|\$)$/);
+        if (closingMatch) {
+          const pos = expr.length - closingMatch[1].length;
+          expr = expr.slice(0, pos) + '}'.repeat(depth) + closingMatch[1];
+        } else {
+          expr += '}'.repeat(depth);
+        }
+      }
+      return esc(expr);
+    });
   }
 
   function typesetMath(container) {

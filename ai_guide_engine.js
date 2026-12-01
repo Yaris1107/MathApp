@@ -1763,11 +1763,23 @@
     };
     let text = String(value || '')
       .replace(/[\u200B-\u200D\uFEFF]/g, '')
+      .replace(/\u00A0/g, ' ')
+      .replace(/\t(o|ext|ag|heta|imes|au|an|riangle|op|ilde)\b/g, '\\t$1')
+      .replace(/\f(rac|orall)\b/g, '\\f$1')
+      .replace(/\r(ight|ho|angle)\b/g, '\\r$1')
+      .replace(/\x08(egin|eta|inom|igcup|igcap|ar|mod|oxed)\b/g, '\\b$1')
+      .replace(/(?<![a-zA-Z\\])fty\b/g, '\\infty')
       // JSON có thể giữ lại hai dấu gạch chéo trước delimiter MathJax.
       .replace(/\\\\([\[\]()])/g, '\\$1')
+      .replace(/\\\$/g, '$')
+      .replace(/\\begin\{align\*?\}/g, '\\begin{aligned}')
+      .replace(/\\end\{align\*?\}/g, '\\end{aligned}')
+      .replace(/([_^])(\\(?:frac|dfrac|tfrac|binom)\{[^{}]*\}\{[^{}]*\}|\\sqrt(?:\[[^\[\]]*\])?\{[^{}]*\})/g, '$1{$2}')
+      .replace(/([A-Za-z0-9\)\}])_([A-Za-z0-9])_([A-Za-z0-9])/g, '$1_{$2_$3}')
+      .replace(/([A-Za-z0-9\)\}])\^([A-Za-z0-9])\^([A-Za-z0-9])/g, '$1^{$2^$3}')
       .replace(guideMathPattern(), protect)
       .replace(/\\begin\{(aligned\*?|alignedat\*?|cases|gathered|matrix|pmatrix|bmatrix)\}([\s\S]*?)\\end\{\1\}/g,
-        block => protect(`$$${block}$$`));
+        block => protect(`$$${normalizeAlignedTags(block)}$$`));
 
     // Gemini đôi khi trả TeX đúng cú pháp nhưng quên delimiter MathJax.
     // Bọc nguyên dòng đối với các phép biến đổi/công thức độc lập.
@@ -1828,7 +1840,25 @@
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.*?)\*/g, '<em>$1</em>');
     const html = formatted.split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
-    return html.replace(/\uE110(\d+)\uE111/g, (_, index) => escapeGuideHtml(math[Number(index)]));
+    return html.replace(/\uE110(\d+)\uE111/g, (_, index) => {
+      let expr = String(math[Number(index)] || '');
+      let depth = 0;
+      for (let i = 0; i < expr.length; i++) {
+        if (expr[i] === '\\' && (expr[i + 1] === '{' || expr[i + 1] === '}')) { i++; continue; }
+        if (expr[i] === '{') depth++;
+        else if (expr[i] === '}') depth--;
+      }
+      if (depth > 0) {
+        const closingMatch = expr.match(/(\$\$|\\\]|\\\)|\$)$/);
+        if (closingMatch) {
+          const pos = expr.length - closingMatch[1].length;
+          expr = expr.slice(0, pos) + '}'.repeat(depth) + closingMatch[1];
+        } else {
+          expr += '}'.repeat(depth);
+        }
+      }
+      return escapeGuideHtml(expr);
+    });
   }
 
   // TỰ ĐỘNG GẮN NÚT "AI HƯỚNG DẪN GIẢI" VÀO TẤT CẢ CÁC CÂU HỎI TRONG ĐỀ THI

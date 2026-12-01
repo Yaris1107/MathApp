@@ -710,16 +710,66 @@ Vậy giới hạn cần tìm là $\\sqrt{2}$.`;
     return (template.content.textContent || '').trim();
   }
 
+  function repairLatexSyntax(rawText) {
+    let text = String(rawText || '')
+      .replace(/[\u200B-\u200D\uFEFF]/g, '')
+      .replace(/\u00A0/g, ' ')
+      // Sửa các lệnh TeX bắt đầu bằng \t, \f, \r, \b nếu JSON đã diễn
+      // giải nhầm chúng thành tab/form-feed/carriage-return/backspace.
+      .replace(/\t(o|ext|ag|heta|imes|au|an|riangle|op|ilde)\b/g, '\\t$1')
+      .replace(/\f(rac|orall)\b/g, '\\f$1')
+      .replace(/\r(ight|ho|angle)\b/g, '\\r$1')
+      .replace(/\x08(egin|eta|inom|igcup|igcap|ar|mod|oxed)\b/g, '\\b$1')
+      .replace(/(?<![a-zA-Z\\])fty\b/g, '\\infty')
+      .replace(/\\\\([\[\]()])/g, '\\$1')
+      .replace(/\\\$/g, '$')
+      .replace(/\\begin\{align\*?\}/g, '\\begin{aligned}')
+      .replace(/\\end\{align\*?\}/g, '\\end{aligned}');
+
+    // Bọc đối số cho _\frac{...}{...} hoặc ^\sqrt{...} tránh "Missing open brace for subscript"
+    text = text.replace(/([_^])(\\(?:frac|dfrac|tfrac|binom)\{[^{}]*\}\{[^{}]*\}|\\sqrt(?:\[[^\[\]]*\])?\{[^{}]*\})/g, '$1{$2}');
+    // Tránh Double subscript / Double superscript (a_i_j, x^2^3)
+    text = text.replace(/([A-Za-z0-9\)\}])_([A-Za-z0-9])_([A-Za-z0-9])/g, '$1_{$2_$3}');
+    text = text.replace(/([A-Za-z0-9\)\}])\^([A-Za-z0-9])\^([A-Za-z0-9])/g, '$1^{$2^$3}');
+    return text;
+  }
+
+  function balanceMathBraces(expr) {
+    let depth = 0;
+    for (let i = 0; i < expr.length; i++) {
+      if (expr[i] === '\\' && (expr[i + 1] === '{' || expr[i + 1] === '}')) { i++; continue; }
+      if (expr[i] === '{') depth++;
+      else if (expr[i] === '}') depth--;
+    }
+    if (depth > 0) {
+      // Chèn dấu } thiếu ngay trước delimiter đóng
+      const closingMatch = expr.match(/(\$\$|\\\]|\\\)|\$)$/);
+      if (closingMatch) {
+        const idx = expr.length - closingMatch[1].length;
+        return expr.slice(0, idx) + '}'.repeat(depth) + closingMatch[1];
+      }
+      return expr + '}'.repeat(depth);
+    }
+    return expr;
+  }
+
+  function balanceUnpairedDollars(input) {
+    const displayPlaceholders = [];
+    let s = String(input || '').replace(/\$\$[\s\S]*?\$\$/g, m => {
+      displayPlaceholders.push(m);
+      return `\uE200${displayPlaceholders.length - 1}\uE201`;
+    });
+    const singleDollars = s.match(/(?<!\\)\$/g) || [];
+    if (singleDollars.length % 2 !== 0) {
+      s += ' $';
+    }
+    return s.replace(/\uE200(\d+)\uE201/g, (_, idx) => displayPlaceholders[Number(idx)] || '');
+  }
+
   // Chỉ chuẩn hóa nội dung bên trong một token Math đã có delimiter.
   // Không tự bọc thêm dấu $ để tránh tạo $...$ lồng nhau gây Math input error.
   function normalizeDelimitedMath(token) {
-    let normalized = String(token || '')
-      // Sửa các lệnh TeX bắt đầu bằng \t, \f, \r, \b nếu JSON đã diễn
-      // giải nhầm chúng thành tab/form-feed/carriage-return/backspace.
-      .replace(/\t(o|ext|ag|heta|imes|au)\b/g, '\\t$1')
-      .replace(/\f(rac)\b/g, '\\f$1')
-      .replace(/\r(ight|ho)\b/g, '\\r$1')
-      .replace(/\x08(egin|eta|inom)\b/g, '\\b$1')
+    let normalized = repairLatexSyntax(token)
       .replace(/≥/g, '\\ge ')
       .replace(/≤/g, '\\le ')
       .replace(/≠/g, '\\ne ')
@@ -728,8 +778,6 @@ Vậy giới hạn cần tìm là $\\sqrt{2}$.`;
       .replace(/→/g, '\\to ')
       .replace(/⇒/g, '\\Rightarrow ')
       .replace(/⇔/g, '\\Leftrightarrow ')
-      .replace(/\\begin\{align\*?\}/g, '\\begin{aligned}')
-      .replace(/\\end\{align\*?\}/g, '\\end{aligned}')
       .replace(/\\(tg|cotg|arctg|arcctg)\b/g, (_, m) => ({
         tg: '\\tan',
         cotg: '\\cot',
@@ -747,6 +795,7 @@ Vậy giới hạn cần tìm là $\\sqrt{2}$.`;
       }
     );
 
+    normalized = balanceMathBraces(normalized);
     return escapeHtmlText(normalized);
   }
 
@@ -765,18 +814,21 @@ Vậy giới hạn cần tìm là $\\sqrt{2}$.`;
     let raw = String(val).trim();
     if (!raw) return '';
 
-    // Chuẩn hóa ký tự vô hình và các thẻ xuống dòng có thể do AI trả về.
-    raw = raw
-      .replace(/[\u200B-\u200D\uFEFF]/g, '')
-      .replace(/\u00A0/g, ' ')
-      .replace(/<br\s*\/?>/gi, '\n');
+    // Chuẩn hóa ký tự vô hình, lỗi escape, align* và bọc các khối aligned trần.
+    raw = repairLatexSyntax(raw).replace(/<br\s*\/?>/gi, '\n');
+    raw = raw.replace(/(?<!\$\$|\\\[)\s*(\\begin\{aligned\}[\s\S]*?\\end\{aligned\})\s*(?!\$\$|\\\])/g, (_, block) => `\n$$\n${block}\n$$\n`);
+    raw = balanceUnpairedDollars(raw);
 
     // Tách và bảo vệ những khối Math đã có delimiter trước mọi xử lý văn bản.
     const mathTokens = [];
-    let text = raw.replace(/(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\$(?:\\.|[^$])+?\$|\\\([\s\S]+?\\\))/g, (match) => {
+    const protectMath = match => {
       mathTokens.push(match);
       return `@@VMO_MATH_${mathTokens.length - 1}@@`;
-    });
+    };
+    let text = raw.replace(/(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\$(?:\\.|[^$])+?\$|\\\([\s\S]+?\\\))/g, protectMath);
+    // Bọc các lệnh TeX trần phổ biến nằm ngoài math delimiter để không hiển thị mã thô.
+    text = text.replace(/(\\frac\{[^{}]*\}\{[^{}]*\}|\\sqrt(?:\[[^\[\]]*\])?\{[^{}]*\})/g, m => protectMath(`$${m}$`));
+    text = text.replace(/(?<![\w\\])([A-Za-z](?:_\{[^{}]+\}|_[A-Za-z0-9]+|\^\{[^{}]+\}|\^[A-Za-z0-9]+))(?![\w])/g, m => protectMath(`$${m}$`));
 
     // Từ đây chỉ xử lý văn bản thuần đã được escape.
     text = escapeHtmlText(text);
@@ -1597,26 +1649,20 @@ Vậy giới hạn cần tìm là $\\sqrt{2}$.`;
     // Loại bỏ các thẻ math inline/display bọc dư thừa nếu có
     text = text.replace(/<span class=["']math (?:display|inline)["']>([\s\S]*?)<\/span>/gi, '$1');
 
-    // 1. Loại bỏ các ký tự vô hình/zero-width và chuẩn hóa khoảng trắng
-    text = text.replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\u00A0/g, ' ');
-    // JSON/OCR cũ đôi khi escape delimiter thành \\$...\\$.
-    text = text.replace(/\\\$/g, '$');
+    // 1. Sửa lỗi ký tự điều khiển, ký tự vô hình, double-escaped delimiters và môi trường align
+    text = repairLatexSyntax(text);
     // Chuẩn hóa và bọc toàn bộ môi trường aligned trước các bước xử lý
     // chỉ số/công thức inline; nếu xử lý từng dòng riêng lẻ MathJax sẽ báo
     // "Missing \\begin{aligned}" hoặc "Missing \\end{aligned}".
-    text = text.replace(/\\begin\{align\*?\}/g, '\\begin{aligned}')
-      .replace(/\\end\{align\*?\}/g, '\\end{aligned}')
-      .replace(/(?<!\$\$|\\\[)\s*(\\begin\{aligned\}[\s\S]*?\\end\{aligned\})\s*(?!\$\$|\\\])/g, (_, block) => `\n$$\n${block}\n$$\n`);
+    text = text.replace(/(?<!\$\$|\\\[)\s*(\\begin\{aligned\}[\s\S]*?\\end\{aligned\})\s*(?!\$\$|\\\])/g, (_, block) => `\n$$\n${block}\n$$\n`);
 
-    // OCR có thể đặt cả văn bản tiếng Việt trong \\text{...} nhưng lại để
-    // nằm ngoài vùng toán học. MathJax chỉ xử lý \\text bên trong $...$;
-    // vì vậy loại lệnh bao ngoài này, đồng thời bảo toàn \\text bên trong
-    // các delimiter toán học.
+    // Bảo vệ các khối toán đã có delimiter trước khi dọn lệnh TeX trần bên ngoài.
     const mathParts = [];
-    text = text.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$(?:\\.|[^$])+\$)/g, match => {
+    const protectPart = match => {
       mathParts.push(match);
       return `\uE000${mathParts.length - 1}\uE001`;
-    });
+    };
+    text = text.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$(?:\\.|[^$])+\$)/g, protectPart);
     text = text.replace(/\\n(?=[A-ZÀ-Ỹ\\])/g, '\n');
     text = text.replace(/\\text(?:bf|it|rm)?\{((?:[^{}]|\{[^{}]*\})*)\}/g, '$1');
     text = text.replace(/\\textcircled\{(\d{1,2})\}/g, (_, value) => {
@@ -1625,13 +1671,13 @@ Vậy giới hạn cần tìm là $\\sqrt{2}$.`;
     });
     // Khôi phục tập hợp/ngoặc bị OCR escape khi chúng nằm ngoài math.
     text = text.replace(/\b([A-Za-z](?:_[A-Za-z0-9]+)?)\s*\\(?:in|notin)\s*\\\{([^{}\n]+)\\\}/g,
-      (_, lhs, values) => `$${lhs} \\in \\lbrace ${values} \\rbrace$`);
+      (_, lhs, values) => protectPart(`$${lhs} \\in \\lbrace ${values} \\rbrace$`));
     text = text.replace(/\\\{/g, '{').replace(/\\\}/g, '}');
     text = text
       .replace(/\\(ne|le|ge|in|notin|to|Rightarrow|Leftrightarrow|cdot|times|pm)\b/g,
         (_, command) => ({ ne: '≠', le: '≤', ge: '≥', in: '∈', notin: '∉', to: '→', Rightarrow: '⇒', Leftrightarrow: '⇔', cdot: '·', times: '×', pm: '±' }[command] || command))
-      .replace(/(\\frac\{[^{}]+\}\{[^{}]+\}|\\sqrt\{[^{}]+\})/g, '$$$1$$')
-      .replace(/([A-Za-z](?:_\{[^{}]+\}|\^[^{}]+|_[A-Za-z0-9]+|\^[A-Za-z0-9]+))/g, '$$$1$$');
+      .replace(/(\\frac\{[^{}]+\}\{[^{}]+\}|\\sqrt(?:\[[^\[\]]*\])?\{[^{}]+\})/g, m => protectPart(`$${m}$`))
+      .replace(/(?<![A-Za-z0-9_\\])([A-Za-z](?:_\{[^{}]+\}|\^\{[^{}]+\}|_[A-Za-z0-9]+|\^[A-Za-z0-9]+))(?![A-Za-z0-9_])/g, m => protectPart(`$${m}$`));
     text = text.replace(/\uE000(\d+)\uE001/g, (_, index) => mathParts[Number(index)] || '');
 
     // Một số kết quả OCR cũ có dòng TeX thuần như \\boxed{...} không có
@@ -1646,18 +1692,8 @@ Vậy giới hạn cần tìm là $\\sqrt{2}$.`;
       return line;
     }).join('\n');
 
-    // 2. Chuẩn hóa môi trường align/align* -> aligned để tương thích tuyệt đối với MathJax 3
-    text = text.replace(/\\begin\{align\*?\}/g, '\\begin{aligned}');
-    text = text.replace(/\\end\{align\*?\}/g, '\\end{aligned}');
-
-    // 3. Tự động bọc $$ ... $$ nếu phát hiện khối \begin{aligned} nằm trần ngoài delimiters
-    text = text.replace(/(?<!\$\$|\\\[)\s*(\\begin\{aligned\}[\s\S]*?\\end\{aligned\})\s*(?!\$\$|\\\])/g, '\n$$\n$1\n$$\n');
-
-    // 4. Kiểm tra và cân bằng dấu $ nếu bị lẻ
-    const unescapedDollars = text.match(/(?<!\\)\$/g) || [];
-    if (unescapedDollars.length % 2 !== 0) {
-      text += ' $';
-    }
+    // 2. Cân bằng dấu $ đơn nếu bị lẻ (không làm hỏng các khối $$...$$)
+    text = balanceUnpairedDollars(text);
 
     // 5. Tách thành các token Toán học (Math) và Văn bản (Text) để xử lý riêng biệt
     // Giúp text thường được bẻ dòng <br> và escape HTML, còn khối TeX giữ nguyên cấu trúc không bị chèn <br> làm vỡ MathJax
@@ -1698,7 +1734,7 @@ Vậy giới hạn cần tìm là $\\sqrt{2}$.`;
           arcctg: '\\operatorname{arcctg}'
         }[m] || m));
 
-      safeHtml += mathPart.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      safeHtml += balanceMathBraces(mathPart).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       lastIndex = match.index + match[0].length;
     }
 

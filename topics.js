@@ -175,8 +175,8 @@
               <span class="badge-topic" style="display:none;">${escapeHtml(p.topic)}</span>
             </div>
           </div>
-          <div class="problem-content tex2jax_process math-display-block" style="font-size:0.95rem;line-height:1.65;color:#1e293b;margin-bottom:14px;overflow-x:auto;">
-            ${p.content}
+          <div class="problem-content tex2jax_process math-display-block" data-topic-idx="${idx}" style="font-size:0.95rem;line-height:1.65;color:#1e293b;margin-bottom:14px;overflow-x:auto;">
+            ${p.isSavedDb ? '' : p.content}
           </div>
           <div class="topic-problem-actions" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px dashed #f1f5f9;">
             <button type="button" class="btn-ai-guide" onclick="window.openAiGuideFromTopicCard(this)" style="display:inline-flex;align-items:center;gap:6px;background:#7c3aed;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:0.82rem;font-weight:600;cursor:pointer;">
@@ -199,6 +199,18 @@
         </article>
       `;
     }).join('');
+
+    filtered.forEach((p, idx) => {
+      if (!p.isSavedDb) return;
+      const el = listEl.querySelector(`.problem-content[data-topic-idx="${idx}"]`);
+      if (!el) return;
+      el.setAttribute('data-raw-math', p.content || '');
+      if (typeof root.safeRenderMathJaxToElement === 'function') {
+        root.safeRenderMathJaxToElement(el, p.content || '');
+      } else {
+        el.textContent = p.content || '';
+      }
+    });
 
     renderLatex(listEl);
   }
