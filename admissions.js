@@ -11,23 +11,16 @@
     root.dataset.ready = 'true';
     const provinces = [...new Set(schools.map(school => school.province))].sort((a,b) => a.localeCompare(b, 'vi'));
     for (const province of provinces) {
-      const group = document.createElement('details'); group.className = 'admission-province';
+      const group = document.createElement('details'); group.className = 'admission-province'; group.hidden = true;
       const heading = document.createElement('summary'); heading.textContent = province; group.append(heading);
       for (const school of schools.filter(item => item.province === province).sort((a,b) => a.name.localeCompare(b.name, 'vi'))) {
-        const child = document.createElement('details'); child.className = 'nav-year-group admission-school'; child.dataset.schoolId = school.id;
+        const child = document.createElement('details'); child.className = 'nav-year-group admission-school'; child.dataset.schoolId = school.id; child.hidden = true;
         child.dataset.search = normalize(`${province} ${school.name} ${school.authority} ${school.aliases.join(' ')}`);
         const title = document.createElement('summary'); title.textContent = school.name + (school.kind === 'university' ? (isEn() ? ' · Univ. affiliated' : ' · trực thuộc ĐH') : ''); title.title = school.authority;
-        const empty = document.createElement('small'); empty.className = 'admission-empty'; empty.textContent = t('Chưa có đề được tải lên.', 'No exams uploaded yet.');
-        child.append(title, empty); group.append(child);
+        child.append(title); group.append(child);
       }
       root.append(group);
     }
-    const search = document.getElementById('admissionSchoolSearch');
-    if (search) search.oninput = event => {
-      const query = normalize(event.target.value.trim());
-      root.querySelectorAll('.admission-school').forEach(group => { group.hidden = !group.dataset.search.includes(query); });
-      root.querySelectorAll('.admission-province').forEach(group => { group.hidden = !group.querySelector('.admission-school:not([hidden])'); if (query && !group.hidden) group.open = true; });
-    };
   }
   window.populateAdmissionSchoolOptions = () => {
     const select = document.getElementById('docSchoolId');
@@ -58,6 +51,9 @@
     const school = schools.find(item => item.id === exam.schoolId);
     const group = Array.from(root?.querySelectorAll('.admission-school') || []).find(item => item.dataset.schoolId === school?.id);
     if (!group || !exam.targetAnchor) return;
+    group.hidden = false;
+    const provinceGroup = group.closest('.admission-province');
+    if (provinceGroup) provinceGroup.hidden = false;
     group.querySelector('.admission-empty')?.remove();
     let link = Array.from(group.querySelectorAll('a')).find(item => item.hash === `#${exam.targetAnchor}`);
     if (!link) { link = document.createElement('a'); link.className = 'nav-link db-exam-sidebar-link'; link.href = `#${exam.targetAnchor}`; group.append(link); }

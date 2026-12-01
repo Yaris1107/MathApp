@@ -162,12 +162,10 @@ assert.equal(window.document.getElementById(created[3].targetAnchor).classList.c
 window.document.querySelector('#admissionFilterPills [data-filter="ALL"]').click();
 const schoolGroup = [...window.document.querySelectorAll('.admission-school')].find(group => group.dataset.schoolId === dn[0].id);
 assert.equal(schoolGroup.querySelectorAll('a').length, 2, 'Two school years form two distinct links');
-const search = window.document.getElementById('admissionSchoolSearch');
-search.value = 'Đà Nẵng'; search.dispatchEvent(new window.Event('input'));
-assert.equal(window.document.querySelectorAll('.admission-school:not([hidden])').length, 3);
-search.value = 'PTNK'; search.dispatchEvent(new window.Event('input')); // No invented aliases are assumed.
-search.value = 'Năng khiếu'; search.dispatchEvent(new window.Event('input'));
-assert.equal(window.document.querySelectorAll('.admission-school:not([hidden])').length, 2);
+assert.equal(window.document.getElementById('admissionSchoolSearch'), null, 'Sidebar search clutter removed');
+assert.ok(window.document.querySelectorAll('.admission-province:not([hidden])').length >= 1, 'Only cities with uploaded exams are visible');
+assert.equal(schoolGroup.hidden, false);
+assert.equal(schoolGroup.closest('.admission-province').hidden, false);
 window.openDataHubModal(); window.toggleAddDocForm();
 window.document.getElementById('docDestination').value = 'admission'; window.syncDocumentDestination(true);
 assert.equal(window.document.getElementById('docAdmissionWrap').style.display, 'block');

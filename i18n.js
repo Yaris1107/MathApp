@@ -547,12 +547,6 @@
 
     const sbAdmissionTitle = document.querySelector('#sidebar-admission .sidebar-title');
     if (sbAdmissionTitle) setNodeText(sbAdmissionTitle, 'Đề thi vào lớp 10 chuyên', 'Specialized Grade-10 Admissions', isEn);
-    const sbAdmLabel = document.querySelector('#sidebar-admission label[for="admissionSchoolSearch"]');
-    if (sbAdmLabel) setNodeText(sbAdmLabel, 'Tìm tỉnh/thành, trường chuyên', 'Search province, school', isEn);
-    const sbAdmInput = document.getElementById('admissionSchoolSearch');
-    if (sbAdmInput) sbAdmInput.placeholder = isEn ? 'Province or school name...' : 'Tên tỉnh/thành hoặc trường...';
-    const sbAdmP = document.querySelector('#sidebar-admission p');
-    if (sbAdmP) setNodeText(sbAdmP, '34 tỉnh/thành · 81 trường', '34 provinces · 81 schools', isEn);
 
     const sbOlympic30Title = document.querySelector('#sidebar-olympic30 .sidebar-title');
     if (sbOlympic30Title) setNodeText(sbOlympic30Title, 'Đề Olympic 30/4', 'April 30 Olympiad Exams', isEn);
