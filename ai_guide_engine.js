@@ -353,6 +353,7 @@
           </div>
           <div class="ai-guide-actions">
             <button type="button" class="btn-guide-action btn-ai-guide-decomposer" onclick="openProblemDecomposer('${problemId}')" title="${isEn ? 'Decompose problem into an interactive mind map with progressive hints' : 'Xé nhỏ bài toán thành sơ đồ tư duy tương tác & mở gợi ý từng bước'}">🧩 Decomposer</button>
+            <button type="button" class="btn-guide-action btn-ai-guide-explain-chat" onclick="openExplainChat('${problemId}')" title="${isEn ? 'Chat with AI to deeply understand each step of this solution' : 'Trò chuyện với AI để hiểu rõ hơn từng bước trong lời giải này'}">💬 ${isEn ? 'Explain Chat' : 'Hỏi đáp lời giải'}</button>
             <button type="button" class="btn-guide-action btn-ai-guide-redteam" onclick="openRedTeam('${problemId}')" title="${isEn ? 'Three independent AI reviewers attack this proof, then a judge rules on evidence' : 'Ba AI độc lập phản biện lời giải, trọng tài chỉ kết luận dựa trên bằng chứng kiểm chứng được'}">🛡️ AI Red Team</button>
             <button type="button" class="btn-guide-action btn-ai-guide-dna" onclick="openMathDna('${problemId}')" title="${isEn ? 'Extract techniques, hypothesis dependencies and prerequisites' : 'Trích xuất kỹ thuật, phụ thuộc giả thiết và kiến thức tiên quyết'}">🧬 Math DNA</button>
             <button type="button" class="btn-guide-action btn-ai-guide-refresh" onclick="regenerateAIGuide('${problemId}',this)">${isEn ? '🔄 Recheck sources / Regenerate' : '🔄 Đối chiếu nguồn / Tạo lại'}</button>
@@ -420,6 +421,13 @@
           <div class="ai-guide-insight ai-guide-dna" data-dna-panel hidden></div>
           <!-- Phần 7: Problem Decomposer (Sơ đồ tư duy xé nhỏ bài toán) -->
           <div class="ai-guide-insight ai-guide-decomposer" data-decomposer-panel hidden></div>
+          <!-- Thanh kêu gọi trò chuyện hỏi đáp sau lời giải -->
+          <div class="ai-explain-chat-cta">
+            <span class="ai-explain-chat-cta-text">${isEn ? '💬 Want a clearer explanation of any step or idea in this solution?' : '💬 Bạn chưa rõ bước biến đổi hoặc ý tưởng nào trong lời giải trên?'}</span>
+            <button type="button" class="btn-ai-explain-cta" onclick="openExplainChat('${problemId}')">${isEn ? 'Chat with Solution Explainer AI' : 'Trò chuyện với AI giải thích lời giải'}</button>
+          </div>
+          <!-- Phần 8: Chatbot AI Giải thích lời giải -->
+          <div class="ai-guide-insight ai-guide-explain-chat" data-explain-chat-panel hidden></div>
         </div>
       </div>
     `;
@@ -2193,4 +2201,248 @@
 
   // Hỗ trợ tái khởi tạo nếu chuyển tab hoặc thay đổi nội dung
   window.reinitAIGuide = injectAIGuideButtons;
+
+  // ── Chatbot AI Giải thích lời giải (Explain Chat) ────────────────────────
+  const explainChatHistories = new Map();
+
+  function getDefaultExplainPrompts(isEn) {
+    return isEn
+      ? [
+          'Why did the solution choose this approach / substitution?',
+          'Explain the main proof step in more detail.',
+          'When does equality hold / what about edge cases?',
+          'Is there another shorter or more natural way?'
+        ]
+      : [
+          'Tại sao lại nghĩ ra hướng đi / phép đặt này?',
+          'Giải thích kỹ hơn bước biến đổi chính trong lời giải',
+          'Dấu bằng hoặc trường hợp biên xảy ra khi nào?',
+          'Có cách giải nào khác ngắn gọn hoặc tự nhiên hơn không?'
+        ];
+  }
+
+  function renderExplainChatPanel(problemId) {
+    const panel = document.getElementById(`ai-panel-${problemId}`);
+    const context = aiGuideContexts.get(problemId);
+    const host = panel?.querySelector('[data-explain-chat-panel]');
+    if (!host || !context?.rawGuide) return;
+
+    const isEn = window.currentLang === 'en';
+    const history = explainChatHistories.get(problemId) || [];
+    const lastTurn = history[history.length - 1];
+    const followUps = (lastTurn && lastTurn.role === 'assistant' && Array.isArray(lastTurn.followUps) && lastTurn.followUps.length)
+      ? lastTurn.followUps
+      : [];
+
+    host.replaceChildren();
+    const box = document.createElement('div');
+    box.className = 'ai-explain-chat-box';
+
+    const header = document.createElement('div');
+    header.className = 'ai-explain-chat-header';
+    header.innerHTML = `
+      <div class="ai-explain-chat-heading">
+        <strong>💬 ${isEn ? 'AI Solution Explainer Chat' : 'Chatbot AI Giải thích lời giải'}</strong>
+        <span>${isEn ? 'Ask about any step, motivation, or alternative approach' : 'Hỏi bất kỳ bước biến đổi, ý tưởng hay thắc mắc nào về lời giải trên'}</span>
+      </div>
+      <div class="ai-explain-chat-header-actions">
+        <button type="button" class="btn-explain-chat-clear" title="${isEn ? 'Clear chat history' : 'Làm mới cuộc trò chuyện'}">🧹 ${isEn ? 'New chat' : 'Làm mới'}</button>
+        <button type="button" class="btn-explain-chat-close" title="${isEn ? 'Collapse chat' : 'Thu gọn'}">✕</button>
+      </div>
+    `;
+    header.querySelector('.btn-explain-chat-clear').onclick = () => window.clearExplainChat(problemId);
+    header.querySelector('.btn-explain-chat-close').onclick = () => window.closeExplainChat(problemId);
+    box.append(header);
+
+    const messagesEl = document.createElement('div');
+    messagesEl.className = 'ai-explain-chat-messages';
+
+    if (!history.length) {
+      const intro = document.createElement('div');
+      intro.className = 'ai-explain-chat-welcome';
+      intro.innerHTML = `<p>${isEn
+        ? 'I have read the problem and the full solution above. Pick a quick question below or type your own:'
+        : 'Tôi đã nắm đề bài và toàn bộ lời giải ở trên. Bạn có thể chọn nhanh một câu hỏi bên dưới hoặc tự nhập thắc mắc:'}</p>`;
+      const chips = document.createElement('div');
+      chips.className = 'ai-explain-quick-prompts';
+      for (const promptText of getDefaultExplainPrompts(isEn)) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'ai-explain-chip';
+        chip.textContent = promptText;
+        chip.onclick = () => window.sendExplainChatMessage(problemId, promptText);
+        chips.append(chip);
+      }
+      intro.append(chips);
+      messagesEl.append(intro);
+    } else {
+      for (const turn of history) {
+        const row = document.createElement('div');
+        row.className = `ai-explain-msg ${turn.role === 'user' ? 'ai-explain-msg-user' : 'ai-explain-msg-ai'}`;
+        const avatar = document.createElement('div');
+        avatar.className = 'ai-explain-avatar';
+        avatar.textContent = turn.role === 'user' ? '👤' : '🤖';
+        const bubble = document.createElement('div');
+        bubble.className = 'ai-explain-bubble';
+        bubble.innerHTML = turn.role === 'user'
+          ? escapeGuideHtml(turn.content).replace(/\n/g, '<br>')
+          : formatMarkdownToHtml(turn.content || '');
+        row.append(avatar, bubble);
+        messagesEl.append(row);
+      }
+      if (context.explainChatBusy) {
+        const thinking = document.createElement('div');
+        thinking.className = 'ai-explain-thinking';
+        thinking.innerHTML = `<span class="ai-spinner" style="width:14px;height:14px;border-width:2px;"></span><span>${isEn ? 'Tutor is explaining…' : 'Gia sư AI đang phân tích & giải thích…'}</span>`;
+        messagesEl.append(thinking);
+      } else if (followUps.length) {
+        const followBox = document.createElement('div');
+        followBox.className = 'ai-explain-followups';
+        for (const q of followUps) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ai-explain-chip ai-explain-followup-chip';
+          btn.textContent = `↪ ${q}`;
+          btn.onclick = () => window.sendExplainChatMessage(problemId, q);
+          followBox.append(btn);
+        }
+        messagesEl.append(followBox);
+      }
+    }
+
+    if (context.explainChatError) {
+      const errEl = document.createElement('div');
+      errEl.className = 'ai-explain-error';
+      errEl.setAttribute('role', 'alert');
+      errEl.textContent = context.explainChatError;
+      messagesEl.append(errEl);
+    }
+
+    box.append(messagesEl);
+
+    const composer = document.createElement('form');
+    composer.className = 'ai-explain-chat-composer';
+    const input = document.createElement('textarea');
+    input.className = 'ai-explain-chat-input';
+    input.rows = 2;
+    input.placeholder = isEn ? 'Ask about a step in the solution… (Enter to send, Shift+Enter for new line)' : 'Nhập câu hỏi về lời giải… (Nhấn Enter để gửi, Shift+Enter xuống dòng)';
+    input.disabled = !!context.explainChatBusy;
+    const sendBtn = document.createElement('button');
+    sendBtn.type = 'submit';
+    sendBtn.className = 'btn-explain-chat-send';
+    sendBtn.disabled = !!context.explainChatBusy;
+    sendBtn.textContent = context.explainChatBusy ? (isEn ? 'Sending…' : 'Đang gửi…') : (isEn ? 'Send' : 'Gửi');
+
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        window.sendExplainChatMessage(problemId, input.value);
+      }
+    });
+    composer.addEventListener('submit', event => {
+      event.preventDefault();
+      window.sendExplainChatMessage(problemId, input.value);
+    });
+
+    composer.append(input, sendBtn);
+    box.append(composer);
+    host.append(box);
+
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([messagesEl]).catch(() => {});
+  }
+
+  window.openExplainChat = function(problemId) {
+    const context = aiGuideContexts.get(problemId);
+    const panel = document.getElementById(`ai-panel-${problemId}`);
+    const host = panel?.querySelector('[data-explain-chat-panel]');
+    if (!context?.rawGuide || !host) return false;
+    host.hidden = false;
+    renderExplainChatPanel(problemId);
+    host.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+    const input = host.querySelector('.ai-explain-chat-input');
+    input?.focus();
+    return true;
+  };
+
+  window.closeExplainChat = function(problemId) {
+    const panel = document.getElementById(`ai-panel-${problemId}`);
+    const host = panel?.querySelector('[data-explain-chat-panel]');
+    if (host) host.hidden = true;
+  };
+
+  window.clearExplainChat = function(problemId) {
+    const context = aiGuideContexts.get(problemId);
+    explainChatHistories.delete(problemId);
+    if (context) context.explainChatError = '';
+    renderExplainChatPanel(problemId);
+    const panel = document.getElementById(`ai-panel-${problemId}`);
+    panel?.querySelector('.ai-explain-chat-input')?.focus();
+  };
+
+  window.sendExplainChatMessage = async function(problemId, rawText) {
+    const context = aiGuideContexts.get(problemId);
+    const panel = document.getElementById(`ai-panel-${problemId}`);
+    const host = panel?.querySelector('[data-explain-chat-panel]');
+    if (!context?.rawGuide || !host) return false;
+    if (context.explainChatBusy) return false;
+
+    const isEn = window.currentLang === 'en';
+    const question = String(rawText ?? host.querySelector('.ai-explain-chat-input')?.value ?? '').trim();
+    if (!question) return false;
+
+    const history = explainChatHistories.get(problemId) || [];
+    const priorMessages = history.map(item => ({ role: item.role, content: item.content }));
+    history.push({ role: 'user', content: question });
+    explainChatHistories.set(problemId, history);
+
+    context.explainChatBusy = true;
+    context.explainChatError = '';
+    host.hidden = false;
+    renderExplainChatPanel(problemId);
+
+    const stopKeepAlive = keepSessionAlive();
+    try {
+      const response = await fetch('/api/ai-guide', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'explain_chat',
+          problemId,
+          problemTitle: context.problemTitle,
+          problemContent: context.problemContent,
+          contentKey: context.problemKey || '',
+          topic: context.topic,
+          examTitle: context.examTitle,
+          knowledge: context.rawGuide.knowledge || '',
+          intuition: context.rawGuide.intuition || '',
+          solution: context.rawGuide.solution || '',
+          pitfalls: context.rawGuide.pitfalls || '',
+          messages: priorMessages,
+          question,
+          lang: isEn ? 'en' : 'vi'
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      const answer = result?.data?.answer;
+      if (!response.ok || !result.success || !answer) {
+        throw new Error(result?.error || (isEn ? 'Could not generate an explanation.' : 'AI chưa thể trả lời câu hỏi này.'));
+      }
+      history.push({
+        role: 'assistant',
+        content: answer,
+        followUps: Array.isArray(result?.data?.suggestedFollowUps) ? result.data.suggestedFollowUps : []
+      });
+      explainChatHistories.set(problemId, history);
+      return true;
+    } catch (error) {
+      context.explainChatError = error.message || (isEn ? 'Explanation request failed.' : 'Gặp lỗi khi kết nối tới AI giải thích.');
+      return false;
+    } finally {
+      stopKeepAlive();
+      context.explainChatBusy = false;
+      renderExplainChatPanel(problemId);
+      host.querySelector('.ai-explain-chat-input')?.focus();
+    }
+  };
 })();

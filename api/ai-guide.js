@@ -47,6 +47,11 @@ guideSchema.required.push('geometry');
 Object.assign(verifierSchema.properties, { geometryApproved: { type: 'boolean' }, correctedGeometryApproved: { type: 'boolean' }, correctedGeometry: geometrySchema });
 verifierSchema.required.push('geometryApproved', 'correctedGeometryApproved', 'correctedGeometry');
 
+const explainChatSchema = { type: 'object', properties: {
+  answer: { type: 'string' },
+  suggestedFollowUps: stringArray
+}, required: ['answer', 'suggestedFollowUps'], additionalProperties: false };
+
 export const socraticSchema = { type: 'object', properties: {
   message: { type: 'string' }, question: { type: 'string' }, focus: { type: 'string' },
   hintLevel: { type: 'integer' }, stage: { type: 'string' }, correctSoFar: { type: 'boolean' },
@@ -378,6 +383,107 @@ RULES:
         success: true,
         source: decomposer?.model === 'deterministic-fallback' ? 'fallback_problem_decomposer' : 'gemini_problem_decomposer',
         data: { decomposer, problemKey: contentKey, model: decomposer?.model || 'gemini-3.5-flash' }
+      });
+    }
+
+    // ── Explain Chat: Interactive Q&A chatbot about the generated solution ──
+    if (body.mode === 'explain_chat') {
+      const question = text(body.question, 4000).trim();
+      if (!question) {
+        return res.status(400).json({
+          success: false,
+          error: outputLanguage === 'English' ? 'Please enter a question about the solution.' : 'Vui lòng nhập câu hỏi về lời giải.'
+        });
+      }
+      const solution = text(body.solution, 100000).trim();
+      const knowledge = text(body.knowledge, 30000).trim();
+      const intuition = text(body.intuition, 30000).trim();
+      const pitfalls = text(body.pitfalls, 30000).trim();
+      if (!solution && !intuition && !knowledge) {
+        return res.status(400).json({
+          success: false,
+          error: outputLanguage === 'English' ? 'No solution context available to explain.' : 'Chưa có nội dung lời giải để giải thích.'
+        });
+      }
+
+      const history = (Array.isArray(body.messages) ? body.messages : [])
+        .slice(-14)
+        .map(item => ({
+          role: item?.role === 'user' ? 'Student' : 'Tutor',
+          content: text(item?.content, 4000).trim()
+        }))
+        .filter(item => item.content);
+
+      const guideSections = [
+        knowledge ? `1. ESSENTIAL KNOWLEDGE:\n${knowledge}` : '',
+        intuition ? `2. KEY INSIGHTS & ANALYSIS:\n${intuition}` : '',
+        solution ? `3. DETAILED SOLUTION:\n${solution}` : '',
+        pitfalls ? `4. PITFALLS & NOTES:\n${pitfalls}` : ''
+      ].filter(Boolean).join('\n\n');
+
+      const historyText = history.length
+        ? history.map(turn => `${turn.role}: ${turn.content}`).join('\n\n')
+        : '(Start of conversation)';
+
+      const chatPrompt = `You are helping a student deeply understand the solution to a math problem. Answer in ${outputLanguage}.
+${common}
+
+SOLUTION GUIDE BEING DISCUSSED:
+${guideSections}
+
+CONVERSATION SO FAR:
+${historyText}
+
+STUDENT'S NEW QUESTION:
+${question}
+
+INSTRUCTIONS:
+- Directly answer the student's question with pedagogical clarity, referencing the exact steps/ideas in the solution guide above.
+- If they ask "why" a step or substitution was chosen, explain the mathematical motivation and intuition.
+- If they ask for clarification on an algebraic/geometric step, expand intermediate steps clearly (and use small concrete examples when helpful).
+- If they suggest an alternative approach or spot a potential gap, evaluate it honestly and rigorously.
+- ${mathFormat}
+- Also provide 2 to 3 concise, natural follow-up questions in suggestedFollowUps (in ${outputLanguage}) that the student might want to ask next.`;
+
+      const chatInstruction = `You are an expert, patient ${academicContext} tutor explaining an existing solution in a multi-turn conversation. Stay strictly accurate, helpful, and focused on deep understanding. Write entirely in ${outputLanguage}.`;
+
+      const chatResult = await generateWithFallback(
+        () => generateJson({
+          contents: withBookImages(chatPrompt, bookImages),
+          schema: explainChatSchema,
+          systemInstruction: chatInstruction,
+          models: [process.env.GEMINI_CHAT_MODEL || process.env.GEMINI_SOLVER_MODEL || 'gemini-3.5-flash'],
+          timeoutMs: Math.max(15_000, Math.min(90_000, remainingBudget())),
+          totalTimeoutMs: Math.max(15_000, Math.min(90_000, remainingBudget())),
+          temperature: 0.6
+        }),
+        () => generateVerifierJson({
+          input: chatPrompt,
+          imageDataUrls: bookImages,
+          schema: explainChatSchema,
+          model: process.env.GEMINI_VERIFY_MODEL || 'gemini-3.5-flash',
+          timeoutMs: Math.max(15_000, Math.min(90_000, remainingBudget())),
+          totalTimeoutMs: Math.max(15_000, Math.min(90_000, remainingBudget())),
+          maxOutputTokens: 6_000,
+          reasoningEffort: 'medium',
+          systemInstruction: chatInstruction
+        }),
+        { stage: 'explain_chat' }
+      );
+
+      const answer = text(chatResult?.data?.answer, 20000).trim();
+      if (!answer) {
+        throw new Error(outputLanguage === 'English' ? 'Empty explanation returned.' : 'AI chưa trả về nội dung giải thích.');
+      }
+      const suggestedFollowUps = (Array.isArray(chatResult?.data?.suggestedFollowUps) ? chatResult.data.suggestedFollowUps : [])
+        .slice(0, 3)
+        .map(item => text(item, 240).trim())
+        .filter(Boolean);
+
+      return res.status(200).json({
+        success: true,
+        source: 'gemini_explain_chat',
+        data: { answer, suggestedFollowUps }
       });
     }
     const solverPrompt = `Produce a complete ${academicContext} solution in ${outputLanguage}.\n${common}\n${mathematicalAuditInstruction}\n${geometryInstruction} ${problemSpecificGuidance} For non-geometric problems, include in degeneracyChecks a concrete explanation that geometric degeneracies do not apply and identify the boundary/domain cases checked. First enumerate every requested part. Give exact final results and every equality case when applicable. Check boundary cases, indices, signs and quantifiers. The reference is evidence, not permission to copy an error. ${mathFormat} Use Markdown and MathJax $...$ or $$...$$; do not use itemize, enumerate, align or textbf.`;
