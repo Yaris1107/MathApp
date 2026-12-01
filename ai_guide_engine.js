@@ -328,7 +328,7 @@
       ? `<span class="prof-badge ai-guide-admin-edited-badge" style="background:#f3e8ff;color:#6b21a8;">✏️ ${isEn ? 'Admin edited' : 'Admin đã chỉnh sửa'}</span>`
       : '';
     const persistedBadge = guideData.persisted
-      ? `<span class="prof-badge ai-guide-persisted-badge" style="background:#e0f2fe;color:#075985;">☁ ${isEn ? 'Loaded from the database' : 'Đã tải từ cơ sở dữ liệu'}</span>`
+      ? `<span class="prof-badge ai-guide-persisted-badge" style="background:#e0f2fe;color:#075985;">☁ ${guideData.autoSavedSample ? (isEn ? 'Auto-saved as sample solution (5.0/5.0)' : 'Đã tự động lưu bài giải mẫu (5.0/5.0)') : (isEn ? 'Loaded from the database' : 'Đã tải từ cơ sở dữ liệu')}</span>`
       : '';
     const canDeleteSaved = guideData.persisted && /^[a-f\d]{24}$/i.test(String(guideData.savedGuideId || '')) &&
       ['admin', 'teacher'].includes(window.VMOAuth?.getSession?.()?.role);
@@ -711,8 +711,16 @@
           pitfalls: formatMarkdownToHtml(result.data.pitfalls),
           dna: result.data.dna || null,
           redTeam: result.data.redTeam || null,
-          quality: result.data.quality || null
+          quality: result.data.quality || null,
+          persisted: Boolean(result.data.autoSavedSample),
+          autoSavedSample: Boolean(result.data.autoSavedSample),
+          savedGuideId: result.data.savedGuideId || ''
         };
+        if (result.data.autoSavedSample && typeof window.showVMOToast === 'function') {
+          window.showVMOToast(window.currentLang === 'en'
+            ? 'Perfect 5.0/5.0 solution automatically saved as a sample in the database!'
+            : 'Lời giải đạt 5.0/5.0 đã được tự động lưu vào cơ sở dữ liệu làm bài giải mẫu!', true);
+        }
       } else {
         throw new Error(result.error || 'AI chưa tạo được lời giải đạt chuẩn');
       }

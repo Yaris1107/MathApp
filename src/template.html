@@ -37,6 +37,9 @@ window.MathJax = {
     typeset: false,
     ready: () => {
       MathJax.startup.defaultReady();
+      if (window.MathAppLatex?.installMathJaxSelfHealer) {
+        window.MathAppLatex.installMathJaxSelfHealer(MathJax);
+      }
       const renderedRoots = new WeakSet();
       window.renderMathInContainer = async (root, force = false) => {
         if (!root) return;
@@ -88,6 +91,7 @@ try { if (!localStorage.getItem('vmo-theme')) localStorage.setItem('vmo-theme', 
 </script>
 
 <!-- Synchronous Auth Gate: Chặn truy cập nếu chưa đăng nhập -->
+<script src="math_sanitizer.js?v=20261201_latex"></script>
 <script src="education_access.js?v=20261025"></script>
 <script src="auth.js?v=20260915_2"></script>
 <script>

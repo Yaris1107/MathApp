@@ -153,6 +153,70 @@ async function persistMathDna({ problemKey, title, topic, dna, username }) {
   }
 }
 
+async function autoPersistPerfectGuideSample({ session, body, problemContent, reference, data, score }) {
+  if (score < 5 || !process.env.MONGODB_URI) return null;
+  const problemKey = text(body.contentKey || body.problemKey || body.problemId, 180);
+  if (!problemKey) return null;
+  try {
+    const db = await getDb();
+    const existing = await db.collection('submissions').findOne(
+      { problemKey, submissionKind: 'ai_guide', deletedAt: { $exists: false } },
+      { projection: { _id: 1, adminVerified: 1, aiGuideAdminEdited: 1, 'aiGuide.quality.score': 1 } }
+    );
+    if (existing && (existing.adminVerified || existing.aiGuideAdminEdited || String(existing.aiGuide?.quality?.score || '') === '5.0/5.0')) {
+      return { autoSavedSample: false, savedGuideId: String(existing._id) };
+    }
+    const now = new Date();
+    const solutionContent = [data.knowledge, data.intuition, data.solution, data.pitfalls]
+      .map(s => String(s || '').trim()).filter(Boolean).join('\n\n').slice(0, 50_000);
+    if (!solutionContent) return null;
+    const topic = text(reference?.topic || body.topic, 120);
+    const problemTitle = text(body.problemTitle, 500) || `AI Hướng dẫn - ${topic || 'Bài toán VMO'}`;
+    const doc = {
+      problemId: text(body.problemId, 180) || problemKey,
+      problemKey,
+      setId: '',
+      sourceType: text(body.sourceType, 80),
+      sourceGroup: text(body.sourceGroup, 80),
+      problemTitle,
+      problemSnapshot: {
+        contentKey: problemKey,
+        title: problemTitle,
+        setTitle: text(body.examTitle, 500),
+        sourceType: text(body.sourceType, 80),
+        sourceGroup: text(body.sourceGroup, 80),
+        topic,
+        content: text(problemContent, 50_000),
+        version: 1
+      },
+      userId: String(session?.sub || 'system'),
+      username: text(session?.username, 120) || 'system',
+      authorName: text(session?.fullName || session?.username, 120) || 'Gia sư AI',
+      solutionContent,
+      hasImage: false,
+      status: 'sample_5_0',
+      verdictLabel: 'Bài giải mẫu AI (5.0/5.0)',
+      score: '5.0/5.0',
+      evaluation: null,
+      submissionKind: 'ai_guide',
+      isSampleSolution: true,
+      aiGuide: data,
+      aiGuideAdminEdited: false,
+      aiGuideEditedBy: '',
+      aiGuideEditedAt: null,
+      adminVerified: false,
+      adminVerifiedAt: null,
+      createdAt: now,
+      updatedAt: now
+    };
+    const inserted = await db.collection('submissions').insertOne(doc);
+    return { autoSavedSample: true, savedGuideId: String(inserted.insertedId) };
+  } catch (err) {
+    console.warn('[AI GUIDE auto-save sample]', err?.message || err);
+    return null;
+  }
+}
+
 export default async function handler(req, res) {
   prepare(res);
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -568,6 +632,11 @@ INSTRUCTIONS:
     }
     Object.assign(data, selectGuideGeometry(solved.data, verified.data, repaired, reference.topic || body.topic));
     data.quality = { degeneracyChecks: repaired ? verified.data.correctedDegeneracyChecks : verified.data.degeneracyChecks, verified: true, score: `${score.toFixed(1)}/5.0`, repaired, solverProvider: solved.provider, verifierProvider: 'google', usedTrustedReference: Boolean(reference?.content), referenceOrigin: reference?.origin || '', retrieval: reference.retrieval, summary: text(verified.data.summary, 1000) };
+    const persistedSample = await autoPersistPerfectGuideSample({ session, body, problemContent, reference, data, score });
+    if (persistedSample) {
+      data.autoSavedSample = persistedSample.autoSavedSample;
+      data.savedGuideId = persistedSample.savedGuideId;
+    }
     return res.status(200).json({
       success: true,
       source: 'gemini_verified',

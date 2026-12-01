@@ -159,4 +159,38 @@ import { JSDOM } from 'jsdom';
   window.close();
 }
 
+// 4. Test MathAppLatex Self-Healing MathJax Interceptor in math_sanitizer.js
+{
+  const dom = new JSDOM(`<!doctype html><html><body><div id="healer-box"><span>$x_\\frac{1}{2}$</span></div></body></html>`, {
+    runScripts: 'outside-only',
+    url: 'https://example.test/'
+  });
+  const { window } = dom;
+  window.eval(fs.readFileSync(new URL('../math_sanitizer.js', import.meta.url), 'utf8'));
+
+  let pass = 0;
+  const mockMathJax = {
+    typesetPromise: async els => {
+      pass++;
+      for (const el of els) {
+        if (pass === 1) {
+          el.innerHTML = `<mjx-container><mjx-merror>Missing open brace for subscript</mjx-merror><mjx-assistive-mml><math><semantics><annotation encoding="application/x-tex">x_\\frac{1}{2} + \\tg x</annotation></semantics></math></mjx-assistive-mml></mjx-container>`;
+        } else {
+          el.innerHTML = `<mjx-container class="healed-ok">${el.textContent}</mjx-container>`;
+        }
+      }
+    }
+  };
+
+  window.MathAppLatex.installMathJaxSelfHealer(mockMathJax);
+  const box = window.document.getElementById('healer-box');
+  await mockMathJax.typesetPromise([box]);
+
+  assert.equal(pass, 2, 'Self-healer must automatically detect mjx-merror and re-typeset repaired TeX');
+  assert.equal(box.querySelectorAll('mjx-merror').length, 0, 'No mjx-merror should remain after self-healing');
+  assert.ok(box.textContent.includes('_{\\frac{1}{2}}'), 'Missing open brace must be healed');
+  assert.ok(box.textContent.includes('\\tan x'), 'Vietnamese \\tg macro must be healed to \\tan');
+  window.close();
+}
+
 console.log('LaTeX rendering & normalization across modules: OK');
