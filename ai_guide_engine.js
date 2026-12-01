@@ -983,9 +983,9 @@
     wrap.append(header);
 
     if (report.summary) {
-      const summary = document.createElement('p');
+      const summary = document.createElement('div');
       summary.className = 'ai-insight-summary';
-      summary.textContent = report.summary;
+      summary.innerHTML = formatMarkdownToHtml(report.summary);
       wrap.append(summary);
     }
 
@@ -1024,19 +1024,19 @@
         const meta = document.createElement('div');
         meta.className = 'ai-redteam-meta';
         meta.textContent = `${pick(RED_TEAM_SEVERITY_TEXT, item.severity || 'major')} · ${pick(RED_TEAM_TYPE_TEXT, item.type || 'logic')}${item.step ? ` · ${isEn ? 'step' : 'bước'} ${item.step}` : ''}`;
-        const reason = document.createElement('p');
-        reason.textContent = item.reason || item.claim || '';
+        const reason = document.createElement('div');
+        reason.innerHTML = formatMarkdownToHtml(item.reason || item.claim || '');
         li.append(meta, reason);
         if (item.proposedFix) {
-          const fix = document.createElement('p');
+          const fix = document.createElement('div');
           fix.className = 'ai-redteam-fix';
-          fix.textContent = `${isEn ? 'Fix: ' : 'Cách sửa: '}${item.proposedFix}`;
+          fix.innerHTML = formatMarkdownToHtml(`${isEn ? '**Fix:** ' : '**Cách sửa:** '}${item.proposedFix}`);
           li.append(fix);
         }
         if (item.counterexample) {
-          const counter = document.createElement('p');
+          const counter = document.createElement('div');
           counter.className = 'ai-redteam-counterexample';
-          counter.textContent = `${isEn ? 'Counterexample: ' : 'Phản ví dụ: '}${item.counterexample}`;
+          counter.innerHTML = formatMarkdownToHtml(`${isEn ? '**Counterexample:** ' : '**Phản ví dụ:** '}${item.counterexample}`);
           li.append(counter);
         }
         list.append(li);
@@ -1055,6 +1055,7 @@
     }
     host.replaceChildren(wrap);
     host.hidden = false;
+    if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([host]).catch(() => {});
   }
 
   function renderDnaPanel(panel, dna) {
@@ -1102,10 +1103,12 @@
       wrap.append(chips);
     }
 
+    const formatInsightInline = value => formatMarkdownToHtml(value).replace(/^<p>([\s\S]*)<\/p>$/i, '$1');
+
     if (dna.insight) {
-      const insight = document.createElement('p');
+      const insight = document.createElement('div');
       insight.className = 'ai-dna-insight';
-      insight.textContent = dna.insight;
+      insight.innerHTML = formatMarkdownToHtml(dna.insight);
       wrap.append(insight);
     }
 
@@ -1119,7 +1122,7 @@
       dependencies.forEach(item => {
         const li = document.createElement('li');
         const used = item.used ? (isEn ? 'used' : 'được dùng') : (isEn ? 'not used' : 'không dùng');
-        li.textContent = `${item.hypothesis} (${used}): ${item.consequenceIfRemoved}`;
+        li.innerHTML = formatInsightInline(`${item.hypothesis} (${used}): ${item.consequenceIfRemoved}`);
         list.append(li);
       });
       wrap.append(heading, list);
@@ -1134,7 +1137,7 @@
       list.className = 'ai-dna-list';
       prerequisites.forEach(item => {
         const li = document.createElement('li');
-        li.textContent = `${item.concept}: ${item.whyNeeded}`;
+        li.innerHTML = formatInsightInline(`**${item.concept}:** ${item.whyNeeded}`);
         list.append(li);
       });
       wrap.append(heading, list);
@@ -1145,6 +1148,7 @@
     wrap.append(similar);
     host.replaceChildren(wrap);
     host.hidden = false;
+    if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([host]).catch(() => {});
   }
 
   function mountGuideInsights(panel, guide) {
@@ -1761,6 +1765,7 @@
       if (body.endsWith(')') && closes > opens) { body = body.slice(0, -1); suffix = ')' + suffix; }
       return body ? `${prefix}${protect(`$${body}$`)}${suffix}` : `${prefix}${formula}`;
     };
+    // Phục hồi các hàm toán bị thiếu backslash trước khi tách (sum_{...}, prod_{...}, lim_{...}, sqrt(...))
     let text = String(value || '')
       .replace(/[\u200B-\u200D\uFEFF]/g, '')
       .replace(/\u00A0/g, ' ')
@@ -1780,6 +1785,12 @@
       .replace(guideMathPattern(), protect)
       .replace(/\\begin\{(aligned\*?|alignedat\*?|cases|gathered|matrix|pmatrix|bmatrix)\}([\s\S]*?)\\end\{\1\}/g,
         block => protect(`$$${normalizeAlignedTags(block)}$$`));
+
+    // Phục hồi sum_{...}, prod_{...}, lim_{...}, sqrt(...) bị thiếu dấu "\" ngoài math
+    text = text
+      .replace(/(?<![a-zA-Z\\])(sum|prod|lim|limsup|liminf)(_\{[^{}]+\}|_[A-Za-z0-9]+(?:\^\{[^{}]+\}|\^[A-Za-z0-9]+)?)/g, '\\$1$2')
+      .replace(/(?<![a-zA-Z\\])sqrt\(([^()\n]+)\)/g, '\\sqrt{$1}')
+      .replace(/(?<![a-zA-Z\\])sqrt\{([^{}\n]+)\}/g, '\\sqrt{$1}');
 
     // Gemini đôi khi trả TeX đúng cú pháp nhưng quên delimiter MathJax.
     // Bọc nguyên dòng đối với các phép biến đổi/công thức độc lập.
@@ -1802,9 +1813,14 @@
     text = text.replace(/(^|[\s(])((?:\d+\s*,\s*)+\\ldots\s*,\s*[A-Za-z0-9_{}^+\-]+)(?=$|[\s),;:.])/g,
       (_, prefix, formula) => wrapInlineMath(prefix, formula));
 
-    // Bọc các công thức nằm trong câu văn, gồm cả hai vế nhiều hạng tử.
-    text = text.replace(/(^|[\s(,;:])((?:\\(?:frac|sqrt)\{[^\n]+|[+\-]?(?:\d+\/)?[A-Za-z0-9](?:[A-Za-z0-9_{}^+\-*/().]|\\[A-Za-z]+)*)(?:\s*(?:=|>|<|≥|≤|≠|→|\\to\b|\\ge\b|\\le\b|\\ne\b)\s*(?:\\(?:frac|sqrt)\{[^\n]+|[+\-]?(?:\d+\/)?[A-Za-z0-9](?:[A-Za-z0-9_{}^+\-*/().]|\\[A-Za-z]+)*))+)(?=$|[\s,;:])/g,
-      (_, prefix, formula) => wrapInlineMath(prefix, formula));
+    // Bọc các công thức nằm trong câu văn, gồm cả hai vế nhiều hạng tử (kể cả \sum, \prod, \lim, \sqrt).
+    const inlineTerm = '(?:\\\\(?:sum|prod|lim|limsup|liminf)(?:_\\{[^{}]+\\}|_[A-Za-z0-9]+)(?:\\^\\{[^{}]+\\}|\\^[A-Za-z0-9]+)?\\s*)?(?:\\\\(?:frac|sqrt)\\{[^\\n]+|[+\\-]?(?:\\d+\\/)?[A-Za-z0-9](?:[A-Za-z0-9_{}^+\\-*/().]|\\\\[A-Za-z]+(?:\\{[^{}]*\\})?)*)';
+    const inlineRel = '(?:=|==|>|<|≥|≤|≠|→|\\\\to\\b|\\\\ge\\b|\\\\le\\b|\\\\ne\\b|\\\\equiv\\b)';
+    text = text.replace(new RegExp(`(^|[\\s(,;:])(${inlineTerm}(?:\\s*(?:${inlineRel}|[+\\-*/])\\s*${inlineTerm})+)(?=$|[\\s,;:])`, 'g'),
+      (_, prefix, formula) => {
+        if (!/[=<>≥≤≠→_^\\/]/.test(formula)) return `${prefix}${formula}`;
+        return wrapInlineMath(prefix, formula);
+      });
 
     // Các biểu thức chỉ số/số mũ đứng độc lập, ví dụ u_n, u_{n+1}^2.
     text = text.replace(/(^|[\s(,;:])((?:\d+\/)?[A-Za-z](?:_\{[^{}]+\}|_[A-Za-z0-9]+|\^\{[^{}]+\}|\^[A-Za-z0-9]+)(?:[A-Za-z0-9_{}^+\-*/.]|\\[A-Za-z]+)*)(?=$|[\s),;:.])/g,

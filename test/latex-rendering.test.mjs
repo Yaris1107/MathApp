@@ -70,4 +70,93 @@ import { JSDOM } from 'jsdom';
   window.close();
 }
 
+// 3. Test AI Red Team & Math DNA LaTeX rendering in ai_guide_engine.js
+{
+  const dom = new JSDOM(`<!doctype html><html><body><div class="tab-pane active">
+    <article class="exam-card"><h3 class="exam-title">Đề</h3>
+      <div class="problem-item" id="q-rt"><div class="problem-header"><div class="problem-id"><span>Câu 1</span></div><span class="badge-topic">Dãy số</span></div>
+      <div class="problem-content">Cho dãy $x_{n+1}$.</div></div>
+    </article>
+  </div></body></html>`, { runScripts: 'outside-only', url: 'https://example.test/' });
+  const { window } = dom;
+  let typesetCount = 0;
+  window.VMOAuth = { getSession: () => ({ role: 'student', username: 'u' }) };
+  window.MathJax = { typesetPromise: async () => { typesetCount++; }, typesetClear: () => {} };
+  window.showVMOToast = () => {};
+  window.VMODataService = {
+    getLatestAiGuide: async () => ({
+      _id: '507f1f77bcf86cd799439011',
+      aiGuide: {
+        branch: 'Dãy số',
+        knowledge: 'Dãy số.',
+        intuition: 'Ý tưởng.',
+        solution: 'Lời giải đủ dài để kiểm tra phản biện độc lập với tổng quát x_{n+1} = sum_{i=1}^n sqrt(1+x_i) / n và các bước chi tiết tiếp theo trong chứng minh.',
+        pitfalls: 'Lưu ý.'
+      }
+    })
+  };
+  window.fetch = async (url, opts) => {
+    const body = JSON.parse(opts.body);
+    if (body.mode === 'redteam') {
+      return {
+        ok: true,
+        json: async () => ({
+          success: true,
+          data: {
+            redTeam: {
+              verdict: 'concerns',
+              summary: 'Cần kiểm tra lại x_{n+1} = sum_{i=1}^n sqrt(1+x_i) / n khi $n \\ge 1$.',
+              confirmedObjections: [{
+                severity: 'major',
+                type: 'edge_case',
+                step: 1,
+                reason: 'Chưa xét $0 < x_1 < 1$ trong x_{n+1} = sum_{i=1}^n sqrt(1+x_i) / n.',
+                proposedFix: 'Bổ sung đánh giá với \\frac{x_1}{n}.',
+                counterexample: ''
+              }]
+            }
+          }
+        })
+      };
+    }
+    if (body.mode === 'dna') {
+      return {
+        ok: true,
+        json: async () => ({
+          success: true,
+          data: {
+            dna: {
+              primaryTechnique: { id: 'induction', label: 'Quy nạp' },
+              techniqueTags: [{ id: 'induction', label: 'Quy nạp' }],
+              insight: 'Dùng bất đẳng thức cho x_{n+1} = sum_{i=1}^n sqrt(1+x_i) / n.',
+              hypothesisDependencies: [{ hypothesis: '$x_1 > 0$', used: true, consequenceIfRemoved: 'Căn thức $\\sqrt{1+x_i}$ không xác định.' }],
+              prerequisites: [{ concept: 'BĐT Cauchy–Schwarz', whyNeeded: 'Đánh giá $\\sum_{i=1}^n \\sqrt{1+x_i}$.' }],
+              difficulty: 4
+            }
+          }
+        })
+      };
+    }
+    return { ok: true, json: async () => ({ success: true, data: {} }) };
+  };
+  window.eval(fs.readFileSync(new URL('../geometry_diagram.js', import.meta.url), 'utf8'));
+  window.eval(fs.readFileSync(new URL('../ai_guide_engine.js', import.meta.url), 'utf8'));
+  window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
+  await window.openAIGuide(window.document.querySelector('.btn-ai-guide'));
+  const panel = window.document.querySelector('.ai-guide-panel');
+  const problemId = panel.id.replace('ai-panel-', '');
+
+  await window.openRedTeam(problemId);
+  const rtHtml = panel.querySelector('[data-redteam-panel]').innerHTML;
+  assert.ok(rtHtml.includes('\\sum_{i=1}^n') && rtHtml.includes('\\sqrt{1+x_i}'), 'Red Team must convert bare sum/sqrt into valid LaTeX');
+  assert.ok(rtHtml.includes('0 &lt; x_1 &lt; 1'), 'Red Team must escape < in math HTML');
+
+  await window.openMathDna(problemId);
+  const dnaHtml = panel.querySelector('[data-dna-panel]').innerHTML;
+  assert.ok(dnaHtml.includes('\\sum_{i=1}^n') && dnaHtml.includes('\\sqrt{1+x_i}'), 'Math DNA must convert bare sum/sqrt into valid LaTeX');
+  assert.ok(typesetCount >= 2, 'MathJax.typesetPromise must be called for Red Team and Math DNA panels');
+
+  window.close();
+}
+
 console.log('LaTeX rendering & normalization across modules: OK');
