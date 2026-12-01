@@ -577,6 +577,14 @@ export default async function handler(req, res) {
 
       if (resource === 'exam_catalog') {
         const examFilter = { category: cleanText(req.query?.category, 80) || 'tst-national', status: { $ne: 'deleted' } };
+        if (examFilter.category === 'specialized-admission' && process.env.MONGODB_URI) {
+          try {
+            const { ensureAdmissionSeedData } = await import('../lib/admission-seed.js');
+            await ensureAdmissionSeedData(db);
+          } catch (seedErr) {
+            console.warn('[Admission seed skipped]', seedErr?.message || seedErr);
+          }
+        }
         if (!['admin', 'teacher'].includes(session.role)) examFilter.status = 'published';
         if (examFilter.category === 'university' && req.query?.courseId) {
           if (!await resolveUniversityCourse(db,req.query.courseId)) return res.status(400).json({ success: false, error: 'Học phần không hợp lệ' });

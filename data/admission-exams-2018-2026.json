@@ -1,0 +1,3252 @@
+{
+  "generatedAt": "2026-12-01T16:38:07.705Z",
+  "count": 75,
+  "exams": [
+    {
+      "index": 1,
+      "year": "2018-2019",
+      "schoolId": "ha-noi-ha-noi-amsterdam",
+      "schoolName": "Trường THPT chuyên Hà Nội – Amsterdam",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-ha-noi-amsterdam-2018-2019",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Hà Nội – Amsterdam (2018-2019)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài I",
+          "topic": "Đại số",
+          "content": "Bài I (2,0 điểm): 1) Giải phương trình: $x^2 - 6x + 6 = 2\\sqrt{x - 1}$.\n2) Giải hệ phương trình: $x^3 + y^3 = 9$ và $x^2 + 2y^2 = x + 4y$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài II",
+          "topic": "Số học",
+          "content": "Bài II (2,0 điểm): 1) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn $x^2 + 2y^2 + 2xy = y + 2$.\n2) Cho a, b là các số nguyên dương thỏa mãn $a^2 + b^2$ chia hết cho ab. Tính giá trị của biểu thức $A = (a^2 + b^2) /$(2ab)."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài III",
+          "topic": "Bất đẳng thức",
+          "content": "Bài III (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a / (b^2 + 1) + b / (c^2 + 1) + c / (a^2 + 1) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài IV",
+          "topic": "Hình học",
+          "content": "Bài IV (3,0 điểm): Cho đường tròn $(O)$ và dây cung BC cố định không đi qua tâm O. Điểm A di động trên cung lớn BC sao cho tam giác ABC nhọn và $AB < AC$.Các đường cao AD, BE, CF của tam giác ABC cắt nhau tại H. Đường thẳng EF cắt đường thẳng BC tại K. \n1) Chứng minh tứ giác BCEF nội tiếp và $KB \\cdot KC = KE \\cdot KF$.\n2) Đường thẳng AK cắt đường tròn $(O)$ tại điểm thứ hai là M. Chứng minh tứ giác AMFE nội tiếp và $MH \\perp AK$.\n3) Gọi I là trung điểm của BC. Chứng minh ba điểm M, H, I thẳng hàng và đường thẳng MH luôn đi qua một điểm cố định khi A di động."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài V",
+          "topic": "Số học",
+          "content": "Bài V (1,0 điểm): Trên bảng viết 2018 số tự nhiên liên tiếp từ 1 đến 2018. Mỗi bước, người ta xóa đi hai số a, b bất kỳ trên bảng và viết thêm số $|a - b|$.Sau 2017 bước, trên bảng còn lại đúng một số. Hỏi số còn lại đó có thể là số 0 được không? Vì sao?"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "year": "2019-2020",
+      "schoolId": "ha-noi-dai-hoc-su-pham",
+      "schoolName": "Trường THPT chuyên Đại học Sư phạm",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-dai-hoc-su-pham-2019-2020",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Đại học Sư phạm (2019-2020)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên ĐHSP Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Cho biểu thức $P = (x\\sqrt{x} - 1)/(x - \\sqrt{x}) - (x\\sqrt{x} + 1)/(x + \\sqrt{x}) + (x + 1)/\\sqrt{x}$ với $x > 0, x \\ne 1$.Rút gọn P và tìm tất cả các giá trị của x để $P = 9/2$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): 1) Giải phương trình: $(x + 1)\\sqrt{x_2 - 2x + 3} = x_2 + 1$.\n2) Tìm tất cả các số thực m để phương trình $x_2 - 2(m + 1)x + m^2 + 2 = 0$ có hai nghiệm phân biệt $x_1, x_2$ thỏa mãn $x_1^2 + x_2^2 = 10$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các số nguyên tố p, q thỏa mãn phương trình $p^2 - 2q^2 = 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O). Các đường cao BE, CF cắt nhau tại H. Gọi M là trung điểm của BC. Đường tròn ngoại tiếp tam giác AEF cắt đường tròn $(O)$ tại điểm thứ hai là K $(K \\ne A)$.\n1) Chứng minh ba điểm K, H, M thẳng hàng. \n2) Đường thẳng EF cắt BC tại S. Chứng minh $SK \\perp AM$.\n3) Gọi D là giao điểm của AH và BC. Chứng minh KD là tia phân giác của góc BKC."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Đại số",
+          "content": "Câu 5 (1,0 điểm): Cho 19 số tự nhiên khác nhau không vượt quá 36. Chứng minh rằng luôn tồn tại hai số trong 19 số đã cho có hiệu bằng 3 hoặc bằng 6."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "year": "2020-2021",
+      "schoolId": "ha-noi-khoa-hoc-tu-nhien",
+      "schoolName": "Trường THPT chuyên Khoa học Tự nhiên",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-khoa-hoc-tu-nhien-2020-2021",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Khoa học Tự nhiên (2020-2021)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên KHTN (ĐHQGHN) – Vòng 2 (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu I",
+          "topic": "Đại số",
+          "content": "Câu I (3,0 điểm): 1) Giải hệ phương trình: $x^2 + y^2 + xy + 1 = 4y$ và $y(x + y)^2 = 2x^2 + 7y + 2$.\n2) Giải phương trình: $\\sqrt{2x + 3} + \\sqrt{x + 1} = 3x + 2\\sqrt{2x^2 + 5x + 3} - 16$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu II",
+          "topic": "Bất đẳng thức",
+          "content": "Câu II (3,0 điểm): 1) Tìm tất cả các cặp số nguyên dương $(x; y)$ sao cho $(x^2 + 2) / (xy + 2)$ là một số nguyên. \n2) Cho a, b, c là các số thực dương thỏa mãn ab $+ bc + ca = 3$.Chứng minh rằng: $1 / (a^2 + 2) + 1 / (b^2 + 2) + 1 / (c^2 + 2) \\le 1$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu III",
+          "topic": "Hình học",
+          "content": "Câu III (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O). Phân giác trong góc BAC cắt BC tại D và cắt $(O)$ tại điểm thứ hai E. Đường tròn đường kính DE cắt $(O)$ tại điểm thứ hai F $(F \\ne E)$.\n1) Chứng minh đường thẳng AF đi qua trung điểm của đoạn thẳng BC. \n2) Gọi I là tâm đường tròn nội tiếp tam giác ABC. Đường thẳng FI cắt $(O)$ tại điểm thứ hai G. Chứng minh $AG \\perp BC$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu IV",
+          "topic": "Bất đẳng thức",
+          "content": "Câu IV (1,0 điểm): Cho bảng ô vuông kích thước $2020 \\times 2020$.Người ta điền vào mỗi ô vuông một trong các số $-1$,0, 1 sao cho tổng các số trong mỗi hàng và mỗi cột đều bằng 0. Tìm giá trị lớn nhất của tổng bình phương tất cả các số trên bảng."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "year": "2021-2022",
+      "schoolId": "tp-hcm-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-le-hong-phong-2021-2022",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2021-2022)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT TP. Hồ Chí Minh (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Cho phương trình $x_2 - 2(m - 1)x + m^2 - 3m = 0$.Tìm m để phương trình có hai nghiệm $x_1, x_2$ thỏa mãn $x_1^2 + x_2^2 - x1x^2 = 19$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): 1) Giải phương trình: $\\sqrt{3x + 1} - \\sqrt{6 - x} + 3x^2 - 14x - 8 = 0$.\n2) Giải hệ phương trình: $x^2 - 2xy + 3y^2 = 9$ và $2x^2 - 13xy + 15y^2 = 0$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 3 (1,5 điểm): Cho các số thực dương x, y, z thỏa mãn $x + y + z = 3$.Tìm giá trị nhỏ nhất của biểu thức: $P = x^2 / (x + 2y^2) + y^2 / (y + 2z^2) + z^2 / (z + 2x^2)$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Số học",
+          "content": "Bài 4 (1,5 điểm): Tìm tất cả các số tự nhiên n sao cho $n^4 + n^3 + 1$ là một số chính phương."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Hình học",
+          "content": "Bài 5 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O). Tiếp tuyến tại A của $(O)$ cắt đường thẳng BC tại T. Đường tròn tâm T bán kính TA cắt đoạn thẳng BC tại K. \n1) Chứng minh AK là tia phân giác của góc BAC. \n2) Lấy điểm P trên cung nhỏ AC của (O). Đường thẳng TP cắt $(O)$ tại điểm thứ hai Q. Chứng minh $PK / QK = PA / QA$."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "year": "2022-2023",
+      "schoolId": "tp-hcm-pho-thong-nang-khieu",
+      "schoolName": "Trường Phổ thông Năng khiếu",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-pho-thong-nang-khieu-2022-2023",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường Phổ thông Năng khiếu (2022-2023)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Trường Phổ thông Năng khiếu (ĐHQG TP.HCM) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Số học",
+          "content": "Bài 1 (2,0 điểm): Cho đa thức P(x) $= x^3 + ax2 + bx + c$ có các hệ số nguyên. Biết P(1) $= 2022$ và P(2) $= 2023$.Chứng minh rằng P(x) không có nghiệm nguyên."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình trên tập số thực: $x + y + z = 6$;xy $+ yz + zx = 11; x^3 + y^3 + z^3 = 36$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các bộ ba số nguyên dương $(a, b, c)$ sao cho $a^2 + b + c, b^2 + c + a$ và $c^2 + a + b$ đồng thời là các số chính phương."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (2,5 điểm): Cho tam giác ABC nội tiếp đường tròn $(O)$ với $AB < AC$.Gọi I là tâm đường tròn nội tiếp tam giác ABC. Đường thẳng AI cắt $(O)$ tại M $(M \\ne A)$.Đường tròn ngoại tiếp tam giác BIC cắt AB, AC lần lượt tại D, E $(D \\ne B, E \\ne C)$.\n1) Chứng minh $MD = ME$.\n2) Gọi N là giao điểm của DE và BC. Chứng minh $MN \\perp AM$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Tổ hợp",
+          "content": "Bài 5 (1,5 điểm): Trong một giải đấu cờ vua vòng tròn một lượt có 10 kỳ thủ tham gia (hai người bất kỳ đấu với nhau đúng một ván; thắng được 1 điểm, hòa được 0,5 điểm, thua được 0 điểm). Sau khi kết thúc giải, nhận thấy không có hai kỳ thủ nào bằng điểm nhau và kỳ thủ xếp thứ nhất không thua ván nào. Hỏi kỳ thủ xếp thứ nhì có thể đạt tối đa bao nhiêu điểm?"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "year": "2023-2024",
+      "schoolId": "nghe-an-phan-boi-chau",
+      "schoolName": "Trường THPT chuyên Phan Bội Châu",
+      "province": "Nghệ An",
+      "provinceId": "nghe-an",
+      "region": "TRUNG",
+      "targetAnchor": "admission-nghe-an-phan-boi-chau-2023-2024",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Phan Bội Châu (2023-2024)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nghệ An (Chuyên Phan Bội Châu) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): 1) Giải phương trình: $(x + 3)\\sqrt{2x^2 + 1} = x^2 + 3x + 3$.\n2) Giải hệ phương trình: $2x^2 - y^2 + xy + 3x - 3y = 0$ và $\\sqrt{x + y} + \\sqrt{2x + 1} = x + 3$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn $x^3 - y^3 = 2xy + 8$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn abc $= 1$.Chứng minh rằng: $1 / (a^3(b + c)) + 1 / (b^3(c + a)) + 1 / (c^3(a + b)) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O). Tiếp tuyến tại A của $(O)$ cắt đường thẳng BC tại P. Gọi M là trung điểm của BC. Đường thẳng PM cắt AB, AC lần lượt tại E, F. \n1) Chứng minh $PA^2 = PB \\cdot PC$ và $AE / BE = AF / CF$.\n2) Đường tròn ngoại tiếp tam giác AEF cắt $(O)$ tại điểm thứ hai K $(K \\ne A)$.Chứng minh $OK \\perp PK$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Số học",
+          "content": "Câu 5 (1,0 điểm): Cho tập hợp $S = {1; 2; 3; \\dots ; 2023}$.Tìm số nguyên dương k nhỏ nhất sao cho mọi tập con gồm k phần tử của S đều chứa ít nhất hai phần tử a, b thỏa mãn $a + b$ là một lũy thừa của 2."
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "year": "2024-2025",
+      "schoolId": "da-nang-le-quy-don",
+      "schoolName": "Trường THPT chuyên Lê Quý Đôn",
+      "province": "Đà Nẵng",
+      "provinceId": "da-nang",
+      "region": "TRUNG",
+      "targetAnchor": "admission-da-nang-le-quy-don-2024-2025",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Quý Đôn (2024-2025)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Đà Nẵng (Chuyên Lê Quý Đôn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): 1) Cho x, y, z là các số thực khác 0 thỏa mãn $x + y + z = 0$.Rút gọn biểu thức: $M = x^2/(x^2 - y^2 - z^2) + y^2/(y^2 - z^2 - x^2) + z^2/(z^2 - x^2 - y^2)$.\n2) Giải phương trình: $\\sqrt{x^2 + 12} + 5 = 3x + \\sqrt{x^2 + 5}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Số học",
+          "content": "Bài 2 (2,0 điểm): 1) Tìm tất cả các số nguyên dương n để $2^n + 3^n$ chia hết cho 5 và $n^2 + 1$ là số nguyên tố. \n2) Giải hệ phương trình: $x^2 + y^2 + x + y = 8$ và $xy(x + 1)(y + 1) = 12$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 3 (1,5 điểm): Cho các số thực dương x, y, z thỏa mãn $x + y + z = 6$.Tìm giá trị lớn nhất của biểu thức: $Q = xy / (z + 6) + yz / (x + 6) + zx / (y + 6)$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,5 điểm): Cho nửa đường tròn tâm O đường kính $AB =$2R. Điểm C thuộc nửa đường tròn (C \\ne A, B và AC < BC). Kẻ $CH \\perp AB$ tại H. Gọi I, K lần lượt là tâm đường tròn nội tiếp các tam giác ACH và BCH. Đường thẳng IK cắt AC, BC lần lượt tại M, N. \n1) Chứng minh tam giác CMN vuông cân tại C. \n2) Gọi D là giao điểm của AI và BK. Chứng minh $CD \\perp IK$ và xác định vị trí của C để diện tích tam giác CMN đạt giá trị lớn nhất."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Hình học",
+          "content": "Bài 5 (1,0 điểm): Chia 18 điểm nằm trong một hình vuông cạnh 1 thành các nhóm. Chứng minh rằng luôn chọn được 3 điểm trong 18 điểm đã cho tạo thành một tam giác có diện tích không vượt quá $1/16$."
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "year": "2025-2026",
+      "schoolId": "ha-noi-ha-noi-amsterdam",
+      "schoolName": "Trường THPT chuyên Hà Nội – Amsterdam",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-ha-noi-amsterdam-2025-2026",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Hà Nội – Amsterdam (2025-2026)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hà Nội (Chương trình GDPT 2018) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài I",
+          "topic": "Đại số",
+          "content": "Bài I (2,0 điểm): 1) Giải phương trình: $2x^2 - 5x + 1 = 3\\sqrt{x^3 - 1}$.\n2) Cho đa thức P(x) $= x^4 + ax3 + bx2 + cx + d$ với hệ số thực thỏa mãn P(1) $= 10$,P(2) $= 20$,P(3) $= 30$.Tính giá trị của $(P(12) + P(-8)) / 10$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài II",
+          "topic": "Số học",
+          "content": "Bài II (2,0 điểm): 1) Tìm tất cả các số nguyên tố p sao cho $p^2 + 2p$ là một số nguyên tố. \n2) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn $y^2 = x(x + 1)(x + 2)(x + 3)$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài III",
+          "topic": "Bất đẳng thức",
+          "content": "Bài III (2,0 điểm): Cho các số thực không âm a, b, c đôi một khác nhau thỏa mãn ab $+ bc + ca = 1$.Chứng minh rằng: $1 / (a - b)^2 + 1 / (b - c)^2 + 1 / (c - a)^2 \\ge 4$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài IV",
+          "topic": "Hình học",
+          "content": "Bài IV (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O). Gọi H là trực tâm tam giác ABC và M là trung điểm của BC. Đường tròn đường kính AH cắt $(O)$ tại điểm thứ hai T $(T \\ne A)$ và cắt các cạnh AB, AC lần lượt tại F, E. \n1) Chứng minh ba điểm T, H, M thẳng hàng. \n2) Tiếp tuyến tại B và C của $(O)$ cắt nhau tại S. Đường thẳng ST cắt $(O)$ tại điểm thứ hai L $(L \\ne T)$.Chứng minh $AL \\parallel BC$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài V",
+          "topic": "Tổ hợp",
+          "content": "Bài V (1,0 điểm): Một lớp chuyên Toán có 35 học sinh tham gia khảo sát gồm 5 bài toán. Biết rằng mỗi bài toán có đúng 21 học sinh giải được. Chứng minh rằng tồn tại hai học sinh sao cho mọi bài toán trong 5 bài đã cho đều được giải bởi ít nhất một trong hai học sinh đó."
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "year": "2026-2027",
+      "schoolId": "ha-noi-khoa-hoc-tu-nhien",
+      "schoolName": "Trường THPT chuyên Khoa học Tự nhiên",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-khoa-hoc-tu-nhien-2026-2027",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Khoa học Tự nhiên (2026-2027)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Khối Chuyên Khoa học Tự nhiên (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu I",
+          "topic": "Đại số",
+          "content": "Câu I (3,0 điểm): 1) Giải phương trình: $\\sqrt{x^2 + x + 2} + \\sqrt{x^2 - x + 2} = 2\\sqrt{x^2 + 2}$.\n2) Giải hệ phương trình: $x^3 - 3x^2 + 2x = y^3 - 3y^2 + 2y$ và $x^2 + y^2 + xy = 7$(với x \\ne y)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu II",
+          "topic": "Số học",
+          "content": "Câu II (3,0 điểm): 1) Tìm tất cả các số nguyên dương n sao cho $n^3 + 2026$ chia hết cho $n + 2$.\n2) Cho a, b, c là các số thực dương thỏa mãn $a + b + c = 3$.Chứng minh rằng: $\\sqrt{a / (b + c)} + \\sqrt{b / (c + a)} + \\sqrt{c / (a + b)} > 2$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu III",
+          "topic": "Hình học",
+          "content": "Câu III (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O). Gọi I là tâm đường tròn nội tiếp và $I_a$ là tâm đường tròn bàng tiếp góc A của tam giác ABC. Đoạn thẳng IIa cắt $(O)$ tại M. \n1) Chứng minh $MB = MC = MI =$ MIa. \n2) Gọi D là tiếp điểm của đường tròn nội tiếp (I) với cạnh BC, K là điểm đối xứng với D qua I. Chứng minh ba điểm A, K, M thẳng hàng."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu IV",
+          "topic": "Hình học",
+          "content": "Câu IV (1,0 điểm): Cho 2026 điểm phân biệt trên mặt phẳng sao cho không có ba điểm nào thẳng hàng. Mỗi đoạn thẳng nối hai điểm bất kỳ được tô bởi một trong hai màu xanh hoặc đỏ. Chứng minh rằng luôn tồn tại một tam giác có ba đỉnh thuộc tập điểm đã cho mà ba cạnh của nó được tô cùng một màu."
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "year": "2018-2019",
+      "schoolId": "ha-noi-khoa-hoc-tu-nhien",
+      "schoolName": "Trường THPT chuyên Khoa học Tự nhiên",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-khoa-hoc-tu-nhien-2018-2019",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Khoa học Tự nhiên (2018-2019)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên KHTN (ĐHQGHN) – Vòng 2 (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu I",
+          "topic": "Đại số",
+          "content": "Câu I (3,0 điểm): 1) Giải hệ phương trình: $x^2 + y^2 + x + y = 8$ và $x^2 + y^2 + xy = 7$.\n2) Giải phương trình: $\\sqrt{3x + 1} + \\sqrt{x + 3} = 2\\sqrt{2x + 3}$(với x \\ge -1/3)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu II",
+          "topic": "Bất đẳng thức",
+          "content": "Câu II (3,0 điểm): 1) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn $x^3 + y^3 - 3xy = 1$.\n2) Cho a, b, c là các số thực dương thỏa mãn abc $= 1$.Chứng minh rằng: $1 / (a + b + 1) + 1 / (b + c + 1) + 1 / (c + a + 1) \\le 1$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu III",
+          "topic": "Hình học",
+          "content": "Câu III (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), trực tâm H. Đường tròn đường kính AH cắt đường tròn $(O)$ tại điểm thứ hai D $(D \\ne A)$.Gọi M là trung điểm của đoạn thẳng BC. \n1) Chứng minh tứ giác BHCD là hình bình hành. \n2) Chứng minh ba điểm D, H, M thẳng hàng và DM cắt $(O)$ tại điểm thứ hai E sao cho $AE \\parallel DH$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu IV",
+          "topic": "Số học",
+          "content": "Câu IV (1,0 điểm): Trên bảng ô vuông kích thước $2018 \\times 2018$,người ta điền vào mỗi ô vuông một số nguyên sao cho hai ô vuông bất kỳ có chung một cạnh thì hiệu các số trong hai ô đó không vượt quá 1. Chứng minh rằng tồn tại một số nguyên xuất hiện trên bảng ít nhất 1010 lần."
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "year": "2018-2019",
+      "schoolId": "ha-noi-dai-hoc-su-pham",
+      "schoolName": "Trường THPT chuyên Đại học Sư phạm",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-dai-hoc-su-pham-2018-2019",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Đại học Sư phạm (2018-2019)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên ĐHSP Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Cho biểu thức $P = (x - 2\\sqrt{x} + 1)/(\\sqrt{x} - 1) + (x + \\sqrt{x})/\\sqrt{x}$ với $x > 0$ và $x \\ne 1$.\n1) Rút gọn biểu thức P. \n2) Tìm tất cả các giá trị của x để $P = 5$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): 1) Giải phương trình: $x_2 + 4x + 5 = 2\\sqrt{2x + 3}$(với x \\ge -3/2). \n2) Tìm tất cả các giá trị của tham số m để phương trình $x_2 - 2mx + m^2 - m + 1 = 0$ có hai nghiệm phân biệt $x_1, x_2$ thỏa mãn $x_1^2 + x_2^2 = 6$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các bộ ba số nguyên dương $(x; y; z)$ thỏa mãn phương trình $2^x + 3^y = z^2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho đường tròn $(O; R)$ và điểm A nằm ngoài đường tròn (O). Từ A kẻ hai tiếp tuyến AB, AC tới đường tròn $(O)$(B, C là các tiếp điểm) và một cát tuyến ADE không đi qua tâm O (D nằm giữa A và E). Gọi H là giao điểm của OA và BC. \n1) Chứng minh $OH \\cdot OA = AD \\cdot AE$ và tứ giác OHDE nội tiếp. \n2) Chứng minh $\\widehat{DHE} = 2\\widehat{DBE}$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Tìm giá trị nhỏ nhất của biểu thức: $S = a^2/(a + 2b^2) + b^2/(b + 2c^2) + c^2/(c + 2a^2)$."
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "year": "2018-2019",
+      "schoolId": "tp-hcm-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-le-hong-phong-2018-2019",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2018-2019)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT TP. Hồ Chí Minh (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): 1) Giải phương trình: $(x + 2)(x + 3)(x - 5)(x - 6) = 180$.\n2) Giải hệ phương trình: $x + y + xy = 11$ và $x^2 + y^2 + xy = 19$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Số học",
+          "content": "Bài 2 (2,0 điểm): Tìm tất cả các số tự nhiên n sao cho $n^2 + 3n + 5$ chia hết cho 121."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 3 (1,5 điểm): Cho các số thực dương x, y thỏa mãn $x + y \\le 1$.Tìm giá trị nhỏ nhất của biểu thức: $P = 1/(x^2 + y^2) + 2/(xy) + 4xy$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho tam giác ABC vuông tại A $(AB < AC)$,đường cao AH. Đường tròn tâm H bán kính HA cắt các cạnh AB, AC lần lượt tại D và E $(D \\ne A, E \\ne A)$.\n1) Chứng minh ba điểm D, H, E thẳng hàng và $DE \\perp AH$.\n2) Chứng minh tứ giác BDEC nội tiếp và DE tiếp xúc với đường tròn ngoại tiếp tam giác BHC."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Tổ hợp",
+          "content": "Bài 5 (1,5 điểm): Trên mặt phẳng cho 25 điểm phân biệt sao cho trong ba điểm bất kỳ luôn có ít nhất hai điểm có khoảng cách nhỏ hơn 1. Chứng minh rằng tồn tại một hình tròn bán kính bằng 1 chứa ít nhất 13 điểm trong số 25 điểm đã cho."
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "year": "2018-2019",
+      "schoolId": "nghe-an-phan-boi-chau",
+      "schoolName": "Trường THPT chuyên Phan Bội Châu",
+      "province": "Nghệ An",
+      "provinceId": "nghe-an",
+      "region": "TRUNG",
+      "targetAnchor": "admission-nghe-an-phan-boi-chau-2018-2019",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Phan Bội Châu (2018-2019)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nghệ An (Chuyên Phan Bội Châu) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): 1) Giải phương trình: $2x^2 - 6x - 1 = \\sqrt{4x + 5}$(với x \\ge -5/4). \n2) Giải hệ phương trình: $x^3 - y^3 = 7(x - y)$ và $x^2 + y^2 = x + y + 2$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các số nguyên tố p sao cho $2^p + p^2$ cũng là số nguyên tố."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a^2 + b^2 + c^2 = 3$.Chứng minh rằng: $a/(b + 2c) + b/(c + 2a) + c/(a + 2b) \\ge 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. Gọi M là trung điểm của đoạn thẳng BC. \n1) Chứng minh tứ giác AEHF và BFEC nội tiếp. \n2) Chứng minh ME và MF là các tiếp tuyến của đường tròn ngoại tiếp tam giác AEF."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Tổ hợp",
+          "content": "Câu 5 (1,0 điểm): Tìm số tự nhiên n lớn nhất sao cho tập hợp ${1, 2, 3, \\dots , n}$ có thể chia thành hai tập con rời nhau mà trong mỗi tập con đó không chứa ba số phân biệt nào lập thành một cấp số cộng."
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "year": "2018-2019",
+      "schoolId": "hai-phong-tran-phu",
+      "schoolName": "Trường THPT chuyên Trần Phú",
+      "province": "Hải Phòng",
+      "provinceId": "hai-phong",
+      "region": "BAC",
+      "targetAnchor": "admission-hai-phong-tran-phu-2018-2019",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Trần Phú (2018-2019)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hải Phòng (Chuyên Trần Phú) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Cho biểu thức $P = (x + 2)/(x\\sqrt{x} - 1) + (\\sqrt{x} + 1)/(x + \\sqrt{x} + 1) - 1/(\\sqrt{x} - 1)$ với $x \\ge 0$ và $x \\ne 1$.\n1) Rút gọn biểu thức P. \n2) Chứng minh rằng $P < 1/3$ với mọi $x \\ge 0, x \\ne 1$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Số học",
+          "content": "Bài 2 (2,0 điểm): 1) Giải phương trình: $\\sqrt{x - 1} + \\sqrt{3 - x} = x^2 - 4x + 6$(với 1 \\le x \\le 3). \n2) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 + xy + y^2 = x2y^2$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Hình học",
+          "content": "Bài 3 (3,0 điểm): Cho tam giác ABC nhọn nội tiếp đường tròn (O), đường phân giác trong AD $(D \\in BC)$.Đường tròn đi qua ba điểm A, D và tiếp xúc với đường thẳng BC tại D cắt các cạnh AB, AC lần lượt tại E và F $(E \\ne A, F \\ne A)$.\n1) Chứng minh $EF \\parallel BC$.\n2) Gọi M là trung điểm của BC. Chứng minh AD đi qua trung điểm của EF và tính tỉ số $AE / AB$ theo AD, BC."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 4 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn ab $+ bc + ca = 3abc$.Tìm giá trị nhỏ nhất của biểu thức: $K = a^2/(c(c^2 + a^2)) + b^2/(a(a^2 + b^2)) + c^2/(b(b^2 + c^2))$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Hình học",
+          "content": "Bài 5 (2,0 điểm): Cho đa giác đều 15 cạnh. Người ta tô màu đỏ k đỉnh của đa giác sao cho không có ba đỉnh đỏ nào tạo thành một tam giác cân. Tìm giá trị lớn nhất của số nguyên dương k."
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "year": "2018-2019",
+      "schoolId": "thanh-hoa-lam-son",
+      "schoolName": "Trường THPT chuyên Lam Sơn",
+      "province": "Thanh Hóa",
+      "provinceId": "thanh-hoa",
+      "region": "TRUNG",
+      "targetAnchor": "admission-thanh-hoa-lam-son-2018-2019",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lam Sơn (2018-2019)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Thanh Hóa (Chuyên Lam Sơn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $x^2 + 2x + 4 = 3\\sqrt{x^3 + 4x}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 + 2y = 4$ và 2x $+ y + xy = 4$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: $2x^2 + 5y^2 + 4xy - 2x - 4y = 5$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho đường tròn $(O)$ và dây cung BC cố định không đi qua tâm O. Điểm A di động trên cung lớn BC sao cho tam giác ABC nhọn. Gọi I là tâm đường tròn nội tiếp tam giác ABC. Đường thẳng AI cắt đường tròn $(O)$ tại điểm thứ hai D $(D \\ne A)$.\n1) Chứng minh $DB = DC = DI$.\n2) Xác định vị trí của điểm A trên cung lớn BC để tích $AI \\cdot AD$ đạt giá trị lớn nhất."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương x, y, z thỏa mãn $x + y + z = 1$.Chứng minh rằng: $x/(x + yz) + y/(y + zx) + z/(z + xy) \\le 9/4$."
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "year": "2018-2019",
+      "schoolId": "da-nang-le-quy-don",
+      "schoolName": "Trường THPT chuyên Lê Quý Đôn",
+      "province": "Đà Nẵng",
+      "provinceId": "da-nang",
+      "region": "TRUNG",
+      "targetAnchor": "admission-da-nang-le-quy-don-2018-2019",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Quý Đôn (2018-2019)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Đà Nẵng (Chuyên Lê Quý Đôn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Cho các số thực a, b, c khác 0 thỏa mãn $a + b + c = 0$.Tính giá trị của biểu thức: $P = (a^2 + b^2 - c^2)/(2ab) + (b^2 + c^2 - a^2)/(2bc) + (c^2 + a^2 - b^2)/(2ca)$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải phương trình: $\\sqrt{2x^2 + x + 6} + \\sqrt{x^2 + x + 3} = 2(x + 1)$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên tố p sao cho $4p^2 + 1$ và $6p^2 + 1$ đều là số nguyên tố."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$,đường cao AH. Gọi E và F lần lượt là hình chiếu vuông góc của H trên AB và AC. Đường thẳng EF cắt đường thẳng BC tại K. \n1) Chứng minh tứ giác AEHF và BFEC nội tiếp. \n2) Chứng minh $KB \\cdot KC = KH^2$ và KH là tiếp tuyến của đường tròn ngoại tiếp tam giác BHC."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Số học",
+          "content": "Bài 5 (1,0 điểm): Chứng minh rằng trong 11 số nguyên bất kỳ luôn có thể chọn ra 6 số có tổng chia hết cho 6."
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "year": "2018-2019",
+      "schoolId": "ninh-binh-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Ninh Bình",
+      "provinceId": "ninh-binh",
+      "region": "BAC",
+      "targetAnchor": "admission-ninh-binh-le-hong-phong-2018-2019",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2018-2019)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nam Định (Chuyên Lê Hồng Phong) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $2x^2 - 5x + 2 = 4\\sqrt{x^3 - 2x^2 + x}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 + xy = 3$ và $x^3 + y^3 = 2$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: $x^2 - 2xy + 2y^2 - 2x - 2y + 5 = 0$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho đường tròn $(O)$ đường kính AB và dây cung CD vuông góc với AB tại H (H nằm giữa O và B). Lấy điểm M bất kỳ trên cung nhỏ BC $(M \\ne B, C)$.Đường thẳng AM cắt CD tại E. \n1) Chứng minh tứ giác HMBT nội tiếp (với T là giao điểm của AM và BC) và $AE \\cdot AM = AC^2$.\n2) Tiếp tuyến tại M của đường tròn $(O)$ cắt đường thẳng CD tại K. Chứng minh $KE = KM$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn abc $= 1$.Tìm giá trị lớn nhất của biểu thức: $P = 1/(a + b + 2) + 1/(b + c + 2) + 1/(c + a + 2)$."
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "year": "2018-2019",
+      "schoolId": "phu-tho-vinh-phuc",
+      "schoolName": "Trường THPT chuyên Vĩnh Phúc",
+      "province": "Phú Thọ",
+      "provinceId": "phu-tho",
+      "region": "BAC",
+      "targetAnchor": "admission-phu-tho-vinh-phuc-2018-2019",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Vĩnh Phúc (2018-2019)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Vĩnh Phúc (Chuyên Vĩnh Phúc) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Tìm tất cả các giá trị của tham số nghiệm phân biệt lập thành một cấp số cộng. m để phương trình $x^4 - 2(m + 1)x^2 + 2m + 1 = 0$ có bốn"
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): Giải phương trình: $\\sqrt{x^2 + 15} = 3x - 2 + \\sqrt{x^2 + 8}$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các số nguyên dương n sao cho $2^n + 1$ chia hết cho $n^2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn nội tiếp đường tròn (O). Các tiếp tuyến tại B và C của đường tròn $(O)$ cắt nhau tại P. Đường thẳng AP cắt đường tròn $(O)$ tại điểm thứ hai D $(D \\ne A)$.\n1) Chứng minh tứ giác OBPC nội tiếp và $PB^2 = PD \\cdot PA$.\n2) Chứng minh $AB \\cdot CD = AC \\cdot BD$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương x, y, z thỏa mãn $x + y + z = 3$.Chứng minh rằng: $x^3/(y^2 + z^2) + y^3/(z^2 + x^2) + z^3/(x^2 + y^2) \\ge 3/2$."
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "year": "2019-2020",
+      "schoolId": "ha-noi-ha-noi-amsterdam",
+      "schoolName": "Trường THPT chuyên Hà Nội – Amsterdam",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-ha-noi-amsterdam-2019-2020",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Hà Nội – Amsterdam (2019-2020)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài I",
+          "topic": "Đại số",
+          "content": "Bài I (2,0 điểm): 1) Giải phương trình: $\\sqrt{x + 3} + \\sqrt{3x + 1} = 4$(với x \\ge -1/3). \n2) Giải hệ phương trình: $x^2 + y^2 + 2x + 2y = 11$ và $xy(x + 2)(y + 2) = 12$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài II",
+          "topic": "Số học",
+          "content": "Bài II (2,0 điểm): 1) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 + y^2 + xy - x - y = 1$.\n2) Chứng minh rằng với mọi số nguyên dương n, biểu thức $n^5 - n$ chia hết cho 30."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài III",
+          "topic": "Bất đẳng thức",
+          "content": "Bài III (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a/(b^3 + ab) + b/(c^3 + bc) + c/(a^3 + ca) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài IV",
+          "topic": "Hình học",
+          "content": "Bài IV (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), trực tâm H. Đường tròn đường kính BC cắt các cạnh AB và AC lần lượt tại F và E $(F \\ne B, E \\ne C)$.\n1) Chứng minh tứ giác BEFC và AEHF nội tiếp. \n2) Chứng minh $AH \\perp EF$ và tiếp tuyến tại A của đường tròn $(O)$ song song với EF."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài V",
+          "topic": "Hình học",
+          "content": "Bài V (1,0 điểm): Trên mặt phẳng cho 2019 điểm phân biệt sao cho diện tích của mọi tam giác có ba đỉnh thuộc tập hợp 2019 điểm này đều không vượt quá 1. Chứng minh rằng tồn tại một tam giác có diện tích không vượt quá 4 chứa tất cả 2019 điểm đó (kể cả trên cạnh và miền trong)."
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "year": "2019-2020",
+      "schoolId": "ha-noi-khoa-hoc-tu-nhien",
+      "schoolName": "Trường THPT chuyên Khoa học Tự nhiên",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-khoa-hoc-tu-nhien-2019-2020",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Khoa học Tự nhiên (2019-2020)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên KHTN (ĐHQGHN) – Vòng 2 (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu I",
+          "topic": "Đại số",
+          "content": "Câu I (3,0 điểm): 1) Giải hệ phương trình: $x^3 + y^3 = 2$ và $2x^2 + 3y^2 = 5$.\n2) Giải phương trình: $x^2 + 3x + 1 = (x + 3)\\sqrt{x^2 + 1}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu II",
+          "topic": "Bất đẳng thức",
+          "content": "Câu II (3,0 điểm): 1) Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn đồng thời $x^2 + 3y^2 = 28$ và xy $+ x + y = 11$.\n2) Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: a2b $+ b2c + c2a + abc \\le 4$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu III",
+          "topic": "Hình học",
+          "content": "Câu III (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O). Tia phân giác của góc BAC cắt BC tại D và cắt đường tròn $(O)$ tại điểm thứ hai E $(E \\ne A)$.Đường tròn ngoại tiếp tam giác ABD cắt cạnh AC tại điểm thứ hai F $(F \\ne A)$.\n1) Chứng minh $EB^2 = ED \\cdot EA$ và tứ giác BDEF nội tiếp. \n2) Chứng minh $BF = CE$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu IV",
+          "topic": "Số học",
+          "content": "Câu IV (1,0 điểm): Trên một vòng tròn, người ta ghi 20 số nguyên dương phân biệt $x_1, x_2, \\dots$, $x_{20}$ theo thứ tự sao cho tích của hai số bất kỳ đứng cạnh nhau trên vòng tròn đều là số chính phương. Chứng minh rằng tất cả 20 số nguyên dương này đều có cùng tính chẵn lẻ và đều biểu diễn được dưới dạng $k \\cdot a_i^2 (i = 1, 2, \\dots , 20)$ với cùng một số nguyên dương k không là số chính phương (nếu không tất cả đều là số chính phương)."
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "year": "2019-2020",
+      "schoolId": "tp-hcm-pho-thong-nang-khieu",
+      "schoolName": "Trường Phổ thông Năng khiếu",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-pho-thong-nang-khieu-2019-2020",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường Phổ thông Năng khiếu (2019-2020)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Trường Phổ thông Năng khiếu (ĐHQG TP.HCM) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $\\sqrt{4x + 1} - \\sqrt{3x - 2} = (x + 3)/5$(với x \\ge 2/3)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Cho đa thức bậc hai P(x) $= x^2 + ax + b$ có hai nghiệm thực phân biệt và phương trình $P(x^2 + 1) = 0$ vô nghiệm trên tập số thực. Chứng minh rằng $a^2 - 4b < 4$ hoặc $a + b + 1 > 0$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên dương n sao cho $n^2 + 2019$ là một số chính phương."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (2,5 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O), trực tâm H. Gọi M là trung điểm của đoạn thẳng BC. Đường thẳng đi qua H và vuông góc với HM cắt các tia AB, AC lần lượt tại P và Q. \n1) Chứng minh tứ giác BPHM và CQHM nội tiếp. \n2) Chứng minh $HP = HQ$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Số học",
+          "content": "Bài 5 (1,5 điểm): Một bảng ô vuông kích thước $8 \\times 8$ được phủ kín bởi 32 quân domino kích thước $1 \\times 2$(không chồng lấp lên nhau và không thừa ra ngoài bảng). Chứng minh rằng luôn tồn tại một đường thẳng chia bảng thành hai phần mà không cắt qua bên trong bất kỳ quân domino nào."
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "year": "2019-2020",
+      "schoolId": "tp-hcm-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-le-hong-phong-2019-2020",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2019-2020)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT TP. Hồ Chí Minh (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Cho phương trình $x_2 - 2mx + 2m - 1 = 0$(m là tham số). Tìm tất cả các giá trị của m để phương trình có hai nghiệm $x_1, x_2$ thỏa mãn $x_1^3 + x_2^3 = 9$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình trên tập số thực: $x^2 + y^2 = 5$ và $x^3 + 2y^3 = 10x - 5y$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: $x^2 + 2y^2 - 2xy - 4x + 2y + 5 = 0$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 4 (1,5 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 1$.Tìm giá trị lớn nhất của biểu thức: $P = \\sqrt{a + bc} + \\sqrt{b + ca} + \\sqrt{c + ab}$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Hình học",
+          "content": "Bài 5 (2,5 điểm): Cho đường tròn $(O)$ và dây cung AB cố định không đi qua tâm O. Điểm C di động trên tia đối của tia BA $(C \\ne B)$.Từ C kẻ hai tiếp tuyến CD, CE tới đường tròn $(O)$(D, E là các tiếp điểm). Gọi I là trung điểm của đoạn thẳng AB. \n1) Chứng minh tứ giác CDOI và CEOI nội tiếp. \n2) Chứng minh năm điểm C, D, O, I, E cùng thuộc một đường tròn và đường thẳng DE luôn đi qua một điểm cố định khi C thay đổi."
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "year": "2019-2020",
+      "schoolId": "nghe-an-phan-boi-chau",
+      "schoolName": "Trường THPT chuyên Phan Bội Châu",
+      "province": "Nghệ An",
+      "provinceId": "nghe-an",
+      "region": "TRUNG",
+      "targetAnchor": "admission-nghe-an-phan-boi-chau-2019-2020",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Phan Bội Châu (2019-2020)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nghệ An (Chuyên Phan Bội Châu) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $x^2 + 4x + 7 = (x + 4)\\sqrt{x^2 + 7}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: $x^2 - 3y^2 + 2xy - 2x + 6y - 8 = 0$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn ab $+ bc + ca = 3$.Chứng minh rằng: $a^3/(b + 2c) + b^3/(c + 2a) + c^3/(a + 2b) \\ge 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O), trực tâm H. Gọi D là giao điểm của AH và BC. Đường tròn ngoại tiếp tam giác BHC cắt các cạnh AB, AC lần lượt tại M và N $(M \\ne B, N \\ne C)$.\n1) Chứng minh $BM = CN$ và tứ giác BMNC là hình thang cân. \n2) Chứng minh $OA \\perp MN$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Tổ hợp",
+          "content": "Câu 5 (1,0 điểm): Cho tập hợp $A = {1, 2, 3, \\dots , 2019}$.Người ta xóa đi một số phần tử của A sao cho trong các số còn lại không có số nào bằng tích của hai số khác nhau (cũng nằm trong số các số còn lại). Hỏi phải xóa ít nhất bao nhiêu phần tử của A?"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "year": "2019-2020",
+      "schoolId": "hai-phong-tran-phu",
+      "schoolName": "Trường THPT chuyên Trần Phú",
+      "province": "Hải Phòng",
+      "provinceId": "hai-phong",
+      "region": "BAC",
+      "targetAnchor": "admission-hai-phong-tran-phu-2019-2020",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Trần Phú (2019-2020)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hải Phòng (Chuyên Trần Phú) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $\\sqrt{2x - 1} + \\sqrt{x + 3} = 3x - 1$(với x \\ge 1/2)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 + xy = 7$ và $x^4 + y^4 + x2y^2 = 21$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên tố p, q thỏa mãn phương trình: $p^3 - q^5 = (p + q)^2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O). Tiếp tuyến tại A của đường tròn $(O)$ cắt đường thẳng BC tại S. Tia phân giác trong góc BAC cắt BC tại D. \n1) Chứng minh $SA^2 = SB \\cdot SC$.\n2) Chứng minh $SA = SD$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 5 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Tìm giá trị nhỏ nhất của biểu thức: $P = a^2/(b + c) + b^2/(c + a) + c^2/(a + b)$."
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "year": "2019-2020",
+      "schoolId": "hue-quoc-hoc-hue",
+      "schoolName": "Trường THPT chuyên Quốc Học – Huế",
+      "province": "Huế",
+      "provinceId": "hue",
+      "region": "TRUNG",
+      "targetAnchor": "admission-hue-quoc-hoc-hue-2019-2020",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Quốc Học – Huế (2019-2020)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên Quố Huế (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Rút gọn biểu thức: $A = \\sqrt{4 + \\sqrt{15}} + \\sqrt{4 - \\sqrt{15}} - 2\\sqrt{3 - \\sqrt{5}}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): Giải phương trình: $x^3 - 3x^2 - 8x + 40 = 8\\sqrt{4x + 4}$(với x \\ge -1)."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $y^2 = x^3 + 7$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho nửa đường tròn tâm O đường kính AB, điểm C thuộc nửa đường tròn $(C \\ne A, B)$.Kẻ đường cao CH vuông góc với AB tại H. Đường tròn đường kính CH cắt các đoạn thẳng AC, BC lần lượt tại D và E. \n1) Chứng minh $AD \\cdot AC = AE \\cdot BC$ và tứ giác ABED nội tiếp. \n2) Chứng minh DE là tiếp tuyến chung của hai đường tròn đường kính AH và BH."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương x, y thỏa mãn $x + y = 2$.Chứng minh rằng: $x2y^2(x^2 + y^2) \\le 2$."
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "year": "2019-2020",
+      "schoolId": "hung-yen-thai-binh",
+      "schoolName": "Trường THPT chuyên Thái Bình",
+      "province": "Hưng Yên",
+      "provinceId": "hung-yen",
+      "region": "BAC",
+      "targetAnchor": "admission-hung-yen-thai-binh-2019-2020",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Thái Bình (2019-2020)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Thái Bình (Chuyên Thái Bình) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 = 2$ và $(x + y)(1 + xy) = 4$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các số nguyên n sao cho $n^4 + 2n^3 + 2n^2 + n + 7$ là một số chính phương."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn abc $= 1$.Chứng minh rằng: $1/(a^2 + 2b^2 + 3) + 1/(b^2 + 2c^2 + 3) + 1/(c^2 + 2a^2 + 3) \\le 1/2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. \n1) Chứng minh tứ giác AEHF và BDHF nội tiếp. \n2) Chứng minh H là tâm đường tròn nội tiếp tam giác DEF."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Tổ hợp",
+          "content": "Câu 5 (1,0 điểm): Trong một hình vuông có độ dài cạnh bằng 1, người ta đặt 51 điểm bất kỳ. Chứng minh rằng luôn tồn tại một hình tròn bán kính bằng $1/7$ chứa ít nhất 3 điểm trong số 51 điểm đã cho."
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "year": "2020-2021",
+      "schoolId": "ha-noi-ha-noi-amsterdam",
+      "schoolName": "Trường THPT chuyên Hà Nội – Amsterdam",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-ha-noi-amsterdam-2020-2021",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Hà Nội – Amsterdam (2020-2021)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài I",
+          "topic": "Đại số",
+          "content": "Bài I (2,0 điểm): 1) Giải phương trình: $\\sqrt{x^2 + 4} + \\sqrt{x^2 - 2x + 5} = 5$.\n2) Giải hệ phương trình: $x^2 + y^2 = 5$ và $x^3 + y^3 = 9$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài II",
+          "topic": "Số học",
+          "content": "Bài II (2,0 điểm): 1) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 + 2y^2 + 2xy + 3x + 3y = 1$.\n2) Chứng minh rằng với mọi số nguyên tố $p > 3$,số $p^2 - 1$ chia hết cho 24."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài III",
+          "topic": "Bất đẳng thức",
+          "content": "Bài III (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a/(b + c^2) + b/(c + a^2) + c/(a + b^2) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài IV",
+          "topic": "Hình học",
+          "content": "Bài IV (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O). Các tiếp tuyến tại B và C của đường tròn $(O)$ cắt nhau tại T. Đường thẳng qua T và song song với AC cắt đường thẳng AB tại D. \n1) Chứng minh tứ giác OBTC nội tiếp và $TB^2 = TD \\cdot TA$.\n2) Chứng minh $TD = TB$ và DC cắt $(O)$ tại điểm thứ hai E sao cho $BE \\parallel TD$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài V",
+          "topic": "Số học",
+          "content": "Bài V (1,0 điểm): Cho bảng ô vuông kích thước $5 \\times 5$.Ở mỗi ô vuông, người ta điền một trong hai số 1 hoặc $-1$.Gọi ai $(i = 1, 2, 3, 4, 5)$ là tích của tất cả các số trên hàng thứ i, và bj $(j = 1, 2, 3, 4, 5)$ là tích của tất cả các số trên cột thứ j. Chứng minh rằng $a_1 + a_2 + a_3 + a_4 + a_5 + b_1 + b_2 + b_3 + b_4 + b_5 \\ne 0$."
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "year": "2020-2021",
+      "schoolId": "ha-noi-dai-hoc-su-pham",
+      "schoolName": "Trường THPT chuyên Đại học Sư phạm",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-dai-hoc-su-pham-2020-2021",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Đại học Sư phạm (2020-2021)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên ĐHSP Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Cho ba số thực a, b, c đôi một khác nhau sao cho $b + c \\ne 0, c + a \\ne 0, a + b \\ne 0$ và thỏa mãn $a^3 + b^3 + c^3 = 3abc$.Tính giá trị của biểu thức: $P = a/(b + c) + b/(c + a) + c/(a + b)$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): Giải phương trình: $2x^2 - 3x + 2 = x\\sqrt{3x - 2}$(với x \\ge 2/3)."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn phương trình: $x^2 + y^2 + 1 = 3xy$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn nội tiếp đường tròn (O), trực tâm H. Đường thẳng đi qua H và vuông góc với OA cắt các cạnh AB và AC lần lượt tại E và F. \n1) Chứng minh tứ giác AEHF nội tiếp và OA đi qua trung điểm của BC. \n2) Chứng minh H là trung điểm của đoạn thẳng EF."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Tìm giá trị lớn nhất của số phần tử của một tập con S của tập hợp ${1, 2, 3, \\dots , 2020}$ sao cho tổng của hai phần tử bất kỳ (không nhất thiết phân biệt) thuộc S không chia hết cho 7."
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "year": "2020-2021",
+      "schoolId": "tp-hcm-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-le-hong-phong-2020-2021",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2020-2021)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT TP. Hồ Chí Minh (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $\\sqrt{x + 1} + \\sqrt{2x + 3} = x + 4$(với x \\ge -1)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Cho phương trình $x_2 - 2(m + 1)x + m^2 + 4 = 0$(m là tham số). Tìm tất cả các giá trị của m để phương trình có hai nghiệm phân biệt $x_1, x_2$ thỏa mãn $|x_1 - x_2| = 2$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: $x2y^2 - x^2 - 8y^2 = 2xy$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 4 (1,5 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 6$.Tìm giá trị nhỏ nhất của biểu thức: $S = a^2/(b + c) + b^2/(c + a) + c^2/(a + b)$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Hình học",
+          "content": "Bài 5 (2,5 điểm): Cho tam giác ABC vuông tại A $(AB < AC)$,đường cao AH. Gọi I và K lần lượt là tâm đường tròn nội tiếp các tam giác ABH và ACH. \n1) Chứng minh $AI \\perp CK$ và $AK \\perp BI$.\n2) Gọi M là giao điểm của AI và CK. Chứng minh tứ giác AIMK nội tiếp và tính số đo góc $\\widehat{IMK}$."
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "year": "2020-2021",
+      "schoolId": "nghe-an-phan-boi-chau",
+      "schoolName": "Trường THPT chuyên Phan Bội Châu",
+      "province": "Nghệ An",
+      "provinceId": "nghe-an",
+      "region": "TRUNG",
+      "targetAnchor": "admission-nghe-an-phan-boi-chau-2020-2021",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Phan Bội Châu (2020-2021)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nghệ An (Chuyên Phan Bội Châu) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $\\sqrt{3x^2 - 7x + 3} - \\sqrt{x^2 - 2} = \\sqrt{3x^2 - 5x - 1} - \\sqrt{x^2 - 3x + 4}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các số nguyên tố p, q thỏa mãn phương trình: $p^2 - 2q^2 = 17$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương x, y, z thỏa mãn $x + y + z = 3$.Chứng minh rằng: $1/(x^2 + y + z) + 1/(y^2 + z + x) + 1/(z^2 + x + y) \\le 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O), các đường cao AD, BE, CF đồng quy tại H. Đường thẳng EF cắt đường thẳng BC tại P. Đường thẳng đi qua D và song song với EF cắt các cạnh AB, AC lần lượt tại Q và R. \n1) Chứng minh tứ giác BFEC nội tiếp và $PB \\cdot PC = PE \\cdot PF$.\n2) Chứng minh đường tròn ngoại tiếp tam giác PQR đi qua trung điểm của đoạn thẳng BC."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho 2020 số thực dương $x_1, x_2, \\dots$, $x_{2020}$ có tổng bằng 2020. Chứng minh rằng tích $x_1 \\cdot x_2 \\cdots x_{2020} \\le 1$."
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "year": "2020-2021",
+      "schoolId": "da-nang-le-quy-don",
+      "schoolName": "Trường THPT chuyên Lê Quý Đôn",
+      "province": "Đà Nẵng",
+      "provinceId": "da-nang",
+      "region": "TRUNG",
+      "targetAnchor": "admission-da-nang-le-quy-don-2020-2021",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Quý Đôn (2020-2021)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Đà Nẵng (Chuyên Lê Quý Đôn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 + x + y = 4$ và $xy(x + 1)(y + 1) = -2$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Số học",
+          "content": "Bài 2 (2,0 điểm): Tìm tất cả các số nguyên dương n sao cho $n^4 + 4^n$ là một số nguyên tố."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a^2 + b^2 + c^2 = 3$.Tìm giá trị nhỏ nhất của biểu thức: $P = a^3/(b + c) + b^3/(c + a) + c^3/(a + b)$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho đường tròn $(O)$ đường kính AB và dây cung MN vuông góc với AB tại H (H nằm giữa O và B). Điểm C thuộc cung nhỏ BM $(C \\ne B, M)$.Đường thẳng AC cắt MN tại D. \n1) Chứng minh tứ giác ADHC nội tiếp và $AD \\cdot AC = AH \\cdot AB$.\n2) Chứng minh MD cắt $(O)$ tại điểm thứ hai E sao cho ba điểm A, C, E thẳng hàng."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Số học",
+          "content": "Bài 5 (1,0 điểm): Chứng minh rằng trong 7 số tự nhiên bất kỳ luôn tồn tại 4 số có tổng chia hết cho 4."
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "year": "2020-2021",
+      "schoolId": "thanh-hoa-lam-son",
+      "schoolName": "Trường THPT chuyên Lam Sơn",
+      "province": "Thanh Hóa",
+      "provinceId": "thanh-hoa",
+      "region": "TRUNG",
+      "targetAnchor": "admission-thanh-hoa-lam-son-2020-2021",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lam Sơn (2020-2021)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Thanh Hóa (Chuyên Lam Sơn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $\\sqrt{x + 2} + \\sqrt{5 - x} + \\sqrt{(x + 2)(5 - x)} = 4$(với -2 \\le x \\le 5)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: $x^2 + 2y^2 + 2xy - 4x - 2y + 3 = 0$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương x, y, z thỏa mãn xy $+ yz + zx = 3$.Chứng minh rằng: $x/(x^2 + 3) + y/(y^2 + 3) + z/(z^2 + 3) \\le 3/4$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. Gọi M, N, P lần lượt là trung điểm của các cạnh BC, CA, AB. \n1) Chứng minh tứ giác MNEF là hình thang cân. \n2) Chứng minh sáu điểm D, E, F, M, N, P cùng thuộc một đường tròn."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Số học",
+          "content": "Câu 5 (1,0 điểm): Cho 100 số tự nhiên từ 1 đến 100. Chọn ra 51 số bất kỳ trong số đó. Chứng minh rằng luôn tồn tại hai số trong 51 số đã chọn nguyên tố cùng nhau."
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "year": "2020-2021",
+      "schoolId": "ninh-binh-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Ninh Bình",
+      "provinceId": "ninh-binh",
+      "region": "BAC",
+      "targetAnchor": "admission-ninh-binh-le-hong-phong-2020-2021",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2020-2021)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nam Định (Chuyên Lê Hồng Phong) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): 1) Giải phương trình: $(x^2 + 2x)^2 - 2(x^2 + 2x) - 3 = 0$.\n2) Giải phương trình: $\\sqrt{2x + 1} + \\sqrt{x + 4} = 5$(với x \\ge -1/2)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: $x^3 + y^3 = 91$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a^2/(b + 2c) + b^2/(c + 2a) + c^2/(a + 2b) \\ge 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho đường tròn $(O; R)$ và dây cung $BC = R\\sqrt{3}$ cố định. Điểm A di động trên cung lớn BC $(A \\ne B, C)$.\n1) Tính số đo góc $\\widehat{BAC}$ và bán kính đường tròn ngoại tiếp tam giác ABC. \n2) Xác định vị trí của điểm A trên cung lớn BC để chu vi tam giác ABC đạt giá trị lớn nhất."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Số học",
+          "content": "Câu 5 (1,0 điểm): Trên một bảng ô vuông kích thước $3 \\times 3$,người ta điền đủ các số tự nhiên từ 1 đến 9 (mỗi ô một số). Chứng minh rằng luôn tồn tại hai ô vuông có chung một cạnh sao cho tổng hai số trong hai ô đó lớn hơn hoặc bằng 11."
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "year": "2020-2021",
+      "schoolId": "phu-tho-vinh-phuc",
+      "schoolName": "Trường THPT chuyên Vĩnh Phúc",
+      "province": "Phú Thọ",
+      "provinceId": "phu-tho",
+      "region": "BAC",
+      "targetAnchor": "admission-phu-tho-vinh-phuc-2020-2021",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Vĩnh Phúc (2020-2021)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Vĩnh Phúc (Chuyên Vĩnh Phúc) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 = 10$ và $x + y + xy = 7$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các số nguyên dương n sao cho $n^2 + 3n + 1$ là ước của $n^4 + 3n^3 + 2n^2 + 3n + 1$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương x, y, z thỏa mãn xyz $= 1$.Tìm giá trị nhỏ nhất của biểu thức: $P = x^2/(y + z) + y^2/(z + x) + z^2/(x + y)$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O). Tia phân giác ngoài tại đỉnh A của tam giác ABC cắt đường thẳng BC tại E và cắt đường tròn $(O)$ tại điểm thứ hai F $(F \\ne A)$.\n1) Chứng minh $FB = FC$ và $FB^2 = FE \\cdot FA$.\n2) Chứng minh $BE / CE = AB^2 / AC^2$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Đại số",
+          "content": "Câu 5 (1,0 điểm): Trong một giải đấu bóng đá có 8 đội tham gia thi đấu vòng tròn một lượt (mỗi đội gặp mỗi đội còn lại đúng một trận). Chứng minh rằng ở bất kỳ thời điểm nào của giải đấu, luôn tồn tại ít nhất hai đội có số trận đã đấu bằng nhau."
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "year": "2021-2022",
+      "schoolId": "ha-noi-ha-noi-amsterdam",
+      "schoolName": "Trường THPT chuyên Hà Nội – Amsterdam",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-ha-noi-amsterdam-2021-2022",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Hà Nội – Amsterdam (2021-2022)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài I",
+          "topic": "Đại số",
+          "content": "Bài I (2,0 điểm): 1) Giải phương trình: $x^2 - 4x + 5 = 2\\sqrt{2x - 3}$(với x \\ge 3/2). \n2) Giải hệ phương trình: $x^2 + y^2 = 13$ và $x^3 + y^3 = 35$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài II",
+          "topic": "Số học",
+          "content": "Bài II (2,0 điểm): 1) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 - xy - 2y^2 + 2x + 5y = 3$.\n2) Tìm tất cả các số nguyên tố p sao cho $p^2 + 44$ cũng là số nguyên tố."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài III",
+          "topic": "Bất đẳng thức",
+          "content": "Bài III (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a^2/(a + 2b^2) + b^2/(b + 2c^2) + c^2/(c + 2a^2) \\ge 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài IV",
+          "topic": "Hình học",
+          "content": "Bài IV (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. Đường tròn ngoại tiếp tam giác AEF cắt đường tròn $(O)$ tại điểm thứ hai M $(M \\ne A)$.\n1) Chứng minh tứ giác AEHF nội tiếp và M, H, D thẳng hàng. \n2) Chứng minh $AM \\perp HM$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài V",
+          "topic": "Bất đẳng thức",
+          "content": "Bài V (1,0 điểm): Cho 2021 số thực dương $x_1, x_2, \\dots$, $x_{2021}$ thỏa mãn $x_1 \\cdot x_2 \\cdots x_{2021} = 1$.Chứng minh rằng tổng $x_1 + x_2 + \\dots + x_{2021} \\ge 2021$."
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "year": "2021-2022",
+      "schoolId": "ha-noi-khoa-hoc-tu-nhien",
+      "schoolName": "Trường THPT chuyên Khoa học Tự nhiên",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-khoa-hoc-tu-nhien-2021-2022",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Khoa học Tự nhiên (2021-2022)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên KHTN (ĐHQGHN) – Vòng 2 (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu I",
+          "topic": "Đại số",
+          "content": "Câu I (3,0 điểm): 1) Giải phương trình: $\\sqrt{2x + 1} + \\sqrt{x + 1} = \\sqrt{3x + 4}$(với x \\ge -1/2). \n2) Giải hệ phương trình: $x^2 + y^2 + xy = 3$ và $x^2 + 2y^2 - xy = 2$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu II",
+          "topic": "Bất đẳng thức",
+          "content": "Câu II (3,0 điểm): 1) Tìm tất cả các cặp số nguyên dương $(x; y)$ sao cho $(x^2 + y) / (y^2 + x)$ là một số nguyên. \n2) Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $1/(a^2 + b + c) + 1/(b^2 + c + a) + 1/(c^2 + a + b) \\le 1$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu III",
+          "topic": "Hình học",
+          "content": "Câu III (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), tâm đường tròn nội tiếp I. Tia AI cắt đường tròn $(O)$ tại điểm thứ hai D $(D \\ne A)$.Đường tròn ngoại tiếp tam giác BID cắt cạnh AB tại điểm thứ hai E $(E \\ne B)$.\n1) Chứng minh $DB = DC = DI$.\n2) Chứng minh $BE = CD$ và DE song song với một đường thẳng cố định."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu IV",
+          "topic": "Số học",
+          "content": "Câu IV (1,0 điểm): Cho bảng ô vuông kích thước $2021 \\times 2021$,ở mỗi ô vuông điền số 1 hoặc $-1$.Mỗi bước biến đổi, người ta được phép đổi dấu tất cả các số nằm trên cùng một hàng hoặc cùng một cột. Hỏi bằng cách thực hiện hữu hạn bước biến đổi như vậy, có thể đưa bảng về trạng thái tất cả các ô đều mang số 1 hay không? Vì sao?"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "year": "2021-2022",
+      "schoolId": "ha-noi-dai-hoc-su-pham",
+      "schoolName": "Trường THPT chuyên Đại học Sư phạm",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-dai-hoc-su-pham-2021-2022",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Đại học Sư phạm (2021-2022)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên ĐHSP Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Cho $x = \\sqrt{3 + 2\\sqrt{2}} - \\sqrt{3 - 2\\sqrt{2}}$.Tính giá trị của biểu thức: $P = (x^3 - 2x^2 - x + 2)^{2021}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): Giải phương trình: $(x + 2)\\sqrt{x^2 + 3} = x^2 + 2x + 3$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: $x^3 - y^3 = 2y^2 + 3y + 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O), các đường cao BE và CF cắt nhau tại H. Gọi M là trung điểm của đoạn thẳng BC. \n1) Chứng minh tứ giác BFEC nội tiếp và $ME = MF$.\n2) Chứng minh $ME^2 = MF^2 = MB \\cdot MC$ và ME, MF là tiếp tuyến của đường tròn ngoại tiếp tam giác AEF."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn ab $+ bc + ca = 3$.Chứng minh rằng: $1/(1 + a^2) + 1/(1 + b^2) + 1/(1 + c^2) \\ge 3/2$."
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "year": "2021-2022",
+      "schoolId": "nghe-an-phan-boi-chau",
+      "schoolName": "Trường THPT chuyên Phan Bội Châu",
+      "province": "Nghệ An",
+      "provinceId": "nghe-an",
+      "region": "TRUNG",
+      "targetAnchor": "admission-nghe-an-phan-boi-chau-2021-2022",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Phan Bội Châu (2021-2022)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nghệ An (Chuyên Phan Bội Châu) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $x^2 + 3x + 1 = (x + 2)\\sqrt{x^2 + 2}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các số nguyên dương n sao cho $n^2 + 2n + 2021$ là một số chính phương."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a/(b^2 + c) + b/(c^2 + a) + c/(a^2 + b) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O). Tiếp tuyến tại A của đường tròn $(O)$ cắt đường thẳng BC tại M. Đường tròn tâm M bán kính MA cắt tia BC tại điểm D nằm giữa B và C. \n1) Chứng minh $MA^2 = MB \\cdot MC$ và $MD^2 = MB \\cdot MC$.\n2) Chứng minh AD là tia phân giác của góc BAC."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Số học",
+          "content": "Câu 5 (1,0 điểm): Cho 15 số tự nhiên phân biệt lớn hơn 1 và không vượt quá 2021. Chứng minh rằng trong 15 số đó luôn tồn tại ít nhất hai số không nguyên tố cùng nhau."
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "year": "2021-2022",
+      "schoolId": "hai-phong-tran-phu",
+      "schoolName": "Trường THPT chuyên Trần Phú",
+      "province": "Hải Phòng",
+      "provinceId": "hai-phong",
+      "region": "BAC",
+      "targetAnchor": "admission-hai-phong-tran-phu-2021-2022",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Trần Phú (2021-2022)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hải Phòng (Chuyên Trần Phú) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $\\sqrt{x + 2} + \\sqrt{2x - 1} = 3x - 2$(với x \\ge 1/2)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 + xy = 7$ và $x + y + xy = 5$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 + y^2 = 2021$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho đường tròn $(O; R)$ đường kính AB, điểm C thuộc đường tròn $(O) (C \\ne A, B)$.Tiếp tuyến tại C của đường tròn $(O)$ cắt các tiếp tuyến tại A và B lần lượt tại D và E. \n1) Chứng minh $AD + BE = DE$ và $\\widehat{DOE} = 90^\\circ$.\n2) Chứng minh $AD \\cdot BE =$ R2 và đường thẳng AB tiếp xúc với đường tròn đường kính DE."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 5 (1,0 điểm): Cho các số thực dương x, y, z thỏa mãn $x + y + z = 1$.Tìm giá trị nhỏ nhất của biểu thức: $P = 1/x + 4/y + 9/z$."
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "year": "2021-2022",
+      "schoolId": "da-nang-le-quy-don",
+      "schoolName": "Trường THPT chuyên Lê Quý Đôn",
+      "province": "Đà Nẵng",
+      "provinceId": "da-nang",
+      "region": "TRUNG",
+      "targetAnchor": "admission-da-nang-le-quy-don-2021-2022",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Quý Đôn (2021-2022)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Đà Nẵng (Chuyên Lê Quý Đôn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Cho biểu thức $A = (x + 2\\sqrt{x})/(x - 4) - 1/(\\sqrt{x} - 2)$ với $x \\ge 0$ và $x \\ne 4$.\n1) Rút gọn biểu thức A. \n2) Tìm tất cả các giá trị của x để $A = 1/2$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải phương trình: $x^2 + 2x - 3 = 2\\sqrt{x^2 + 2x}$(với x^2 + 2x \\ge 0)."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên tố p sao cho $p^2 + 2$ cũng là số nguyên tố."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho tam giác ABC vuông tại A $(AB < AC)$,đường cao AH. Kẻ $HD \\perp AB$ tại D và $HE \\perp AC$ tại E. \n1) Chứng minh tứ giác ADHE là hình chữ nhật và $AD \\cdot AB = AE \\cdot AC$.\n2) Chứng minh tứ giác BDEC nội tiếp và $AH \\perp DE$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 5 (1,0 điểm): Chứng minh rằng với mọi số thực dương a, b, c, ta luôn có bất đẳng thức: $(a + b + c)(1/a + 1/b + 1/c) \\ge 9$."
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "year": "2021-2022",
+      "schoolId": "gia-lai-le-quy-don",
+      "schoolName": "Trường THPT chuyên Lê Quý Đôn",
+      "province": "Gia Lai",
+      "provinceId": "gia-lai",
+      "region": "TRUNG",
+      "targetAnchor": "admission-gia-lai-le-quy-don-2021-2022",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Quý Đôn (2021-2022)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Bình Định (Chuyên Lê Quý Đôn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải hệ phương trình trên tập số thực: $x + y + z = 3, x^2 + y^2 + z^2 = 3$ và $x^3 + y^3 + z^3 = 3$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các số nguyên n sao cho $n^3 - n^2 + n - 1$ chia hết cho $n^2 + 1$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $\\sqrt{a} + \\sqrt{b} + \\sqrt{c} \\ge ab + bc + ca$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn nội tiếp đường tròn (O), trực tâm H. Vẽ đường kính AD của đường tròn (O). \n1) Chứng minh $BH \\parallel CD$ và $CH \\parallel BD$.\n2) Chứng minh tứ giác BHCD là hình bình hành và đường thẳng HD đi qua trung điểm của đoạn thẳng BC."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Hình học",
+          "content": "Câu 5 (1,0 điểm): Trên mặt phẳng cho 10 điểm phân biệt sao cho không có ba điểm nào thẳng hàng. Nối tất cả các cặp điểm bằng các đoạn thẳng. Hỏi có bao nhiêu tam giác được tạo thành và số đoạn thẳng nối các điểm đó là bao nhiêu?"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "year": "2022-2023",
+      "schoolId": "ha-noi-ha-noi-amsterdam",
+      "schoolName": "Trường THPT chuyên Hà Nội – Amsterdam",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-ha-noi-amsterdam-2022-2023",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Hà Nội – Amsterdam (2022-2023)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài I",
+          "topic": "Đại số",
+          "content": "Bài I (2,0 điểm): 1) Giải phương trình: $\\sqrt{2x + 3} + \\sqrt{x + 1} = 3x + 2$(với x \\ge -1). \n2) Giải hệ phương trình: $x^2 + y^2 = 10$ và $x + y - xy = 1$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài II",
+          "topic": "Số học",
+          "content": "Bài II (2,0 điểm): 1) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn $x^2 - 2y^2 = 1$ với $0 \\le x, y \\le 10$.\n2) Tìm tất cả các số tự nhiên n sao cho $2^n + 15$ là một số chính phương."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài III",
+          "topic": "Bất đẳng thức",
+          "content": "Bài III (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn ab $+ bc + ca = 3$.Chứng minh rằng: $a^2/(b + c) + b^2/(c + a) + c^2/(a + b) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài IV",
+          "topic": "Hình học",
+          "content": "Bài IV (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. Gọi I là trung điểm của đoạn thẳng AH và M là trung điểm của đoạn thẳng BC. \n1) Chứng minh tứ giác BFEC nội tiếp và $IE = IH$.\n2) Chứng minh $IE \\perp ME$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài V",
+          "topic": "Số học",
+          "content": "Bài V (1,0 điểm): Cho tập hợp gồm 2022 số tự nhiên từ 1 đến 2022. Tìm số nguyên dương k nhỏ nhất sao cho khi chọn ra k số bất kỳ trong tập hợp đó, luôn tồn tại ít nhất hai số sao cho số này là bội của số kia."
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "year": "2022-2023",
+      "schoolId": "ha-noi-khoa-hoc-tu-nhien",
+      "schoolName": "Trường THPT chuyên Khoa học Tự nhiên",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-khoa-hoc-tu-nhien-2022-2023",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Khoa học Tự nhiên (2022-2023)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên KHTN (ĐHQGHN) – Vòng 2 (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu I",
+          "topic": "Đại số",
+          "content": "Câu I (3,0 điểm): 1) Giải phương trình: $x^2 + 2x - 1 = 2\\sqrt{2x^3 - x^2 + 2x - 1}$.\n2) Giải hệ phương trình: $x^3 + y^3 = 9$ và x2y $+ xy2 = 6$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu II",
+          "topic": "Bất đẳng thức",
+          "content": "Câu II (3,0 điểm): 1) Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn phương trình $x^2 + y^2 + 1 = 2xy + 2x + 2y$.\n2) Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a/(b^2 + 1) + b/(c^2 + 1) + c/(a^2 + 1) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu III",
+          "topic": "Hình học",
+          "content": "Câu III (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O). Đường tròn nội tiếp (I) của tam giác ABC tiếp xúc với các cạnh BC, CA, AB lần lượt tại D, E, F. Đường thẳng EF cắt đường thẳng BC tại M. \n1) Chứng minh $MB / MC = DB / DC$ và tứ giác AEIF nội tiếp. \n2) Chứng minh $MI \\perp AD$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu IV",
+          "topic": "Số học",
+          "content": "Câu IV (1,0 điểm): Trên bảng ô vuông kích thước $2022 \\times 2022$,người ta điền đủ các số nguyên từ 1 đến $2022^2$(mỗi ô một số). Chứng minh rằng luôn tồn tại hai ô vuông có chung một cạnh sao cho hiệu giữa số lớn hơn và số nhỏ hơn trong hai ô đó lớn hơn hoặc bằng 2022."
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "year": "2022-2023",
+      "schoolId": "ha-noi-dai-hoc-su-pham",
+      "schoolName": "Trường THPT chuyên Đại học Sư phạm",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-dai-hoc-su-pham-2022-2023",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Đại học Sư phạm (2022-2023)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên ĐHSP Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $\\sqrt{x^2 + x + 1} + \\sqrt{x^2 - x + 1} = 2$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các giá trị của tham số phân biệt $x_1, x_2$ thỏa mãn $x_1^2 + 2mx2 = 9$.m để phương trình $x_2 - 2mx + m^2 - 1 = 0$ có hai nghiệm"
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các cặp số nguyên tố $(p; q)$ sao cho $p^2 + 3pq + q^2$ là một số chính phương."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O), đường cao AD. Gọi E và F lần lượt là hình chiếu vuông góc của D trên AB và AC. \n1) Chứng minh tứ giác ADFE nội tiếp và $AE \\cdot AB = AF \\cdot AC$.\n2) Chứng minh tứ giác BEFC nội tiếp và $OA \\perp EF$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn abc $= 1$.Chứng minh rằng: $1/(a^2 + b^2 + 1) + 1/(b^2 + c^2 + 1) + 1/(c^2 + a^2 + 1) \\le 1$."
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "year": "2022-2023",
+      "schoolId": "tp-hcm-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-le-hong-phong-2022-2023",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2022-2023)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT TP. Hồ Chí Minh (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $2x^2 - 3x + 1 = \\sqrt{4x^2 - 6x + 3}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 = 25$ và $x + y + xy = 19$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số tự nhiên n sao cho $n^3 + 2n^2 + 3n + 2$ là lập phương của một số tự nhiên."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 4 (1,5 điểm): Cho các số thực dương x, y, z thỏa mãn $x + y + z = 6$.Tìm giá trị nhỏ nhất của biểu thức: $P = x^2/(y + 2) + y^2/(z + 2) + z^2/(x + 2)$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Hình học",
+          "content": "Bài 5 (2,5 điểm): Cho đường tròn $(O)$ và điểm M nằm ngoài đường tròn (O). Từ M kẻ hai tiếp tuyến MA, MB tới đường tròn $(O)$(A, B là các tiếp điểm) và một cát tuyến MCD không đi qua tâm O (C nằm giữa M và D). Gọi I là trung điểm của dây cung CD. \n1) Chứng minh $MA^2 = MC \\cdot MD$ và năm điểm M, A, I, O, B cùng thuộc một đường tròn. \n2) Chứng minh $\\widehat{MIA} = \\widehat{MIB}$ và AB đi qua giao điểm của OI với đường tròn ngoại tiếp tam giác MAB."
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "year": "2022-2023",
+      "schoolId": "nghe-an-phan-boi-chau",
+      "schoolName": "Trường THPT chuyên Phan Bội Châu",
+      "province": "Nghệ An",
+      "provinceId": "nghe-an",
+      "region": "TRUNG",
+      "targetAnchor": "admission-nghe-an-phan-boi-chau-2022-2023",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Phan Bội Châu (2022-2023)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nghệ An (Chuyên Phan Bội Châu) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $\\sqrt{x + 1} + \\sqrt{2x - 1} = \\sqrt{5x}$(với x \\ge 1/2)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: $x^2 + y^2 - 2x - 4y = 0$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a^3/(b^2 + c^2) + b^3/(c^2 + a^2) + c^3/(a^2 + b^2) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn nội tiếp đường tròn (O), các đường cao AD, BE, CF đồng quy tại H. \n1) Chứng minh tứ giác BDHF và BFEC nội tiếp. \n2) Chứng minh $DB \\cdot DC = DH \\cdot DA$ và $OA \\perp EF$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Tổ hợp",
+          "content": "Câu 5 (1,0 điểm): Trên mặt phẳng cho 2022 điểm phân biệt. Chứng minh rằng luôn tồn tại một đường thẳng không đi qua bất kỳ điểm nào trong số 2022 điểm đã cho, chia mặt phẳng thành hai nửa mặt phẳng sao cho mỗi nửa mặt phẳng chứa đúng 1011 điểm."
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "year": "2022-2023",
+      "schoolId": "hai-phong-tran-phu",
+      "schoolName": "Trường THPT chuyên Trần Phú",
+      "province": "Hải Phòng",
+      "provinceId": "hai-phong",
+      "region": "BAC",
+      "targetAnchor": "admission-hai-phong-tran-phu-2022-2023",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Trần Phú (2022-2023)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hải Phòng (Chuyên Trần Phú) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $x^2 - 5x + 6 = 2\\sqrt{x - 2}$(với x \\ge 2)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 = 5$ và $x^4 + y^4 = 17$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên dương n sao cho $n^2 + 2022$ là một số chính phương."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho tam giác ABC vuông tại A $(AB < AC)$,đường cao AH. Vẽ đường tròn đường kính AH cắt các cạnh AB và AC lần lượt tại M và N $(M \\ne A, N \\ne A)$.\n1) Chứng minh tứ giác AMHN là hình chữ nhật và $AM \\cdot AB = AN \\cdot AC$.\n2) Chứng minh MN là tiếp tuyến của đường tròn đường kính BH."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 5 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 1$.Chứng minh rằng: $1/a + 1/b + 1/c \\ge 9$."
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "year": "2022-2023",
+      "schoolId": "da-nang-le-quy-don",
+      "schoolName": "Trường THPT chuyên Lê Quý Đôn",
+      "province": "Đà Nẵng",
+      "provinceId": "da-nang",
+      "region": "TRUNG",
+      "targetAnchor": "admission-da-nang-le-quy-don-2022-2023",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Quý Đôn (2022-2023)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Đà Nẵng (Chuyên Lê Quý Đôn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Số học",
+          "content": "Bài 1 (2,0 điểm): Cho biểu thức $P = (x + 1)/(x - 1) - (x - 1)/(x + 1)$ với $x \\ne$±1. \n1) Rút gọn biểu thức P. \n2) Tìm tất cả các số nguyên x sao cho P nhận giá trị nguyên."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải phương trình: $\\sqrt{3x + 1} + \\sqrt{x + 4} = 5$(với x \\ge -1/3)."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên tố p sao cho $2^p + 1$ là lập phương của một số tự nhiên."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho đường tròn $(O; R)$ và dây cung AB cố định không đi qua tâm O. Hai tiếp tuyến tại A và B của đường tròn $(O)$ cắt nhau tại M. Kẻ $BH \\perp AM$ tại H. \n1) Chứng minh tứ giác MAOB nội tiếp và $MO \\perp AB$.\n2) Chứng minh đường thẳng BH đi qua trung điểm của đoạn thẳng OM."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 5 (1,0 điểm): Cho các số thực dương x, y, z thỏa mãn xy $+ yz + zx = 3$.Chứng minh rằng: $x^2 + y^2 + z^2 \\ge 3$."
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "year": "2023-2024",
+      "schoolId": "ha-noi-ha-noi-amsterdam",
+      "schoolName": "Trường THPT chuyên Hà Nội – Amsterdam",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-ha-noi-amsterdam-2023-2024",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Hà Nội – Amsterdam (2023-2024)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài I",
+          "topic": "Đại số",
+          "content": "Bài I (2,0 điểm): 1) Giải phương trình: $\\sqrt{x + 4} + \\sqrt{x - 1} = 5$(với x \\ge 1). \n2) Giải hệ phương trình: $x^2 + y^2 + xy = 7$ và $x^2 + y^2 - xy = 3$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài II",
+          "topic": "Số học",
+          "content": "Bài II (2,0 điểm): 1) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 + 2y^2 - 2xy - 2x + 2 = 0$.\n2) Tìm tất cả các số tự nhiên n sao cho $n^2 + n + 2023$ chia hết cho 5."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài III",
+          "topic": "Bất đẳng thức",
+          "content": "Bài III (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a/(b + 2) + b/(c + 2) + c/(a + 2) \\ge 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài IV",
+          "topic": "Hình học",
+          "content": "Bài IV (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. Gọi M là trung điểm của đoạn thẳng BC. \n1) Chứng minh tứ giác BFEC nội tiếp và $ME = MF = BC / 2$.\n2) Chứng minh $\\widehat{MEF} = \\widehat{MFE}$ và tiếp tuyến tại A của $(O)$ song song với EF."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài V",
+          "topic": "Số học",
+          "content": "Bài V (1,0 điểm): Cho tập hợp 2023 số tự nhiên liên tiếp từ 1 đến 2023. Chọn ra 1012 số bất kỳ trong tập hợp đó. Chứng minh rằng luôn tồn tại ít nhất hai số trong 1012 số đã chọn nguyên tố cùng nhau."
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "year": "2023-2024",
+      "schoolId": "ha-noi-khoa-hoc-tu-nhien",
+      "schoolName": "Trường THPT chuyên Khoa học Tự nhiên",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-khoa-hoc-tu-nhien-2023-2024",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Khoa học Tự nhiên (2023-2024)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên KHTN (ĐHQGHN) – Vòng 2 (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu I",
+          "topic": "Đại số",
+          "content": "Câu I (3,0 điểm): 1) Giải hệ phương trình: $x^3 - y^3 = 7$ và $x^2 + y^2 + xy = 7$.\n2) Giải phương trình: $\\sqrt{2x^2 + 3x + 1} - \\sqrt{2x^2 - 2} = x + 1$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu II",
+          "topic": "Bất đẳng thức",
+          "content": "Câu II (3,0 điểm): 1) Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn phương trình $x^2 + 2y^2 = 3xy + 2$.\n2) Cho các số thực dương a, b, c thỏa mãn abc $= 1$.Chứng minh rằng: $1/(a^2 + b + c) + 1/(b^2 + c + a) + 1/(c^2 + a + b) \\le 1$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu III",
+          "topic": "Hình học",
+          "content": "Câu III (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O). Tia phân giác trong của góc BAC cắt cạnh BC tại D và cắt đường tròn $(O)$ tại điểm thứ hai E $(E \\ne A)$.Đường tròn đường kính AD cắt các cạnh AB, AC lần lượt tại F và G $(F \\ne A, G \\ne A)$.\n1) Chứng minh tứ giác AFDG nội tiếp và $DF = DG$.\n2) Chứng minh $EF = EG$ và E là tâm đường tròn ngoại tiếp tam giác DFG."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu IV",
+          "topic": "Số học",
+          "content": "Câu IV (1,0 điểm): Cho bảng ô vuông kích thước $2023 \\times 2023$.Mỗi ô vuông được tô bởi một trong hai màu đen hoặc trắng sao cho trên mỗi hàng và trên mỗi cột đều có đúng 1011 ô màu đen. Chứng minh rằng có thể chọn ra 1011 ô màu đen sao cho không có hai ô nào được chọn nằm trên cùng một hàng hoặc cùng một cột."
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "year": "2023-2024",
+      "schoolId": "ha-noi-dai-hoc-su-pham",
+      "schoolName": "Trường THPT chuyên Đại học Sư phạm",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-dai-hoc-su-pham-2023-2024",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Đại học Sư phạm (2023-2024)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên ĐHSP Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 1 (2,0 điểm): Cho biểu thức $P = (x\\sqrt{x} + 1)/(x - \\sqrt{x} + 1) - (x - 1)/(\\sqrt{x} + 1)$ với $x \\ge 0$.\n1) Rút gọn biểu thức P. \n2) Tìm giá trị nhỏ nhất của P với $x \\ge 0$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): 1) Giải phương trình: $x^2 - 3x + 2 = 2\\sqrt{x - 1}$(với x \\ge 1). \n2) Tìm tất cả các giá trị của tham số m để phương trình $x^2 - 2mx + m^2 - 4 = 0$ có hai nghiệm trái dấu."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các số nguyên tố p sao cho $p^2 + 20$ cũng là số nguyên tố."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O), đường cao AD. Gọi H là trực tâm của tam giác ABC và K là giao điểm thứ hai của đường thẳng AD với đường tròn $(O) (K \\ne A)$.\n1) Chứng minh $HD = DK$.\n2) Chứng minh BC là đường trung trực của đoạn thẳng HK và $\\widehat{HBC} = \\widehat{KBC}$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a^2 + b^2 + c^2 + abc \\ge 4$."
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "year": "2023-2024",
+      "schoolId": "tp-hcm-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-le-hong-phong-2023-2024",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2023-2024)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT TP. Hồ Chí Minh (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $\\sqrt{2x + 1} + \\sqrt{3x - 2} = 5$(với x \\ge 2/3)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 = 10$ và 2x $+ y = 7$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: $x^2 + y^2 = 2(x + y) + 2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 4 (1,5 điểm): Cho các số thực dương x, y, z thỏa mãn $x + y + z = 3$.Tìm giá trị nhỏ nhất của biểu thức: $P = 1/x + 1/y + 1/z$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Hình học",
+          "content": "Bài 5 (2,5 điểm): Cho đường tròn $(O; R)$ và điểm A cố định nằm ngoài đường tròn sao cho $OA =$2R. Từ A kẻ hai tiếp tuyến AB, AC tới đường tròn $(O)$(B, C là các tiếp điểm). \n1) Chứng minh tứ giác ABOC nội tiếp và tính số đo góc $\\widehat{BAC}$.\n2) Tính độ dài đoạn thẳng BC và diện tích tam giác ABC theo R."
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "year": "2023-2024",
+      "schoolId": "tp-hcm-pho-thong-nang-khieu",
+      "schoolName": "Trường Phổ thông Năng khiếu",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-pho-thong-nang-khieu-2023-2024",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường Phổ thông Năng khiếu (2023-2024)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Trường Phổ thông Năng khiếu (ĐHQG TP.HCM) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Số học",
+          "content": "Bài 1 (2,0 điểm): Cho đa thức bậc hai P(x) $= x^2 + ax + b$ thỏa mãn P(1) $= 2$ và P(2) $= 5$.\n1) Xác định các hệ số a, b và tính P(3). \n2) Chứng minh rằng P(n) chia hết cho 2 với mọi số nguyên n."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình trên tập số thực: $x + y + z = 3$,xy $+ yz + zx = 3$ và xyz $= 1$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên dương n sao cho $2^n + 3^n$ chia hết cho 7."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (2,5 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O), tâm đường tròn nội tiếp I. Tia AI cắt đường tròn $(O)$ tại điểm thứ hai M $(M \\ne A)$.\n1) Chứng minh $MB = MC = MI$.\n2) Chứng minh đường tròn tâm M bán kính MB đi qua các điểm B, C và I."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Đại số",
+          "content": "Bài 5 (1,5 điểm): Trong một nhóm gồm 6 người bất kỳ, hai người bất kỳ hoặc quen nhau hoặc không quen nhau. Chứng minh rằng luôn tồn tại 3 người đôi một quen nhau hoặc 3 người đôi một không quen nhau."
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "year": "2023-2024",
+      "schoolId": "hai-phong-tran-phu",
+      "schoolName": "Trường THPT chuyên Trần Phú",
+      "province": "Hải Phòng",
+      "provinceId": "hai-phong",
+      "region": "BAC",
+      "targetAnchor": "admission-hai-phong-tran-phu-2023-2024",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Trần Phú (2023-2024)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hải Phòng (Chuyên Trần Phú) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $x^2 + 4x + 3 = 2\\sqrt{x + 2}$(với x \\ge -2)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 = 13$ và xy $= 6$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 - y^2 = 2023$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho tam giác ABC vuông tại A $(AB < AC)$,đường cao AH. \n1) Chứng minh $AB^2 = BH \\cdot BC$ và $AH^2 = BH \\cdot CH$.\n2) Gọi D là điểm đối xứng với B qua H. Chứng minh tứ giác ACDH nội tiếp và tính diện tích tam giác ACD nếu $BH = 4, CH = 9$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Đại số",
+          "content": "Bài 5 (1,0 điểm): Cho các số thực a, b thỏa mãn $a + b = 2$.Chứng minh rằng $a^2 + b^2 \\ge 2$."
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "year": "2023-2024",
+      "schoolId": "da-nang-le-quy-don",
+      "schoolName": "Trường THPT chuyên Lê Quý Đôn",
+      "province": "Đà Nẵng",
+      "provinceId": "da-nang",
+      "region": "TRUNG",
+      "targetAnchor": "admission-da-nang-le-quy-don-2023-2024",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Quý Đôn (2023-2024)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Đà Nẵng (Chuyên Lê Quý Đôn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $\\sqrt{x + 3} - \\sqrt{x - 1} = 1$(với x \\ge 1)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Số học",
+          "content": "Bài 2 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình: xy $- 2x - 3y = 1$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn abc $= 1$.Chứng minh rằng $a + b + c \\ge 3$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho đường tròn $(O)$ đường kính AB và dây cung CD vuông góc với AB tại H. \n1) Chứng minh $HC = HD$ và $AC^2 = AH \\cdot AB$.\n2) Chứng minh tứ giác OCBD là hình thoi khi H là trung điểm của OB."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Số học",
+          "content": "Bài 5 (1,0 điểm): Chứng minh rằng trong 5 số tự nhiên liên tiếp bất kỳ luôn có đúng một số chia hết cho 5."
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "year": "2024-2025",
+      "schoolId": "ha-noi-ha-noi-amsterdam",
+      "schoolName": "Trường THPT chuyên Hà Nội – Amsterdam",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-ha-noi-amsterdam-2024-2025",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Hà Nội – Amsterdam (2024-2025)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài I",
+          "topic": "Đại số",
+          "content": "Bài I (2,0 điểm): 1) Giải phương trình: $\\sqrt{3x + 1} + \\sqrt{2x - 1} = 5$(với x \\ge 1/2). \n2) Giải hệ phương trình: $x^2 + y^2 = 20$ và $x + y = 6$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài II",
+          "topic": "Số học",
+          "content": "Bài II (2,0 điểm): 1) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 + y^2 = 25$.\n2) Tìm tất cả các số nguyên tố p sao cho $p + 2$ và $p + 4$ đều là số nguyên tố."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài III",
+          "topic": "Bất đẳng thức",
+          "content": "Bài III (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a/(b + c) + b/(c + a) + c/(a + b) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài IV",
+          "topic": "Hình học",
+          "content": "Bài IV (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), trực tâm H. Gọi M là trung điểm của đoạn thẳng BC. \n1) Chứng minh tứ giác BHCD là hình bình hành (với AD là đường kính của (O)). \n2) Chứng minh $AH =$2OM và O, H, M thẳng hàng."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài V",
+          "topic": "Số học",
+          "content": "Bài V (1,0 điểm): Cho tập hợp gồm 2024 số nguyên dương liên tiếp từ 1 đến 2024. Tìm số cách chọn ra hai số phân biệt trong tập hợp đó sao cho tổng của hai số này chia hết cho 2."
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "year": "2024-2025",
+      "schoolId": "ha-noi-khoa-hoc-tu-nhien",
+      "schoolName": "Trường THPT chuyên Khoa học Tự nhiên",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-khoa-hoc-tu-nhien-2024-2025",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Khoa học Tự nhiên (2024-2025)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên KHTN (ĐHQGHN) – Vòng 2 (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu I",
+          "topic": "Đại số",
+          "content": "Câu I (3,0 điểm): 1) Giải hệ phương trình: $x^3 + y^3 = 35$ và $x + y = 5$.\n2) Giải phương trình: $\\sqrt{x^2 + 2x + 5} + \\sqrt{x^2 - 2x + 5} = 2\\sqrt{5}$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu II",
+          "topic": "Bất đẳng thức",
+          "content": "Câu II (3,0 điểm): 1) Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn phương trình $x^2 + y^2 = 2(xy + 2)$.\n2) Cho các số thực dương a, b, c thỏa mãn ab $+ bc + ca = 3$.Chứng minh rằng $a^2 + b^2 + c^2 \\ge 3$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu III",
+          "topic": "Hình học",
+          "content": "Câu III (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. \n1) Chứng minh tứ giác BFEC và AEHF nội tiếp. \n2) Chứng minh $AE \\cdot AC = AF \\cdot AB$ và $OA \\perp EF$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu IV",
+          "topic": "Số học",
+          "content": "Câu IV (1,0 điểm): Trên bàn cờ vua kích thước $2024 \\times 2024$,người ta muốn đặt các quân hậu sao cho không có hai quân hậu nào ăn nhau (tức là không có hai quân hậu nào nằm trên cùng một hàng, cùng một cột hoặc cùng một đường chéo). Hỏi có thể đặt tối đa bao nhiêu quân hậu lên bàn cờ?"
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "year": "2024-2025",
+      "schoolId": "ha-noi-dai-hoc-su-pham",
+      "schoolName": "Trường THPT chuyên Đại học Sư phạm",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-dai-hoc-su-pham-2024-2025",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Đại học Sư phạm (2024-2025)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên ĐHSP Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Cho biểu thức $A = (x - 1)/(\\sqrt{x} - 1) - (x\\sqrt{x} - 1)/(x - 1)$ với $x \\ge 0$ và $x \\ne 1$.\n1) Rút gọn biểu thức A. \n2) Tìm tất cả các giá trị của x để $A = 0$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): 1) Giải phương trình: $x^2 - 5x + 4 = 0$.\n2) Giải phương trình: $\\sqrt{2x + 3} = x$(với x \\ge 0)."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 - y^2 = 2024$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O). Tiếp tuyến tại A của đường tròn $(O)$ cắt đường thẳng BC tại M. \n1) Chứng minh $\\triangle MAB \\sim \\triangle$ MCA. \n2) Chứng minh $MA^2 = MB \\cdot MC$ và $OA \\perp AM$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng ab $+ bc + ca \\le 3$."
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "year": "2024-2025",
+      "schoolId": "tp-hcm-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-le-hong-phong-2024-2025",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2024-2025)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT TP. Hồ Chí Minh (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $\\sqrt{x + 2} + \\sqrt{2x + 5} = 5$(với x \\ge -2)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 = 17$ và xy $= 4$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên n sao cho $n^2 + 2n + 5$ chia hết cho $n + 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 4 (1,5 điểm): Cho các số thực x, y thỏa mãn $x + y = 4$.Tìm giá trị nhỏ nhất của biểu thức $P = x^2 + y^2$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Hình học",
+          "content": "Bài 5 (2,5 điểm): Cho đường tròn $(O; R)$ và dây cung $AB = R$.\n1) Chứng minh tam giác AOB đều và tính số đo góc ở tâm $\\widehat{AOB}$.\n2) Tính độ dài cung nhỏ AB và diện tích hình quạt tròn OAB theo R."
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "year": "2024-2025",
+      "schoolId": "nghe-an-phan-boi-chau",
+      "schoolName": "Trường THPT chuyên Phan Bội Châu",
+      "province": "Nghệ An",
+      "provinceId": "nghe-an",
+      "region": "TRUNG",
+      "targetAnchor": "admission-nghe-an-phan-boi-chau-2024-2025",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Phan Bội Châu (2024-2025)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nghệ An (Chuyên Phan Bội Châu) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $\\sqrt{x^2 + 4x + 4} + \\sqrt{x^2 - 4x + 4} = 4$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các số nguyên tố p sao cho $p^2 + 2$ cũng là số nguyên tố."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a^2/(b + c) + b^2/(c + a) + c^2/(a + b) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. \n1) Chứng minh tứ giác AEHF và BFEC nội tiếp. \n2) Chứng minh $AF \\cdot AB = AE \\cdot AC$ và $OA \\perp EF$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Đại số",
+          "content": "Câu 5 (1,0 điểm): Trên mặt phẳng cho 10 điểm phân biệt sao cho không có ba điểm nào thẳng hàng. Hỏi vẽ được bao nhiêu đường thẳng phân biệt đi qua hai điểm trong số 10 điểm đã cho?"
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "year": "2024-2025",
+      "schoolId": "hai-phong-tran-phu",
+      "schoolName": "Trường THPT chuyên Trần Phú",
+      "province": "Hải Phòng",
+      "provinceId": "hai-phong",
+      "region": "BAC",
+      "targetAnchor": "admission-hai-phong-tran-phu-2024-2025",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Trần Phú (2024-2025)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hải Phòng (Chuyên Trần Phú) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): 1) Giải phương trình: $x^2 - 6x + 8 = 0$.\n2) Giải phương trình: $\\sqrt{x + 1} = 3$(với x \\ge -1)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: 2x $+ y = 5$ và $x - y = 1$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn phương trình 2x $+ 3y = 13$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho tam giác ABC vuông tại A có $AB = 6$ cm, $AC = 8$ cm, đường cao AH. \n1) Tính độ dài cạnh huyền BC và đường cao AH. \n2) Tính bán kính đường tròn ngoại tiếp tam giác ABC và độ dài đoạn thẳng BH, CH."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Đại số",
+          "content": "Bài 5 (1,0 điểm): Chứng minh rằng với mọi số thực x, y, ta luôn có $x^2 + y^2 \\ge 2xy$.Chỉ rõ dấu bằng xảy ra khi nào."
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "year": "2024-2025",
+      "schoolId": "thanh-hoa-lam-son",
+      "schoolName": "Trường THPT chuyên Lam Sơn",
+      "province": "Thanh Hóa",
+      "provinceId": "thanh-hoa",
+      "region": "TRUNG",
+      "targetAnchor": "admission-thanh-hoa-lam-son-2024-2025",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lam Sơn (2024-2025)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Thanh Hóa (Chuyên Lam Sơn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $\\sqrt{2x + 1} + \\sqrt{x + 3} = 4$(với x \\ge -1/2)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình xy $+ x + y = 5$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b thỏa mãn $a + b = 2$.Chứng minh rằng $1/a + 1/b \\ge 2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho đường tròn $(O)$ và điểm M nằm ngoài đường tròn (O). Kẻ hai tiếp tuyến MA, MB tới đường tròn $(O)$(A, B là các tiếp điểm). \n1) Chứng minh tứ giác MAOB nội tiếp. \n2) Chứng minh OM vuông góc với AB tại trung điểm của đoạn thẳng AB."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Tổ hợp",
+          "content": "Câu 5 (1,0 điểm): Trong một lớp học có 37 học sinh. Chứng minh rằng luôn tồn tại ít nhất 4 học sinh có tháng sinh giống nhau."
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "year": "2025-2026",
+      "schoolId": "ha-noi-khoa-hoc-tu-nhien",
+      "schoolName": "Trường THPT chuyên Khoa học Tự nhiên",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-khoa-hoc-tu-nhien-2025-2026",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Khoa học Tự nhiên (2025-2026)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên KHTN (ĐHQGHN) – Vòng 2 (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu I",
+          "topic": "Đại số",
+          "content": "Câu I (3,0 điểm): 1) Giải hệ phương trình: $x^2 + y^2 + xy = 13$ và $x + y = 4$.\n2) Giải phương trình: $\\sqrt{x^2 + 3x + 4} + \\sqrt{x^2 - 3x + 4} = 4$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu II",
+          "topic": "Bất đẳng thức",
+          "content": "Câu II (3,0 điểm): 1) Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn phương trình $x^2 + y^2 = 2025$.\n2) Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a/(b + 1) + b/(c + 1) + c/(a + 1) \\ge 3/2$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu III",
+          "topic": "Hình học",
+          "content": "Câu III (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), tâm đường tròn nội tiếp I. Tia AI cắt đường tròn $(O)$ tại điểm thứ hai M $(M \\ne A)$.\n1) Chứng minh $MB = MC = MI$.\n2) Gọi H là hình chiếu vuông góc của I trên BC. Chứng minh IH song song với một đường thẳng cố định khi A di động trên cung lớn BC."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu IV",
+          "topic": "Hình học",
+          "content": "Câu IV (1,0 điểm): Trên mặt phẳng cho 2025 điểm phân biệt sao cho không có ba điểm nào thẳng hàng. Mỗi đoạn thẳng nối hai điểm bất kỳ được tô bởi một trong hai màu đỏ hoặc xanh. Chứng minh rằng luôn tồn tại một tam giác có ba đỉnh thuộc tập điểm đã cho mà ba cạnh của nó được tô cùng một màu."
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "year": "2025-2026",
+      "schoolId": "ha-noi-dai-hoc-su-pham",
+      "schoolName": "Trường THPT chuyên Đại học Sư phạm",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-dai-hoc-su-pham-2025-2026",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Đại học Sư phạm (2025-2026)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên ĐHSP Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Cho biểu thức $P = (x + 2\\sqrt{x} + 1)/(\\sqrt{x} + 1) + (x - 1)/(\\sqrt{x} - 1)$ với $x \\ge 0$ và $x \\ne 1$.\n1) Rút gọn biểu thức P. \n2) Tìm tất cả các giá trị của x để $P = 6$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): 1) Giải phương trình: $x^2 - 4x + 3 = 0$.\n2) Giải phương trình: $\\sqrt{3x + 1} = 4$(với x \\ge -1/3)."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các số nguyên n sao cho $n^2 + 2025$ là một số chính phương."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O), đường cao AD. \n1) Chứng minh tứ giác OBCD nội tiếp khi AD đi qua O. \n2) Chứng minh $\\widehat{BAD} = \\widehat{OAC}$ và $OA \\perp DE$(với DE là đường kính của (O))."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn abc $= 1$.Chứng minh rằng: $(a + 1)(b + 1)(c + 1) \\ge 8$."
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "year": "2025-2026",
+      "schoolId": "tp-hcm-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-le-hong-phong-2025-2026",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2025-2026)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT TP. Hồ Chí Minh (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $\\sqrt{2x + 3} + \\sqrt{x + 2} = 5$(với x \\ge -3/2)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 = 25$ và $x - y = 1$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 - y^2 = 2025$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 4 (1,5 điểm): Cho các số thực dương x, y, z thỏa mãn $x + y + z = 3$.Tìm giá trị lớn nhất của biểu thức $P = xy + yz + zx$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Hình học",
+          "content": "Bài 5 (2,5 điểm): Cho nửa đường tròn tâm O đường kính $AB =$2R. Điểm C thuộc nửa đường tròn sao cho $AC = R$.\n1) Chứng minh tam giác ABC vuông tại C và tính độ dài cạnh BC theo R. \n2) Tính số đo góc $\\widehat{ABC}$ và diện tích tam giác ABC theo R."
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "year": "2025-2026",
+      "schoolId": "tp-hcm-pho-thong-nang-khieu",
+      "schoolName": "Trường Phổ thông Năng khiếu",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-pho-thong-nang-khieu-2025-2026",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường Phổ thông Năng khiếu (2025-2026)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Trường Phổ thông Năng khiếu (ĐHQG TP.HCM) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Cho đa thức P(x) $= x^2 - 3x + 2$.\n1) Tính giá trị của P(0) $+$ P(1) $+$ P(2) $+$ P(3). \n2) Tìm tất cả các giá trị của x sao cho P(x) $= 0$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x + y = 5$ và $x^3 + y^3 = 35$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên tố p sao cho $p^2 + 2024$ cũng là số nguyên tố."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (2,5 điểm): Cho tam giác ABC vuông tại A $(AB < AC)$,đường cao AH. Gọi D và E lần lượt là hình chiếu vuông góc của H trên AB và AC. \n1) Chứng minh tứ giác ADHE là hình chữ nhật. \n2) Chứng minh $AH = DE$ và $AD \\cdot AB = AE \\cdot AC$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Tổ hợp",
+          "content": "Bài 5 (1,5 điểm): Có 12 đội bóng tham gia thi đấu vòng tròn một lượt (mỗi đội gặp mỗi đội còn lại đúng một trận). Tính tổng số trận đấu của toàn giải và giải thích cách tính."
+        }
+      ]
+    },
+    {
+      "index": 67,
+      "year": "2025-2026",
+      "schoolId": "nghe-an-phan-boi-chau",
+      "schoolName": "Trường THPT chuyên Phan Bội Châu",
+      "province": "Nghệ An",
+      "provinceId": "nghe-an",
+      "region": "TRUNG",
+      "targetAnchor": "admission-nghe-an-phan-boi-chau-2025-2026",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Phan Bội Châu (2025-2026)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nghệ An (Chuyên Phan Bội Châu) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $\\sqrt{x^2 + 6x + 9} + \\sqrt{x^2 - 6x + 9} = 6$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 + y^2 = 20$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 6$.Chứng minh rằng $a^2 + b^2 + c^2 \\ge 12$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. \n1) Chứng minh tứ giác AEHF và BFEC nội tiếp. \n2) Chứng minh $AF \\cdot AB = AE \\cdot AC$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Đại số",
+          "content": "Câu 5 (1,0 điểm): Trong một nhóm gồm 13 người bất kỳ, chứng minh rằng luôn tồn tại ít nhất 2 người có tháng sinh giống nhau. Giải thích rõ lập luận áp dụng."
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "year": "2025-2026",
+      "schoolId": "da-nang-le-quy-don",
+      "schoolName": "Trường THPT chuyên Lê Quý Đôn",
+      "province": "Đà Nẵng",
+      "provinceId": "da-nang",
+      "region": "TRUNG",
+      "targetAnchor": "admission-da-nang-le-quy-don-2025-2026",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Quý Đôn (2025-2026)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Đà Nẵng (Chuyên Lê Quý Đôn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Cho biểu thức $A = (\\sqrt{x} + 2)/(\\sqrt{x} - 2) - (\\sqrt{x} - 2)/(\\sqrt{x} + 2)$ với $x \\ge 0$ và $x \\ne 4$.\n1) Rút gọn biểu thức A. \n2) Tính giá trị của A khi $x = 9$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): 1) Giải phương trình: $x^2 - 7x + 12 = 0$.\n2) Giải phương trình: $\\sqrt{2x - 1} = 3$(với x \\ge 1/2)."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên n sao cho 2n $+ 5$ chia hết cho $n + 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho đường tròn $(O; R)$ và dây cung $AB = R\\sqrt{2}$.\n1) Chứng minh tam giác AOB vuông cân tại O. \n2) Tính khoảng cách từ tâm O đến dây cung AB và số đo góc ở tâm $\\widehat{AOB}$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 5 (1,0 điểm): Cho các số thực dương x, y thỏa mãn xy $= 9$.Tìm giá trị nhỏ nhất của biểu thức $S = x + y$."
+        }
+      ]
+    },
+    {
+      "index": 69,
+      "year": "2025-2026",
+      "schoolId": "hai-phong-tran-phu",
+      "schoolName": "Trường THPT chuyên Trần Phú",
+      "province": "Hải Phòng",
+      "provinceId": "hai-phong",
+      "region": "BAC",
+      "targetAnchor": "admission-hai-phong-tran-phu-2025-2026",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Trần Phú (2025-2026)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hải Phòng (Chuyên Trần Phú) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $\\sqrt{x + 5} + \\sqrt{x - 3} = 4$(với x \\ge 3)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x + 2y = 7$ và 3x $- y = 7$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các cặp số nguyên dương $(x; y)$ thỏa mãn phương trình $x + y + xy = 7$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho tam giác ABC vuông tại A có $AB = 3$ cm, $AC = 4$ cm, đường trung tuyến AM ứng với cạnh huyền BC. \n1) Tính độ dài cạnh huyền BC và độ dài đường trung tuyến AM. \n2) Tính diện tích tam giác ABC và diện tích tam giác ABM."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Số học",
+          "content": "Bài 5 (1,0 điểm): Chứng minh rằng tổng của 3 số tự nhiên liên tiếp bất kỳ luôn chia hết cho 3."
+        }
+      ]
+    },
+    {
+      "index": 70,
+      "year": "2026-2027",
+      "schoolId": "ha-noi-ha-noi-amsterdam",
+      "schoolName": "Trường THPT chuyên Hà Nội – Amsterdam",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-ha-noi-amsterdam-2026-2027",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Hà Nội – Amsterdam (2026-2027)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài I",
+          "topic": "Đại số",
+          "content": "Bài I (2,0 điểm): 1) Giải phương trình: $\\sqrt{2x + 5} + \\sqrt{x + 2} = 5$(với x \\ge -2). \n2) Giải hệ phương trình: $x^2 + y^2 = 29$ và $x + y = 7$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài II",
+          "topic": "Số học",
+          "content": "Bài II (2,0 điểm): 1) Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 - y^2 = 2026$.\n2) Tìm tất cả các số tự nhiên n sao cho $n^2 + 3n + 2026$ chia hết cho 2."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài III",
+          "topic": "Bất đẳng thức",
+          "content": "Bài III (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng: $a^2/(b + 2) + b^2/(c + 2) + c^2/(a + 2) \\ge 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài IV",
+          "topic": "Hình học",
+          "content": "Bài IV (3,0 điểm): Cho tam giác nhọn ABC $(AB < AC)$ nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. \n1) Chứng minh tứ giác BFEC và BDHF nội tiếp. \n2) Chứng minh $BH \\cdot BE + CH \\cdot CF = BC^2$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài V",
+          "topic": "Số học",
+          "content": "Bài V (1,0 điểm): Cho tập hợp gồm 2026 số nguyên dương liên tiếp từ 1 đến 2026. Chọn ra 1014 số bất kỳ trong tập hợp đó. Chứng minh rằng luôn tồn tại ít nhất hai số trong 1014 số đã chọn nguyên tố cùng nhau."
+        }
+      ]
+    },
+    {
+      "index": 71,
+      "year": "2026-2027",
+      "schoolId": "ha-noi-dai-hoc-su-pham",
+      "schoolName": "Trường THPT chuyên Đại học Sư phạm",
+      "province": "Hà Nội",
+      "provinceId": "ha-noi",
+      "region": "BAC",
+      "targetAnchor": "admission-ha-noi-dai-hoc-su-pham-2026-2027",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Đại học Sư phạm (2026-2027)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – THPT Chuyên ĐHSP Hà Nội (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 1 (2,0 điểm): Cho biểu thức $P = (x - 4)/(\\sqrt{x} + 2) + (x + 4\\sqrt{x} + 4)/(\\sqrt{x} + 2)$ với $x \\ge 0$.\n1) Rút gọn biểu thức P. \n2) Tìm giá trị nhỏ nhất của biểu thức P với $x \\ge 0$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Đại số",
+          "content": "Câu 2 (2,0 điểm): 1) Giải phương trình: $x^2 - 8x + 15 = 0$.\n2) Giải phương trình: $\\sqrt{4x + 1} = 5$(với x \\ge -1/4)."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Số học",
+          "content": "Câu 3 (2,0 điểm): Tìm tất cả các số nguyên tố p sao cho $p^2 + 2026$ chia hết cho 3."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn $(AB < AC)$ nội tiếp đường tròn (O), trực tâm H. Gọi M là trung điểm của đoạn thẳng BC. \n1) Chứng minh $OM \\perp BC$ và tứ giác BHCD là hình bình hành (với AD là đường kính của (O)). \n2) Chứng minh $AH =$2OM và O, H, M thẳng hàng."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 5 (1,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 3$.Chứng minh rằng $1/a + 1/b + 1/c \\ge 3$."
+        }
+      ]
+    },
+    {
+      "index": 72,
+      "year": "2026-2027",
+      "schoolId": "tp-hcm-le-hong-phong",
+      "schoolName": "Trường THPT chuyên Lê Hồng Phong",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-le-hong-phong-2026-2027",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Hồng Phong (2026-2027)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT TP. Hồ Chí Minh (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Giải phương trình: $\\sqrt{3x + 4} + \\sqrt{x + 1} = 5$(với x \\ge -1)."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x^2 + y^2 = 34$ và $x + y = 8$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình xy $- 3x - 2y = 0$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 4 (1,5 điểm): Cho các số thực dương x, y, z thỏa mãn xyz $= 8$.Tìm giá trị nhỏ nhất của biểu thức $P = x + y + z$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Hình học",
+          "content": "Bài 5 (2,5 điểm): Cho đường tròn $(O; R)$ và điểm M nằm ngoài đường tròn sao cho $OM =$2R. Từ M kẻ hai tiếp tuyến MA, MB tới đường tròn $(O)$(A, B là các tiếp điểm). \n1) Chứng minh tứ giác MAOB nội tiếp. \n2) Tính độ dài đoạn thẳng MA và AB theo R."
+        }
+      ]
+    },
+    {
+      "index": 73,
+      "year": "2026-2027",
+      "schoolId": "tp-hcm-pho-thong-nang-khieu",
+      "schoolName": "Trường Phổ thông Năng khiếu",
+      "province": "Thành phố Hồ Chí Minh",
+      "provinceId": "tp-hcm",
+      "region": "NAM",
+      "targetAnchor": "admission-tp-hcm-pho-thong-nang-khieu-2026-2027",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường Phổ thông Năng khiếu (2026-2027)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Trường Phổ thông Năng khiếu (ĐHQG TP.HCM) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Cho đa thức P(x) $= x^2 - 5x + 6$.\n1) Tìm tất cả các nghiệm của phương trình P(x) $= 0$.\n2) Tìm tất cả các nghiệm của phương trình P(P(x)) $= 0$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): Giải hệ phương trình: $x + y = 6$ và $x^2 + y^2 = 20$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên dương n sao cho $n^2 + 2026$ chia hết cho $n + 1$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (2,5 điểm): Cho tam giác ABC vuông tại A $(AB < AC)$,đường cao AH. \n1) Chứng minh $\\triangle ABH \\sim \\triangle$ CBA và $AH^2 = BH \\cdot CH$.\n2) Chứng minh rằng $1/AH^2 = 1/AB^2 + 1/AC^2$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Tổ hợp",
+          "content": "Bài 5 (1,5 điểm): Có 15 học sinh xếp thành một hàng ngang. Hỏi có bao nhiêu cách chọn ra 2 học sinh sao cho hai học sinh được chọn không đứng cạnh nhau?"
+        }
+      ]
+    },
+    {
+      "index": 74,
+      "year": "2026-2027",
+      "schoolId": "nghe-an-phan-boi-chau",
+      "schoolName": "Trường THPT chuyên Phan Bội Châu",
+      "province": "Nghệ An",
+      "provinceId": "nghe-an",
+      "region": "TRUNG",
+      "targetAnchor": "admission-nghe-an-phan-boi-chau-2026-2027",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Phan Bội Châu (2026-2027)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Nghệ An (Chuyên Phan Bội Châu) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Câu 1",
+          "topic": "Đại số",
+          "content": "Câu 1 (2,0 điểm): Giải phương trình: $\\sqrt{x^2 + 8x + 16} + \\sqrt{x^2 - 8x + 16} = 8$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Câu 2",
+          "topic": "Số học",
+          "content": "Câu 2 (2,0 điểm): Tìm tất cả các cặp số nguyên $(x; y)$ thỏa mãn phương trình $x^2 + y^2 = 25$."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Câu 3",
+          "topic": "Bất đẳng thức",
+          "content": "Câu 3 (2,0 điểm): Cho các số thực dương a, b, c thỏa mãn $a + b + c = 9$.Chứng minh rằng $a^2 + b^2 + c^2 \\ge 27$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Câu 4",
+          "topic": "Hình học",
+          "content": "Câu 4 (3,0 điểm): Cho tam giác ABC nhọn nội tiếp đường tròn (O), các đường cao AD, BE, CF cắt nhau tại H. \n1) Chứng minh tứ giác BDHF và BFEC nội tiếp. \n2) Chứng minh $DB \\cdot DC = DH \\cdot DA$."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Câu 5",
+          "topic": "Số học",
+          "content": "Câu 5 (1,0 điểm): Chứng minh rằng trong 8 số tự nhiên bất kỳ luôn tồn tại ít nhất 2 số có hiệu chia hết cho 7."
+        }
+      ]
+    },
+    {
+      "index": 75,
+      "year": "2026-2027",
+      "schoolId": "da-nang-le-quy-don",
+      "schoolName": "Trường THPT chuyên Lê Quý Đôn",
+      "province": "Đà Nẵng",
+      "provinceId": "da-nang",
+      "region": "TRUNG",
+      "targetAnchor": "admission-da-nang-le-quy-don-2026-2027",
+      "title": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán — Trường THPT chuyên Lê Quý Đôn (2026-2027)",
+      "rawTitle": "Đề thi Tuyển sinh Lớp 10 Chuyên Toán – Sở GD&ĐT Đà Nẵng (Chuyên Lê Quý Đôn) (Thời gian: 150 phút)",
+      "questions": [
+        {
+          "questionNumber": 1,
+          "shortLabel": "Bài 1",
+          "topic": "Đại số",
+          "content": "Bài 1 (2,0 điểm): Cho biểu thức $A = (x - 9)/(\\sqrt{x} - 3) - (x + 6\\sqrt{x} + 9)/(\\sqrt{x} + 3)$ với $x \\ge 0$ và $x \\ne 9$.\n1) Rút gọn biểu thức A. \n2) Tìm giá trị của x để $A = 0$."
+        },
+        {
+          "questionNumber": 2,
+          "shortLabel": "Bài 2",
+          "topic": "Đại số",
+          "content": "Bài 2 (2,0 điểm): 1) Giải phương trình: $x^2 - 9x + 20 = 0$.\n2) Giải phương trình: $\\sqrt{5x + 1} = 6$(với x \\ge -1/5)."
+        },
+        {
+          "questionNumber": 3,
+          "shortLabel": "Bài 3",
+          "topic": "Số học",
+          "content": "Bài 3 (2,0 điểm): Tìm tất cả các số nguyên n sao cho 3n $+ 7$ chia hết cho $n + 2$."
+        },
+        {
+          "questionNumber": 4,
+          "shortLabel": "Bài 4",
+          "topic": "Hình học",
+          "content": "Bài 4 (3,0 điểm): Cho đường tròn $(O; R)$ và dây cung $AB = R\\sqrt{3}$.\n1) Tính số đo góc ở tâm $\\widehat{AOB}$ và khoảng cách từ tâm O đến dây cung AB theo R. \n2) Tính diện tích tam giác AOB theo R."
+        },
+        {
+          "questionNumber": 5,
+          "shortLabel": "Bài 5",
+          "topic": "Bất đẳng thức",
+          "content": "Bài 5 (1,0 điểm): Cho các số thực dương x, y thỏa mãn xy $= 16$.Tìm giá trị nhỏ nhất của biểu thức $S = x + y$."
+        }
+      ]
+    }
+  ]
+}
