@@ -211,14 +211,27 @@
 
     if (!meta || !hostContainer) return;
 
+    function syncDecomposerSplit(host, cardEl) {
+      if (host?.hasAttribute('data-decomposer-panel')) {
+        window.syncAiGuideSplitLayout?.(host.closest('.ai-guide-panel'));
+      } else if (cardEl) {
+        window.syncProblemSplitWorkspace?.(cardEl);
+      }
+    }
+
     // Toggle if already visible
-    if (!hostContainer.hidden && hostContainer.querySelector('.ai-decomposer-wrap')) {
+    if (hostContainer.querySelector('.ai-decomposer-wrap')) {
       const wrap = hostContainer.querySelector('.ai-decomposer-wrap');
-      if (wrap.style.display !== 'none') {
+      const isCurrentlyOpen = !hostContainer.hidden && wrap.style.display !== 'none';
+      if (isCurrentlyOpen) {
         wrap.style.display = 'none';
+        hostContainer.hidden = true;
+        syncDecomposerSplit(hostContainer, meta.card);
         return;
       } else {
+        hostContainer.hidden = false;
         wrap.style.display = 'block';
+        syncDecomposerSplit(hostContainer, meta.card);
         return;
       }
     }
@@ -241,6 +254,7 @@
       </div>
     `;
     hostContainer.appendChild(loadingCard);
+    syncDecomposerSplit(hostContainer, meta.card);
 
     try {
       const response = await fetch('/api/ai-guide', {

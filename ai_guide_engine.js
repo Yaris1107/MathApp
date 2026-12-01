@@ -375,59 +375,64 @@
         </div>
 
         <div class="ai-guide-body" id="ai-body-${problemId}">
-          <!-- Phần 1: Kiến thức Toán THPT Chuyên cốt lõi -->
-          <div class="ai-section ai-section-knowledge" data-guide-field="knowledge">
-            <div class="ai-section-title">
-              <span>${sec1}</span>
+          <div class="ai-guide-main-col">
+            <!-- Phần 1: Kiến thức Toán THPT Chuyên cốt lõi -->
+            <div class="ai-section ai-section-knowledge" data-guide-field="knowledge">
+              <div class="ai-section-title">
+                <span>${sec1}</span>
+              </div>
+              <div class="ai-section-content">
+                ${guideData.knowledge}
+              </div>
             </div>
-            <div class="ai-section-content">
-              ${guideData.knowledge}
+
+            <!-- Phần 2: Phương pháp tư duy & Ý tưởng then chốt -->
+            <div class="ai-section ai-section-idea" data-guide-field="intuition">
+              <div class="ai-section-title">
+                <span>${sec2}</span>
+              </div>
+              <div class="ai-section-content">
+                ${guideData.intuition}
+              </div>
+            </div>
+
+            <!-- Phần 3: Lời giải chi tiết chuẩn Olympic -->
+            <div class="ai-section ai-section-solution" data-guide-field="solution">
+              <div class="ai-section-title">
+                <span>${sec3}</span>
+              </div>
+              <div class="ai-section-content">
+                ${guideData.solution}
+              </div>
+            </div>
+
+            <!-- Phần 4: Lưu ý sư phạm & Sai lầm thường gặp -->
+            <div class="ai-section ai-section-notes" data-guide-field="pitfalls">
+              <div class="ai-section-title">
+                <span>${sec4}</span>
+              </div>
+              <div class="ai-section-content">
+                ${guideData.pitfalls}
+              </div>
+            </div>
+
+            <!-- Thanh kêu gọi trò chuyện hỏi đáp sau lời giải -->
+            <div class="ai-explain-chat-cta">
+              <span class="ai-explain-chat-cta-text">${isEn ? '💬 Want a clearer explanation of any step or idea in this solution?' : '💬 Bạn chưa rõ bước biến đổi hoặc ý tưởng nào trong lời giải trên?'}</span>
+              <button type="button" class="btn-ai-explain-cta" onclick="openExplainChat('${problemId}')">${isEn ? 'Chat with Solution Explainer AI' : 'Trò chuyện với AI giải thích lời giải'}</button>
             </div>
           </div>
 
-          <!-- Phần 2: Phương pháp tư duy & Ý tưởng then chốt -->
-          <div class="ai-section ai-section-idea" data-guide-field="intuition">
-            <div class="ai-section-title">
-              <span>${sec2}</span>
-            </div>
-            <div class="ai-section-content">
-              ${guideData.intuition}
-            </div>
+          <div class="ai-guide-insights-col" hidden>
+            <!-- Phần 5: AI Red Team (phản biện độc lập) -->
+            <div class="ai-guide-insight ai-guide-redteam" data-redteam-panel hidden></div>
+            <!-- Phần 6: Math DNA (cấu trúc kỹ thuật) -->
+            <div class="ai-guide-insight ai-guide-dna" data-dna-panel hidden></div>
+            <!-- Phần 7: Problem Decomposer (Sơ đồ tư duy xé nhỏ bài toán) -->
+            <div class="ai-guide-insight ai-guide-decomposer" data-decomposer-panel hidden></div>
+            <!-- Phần 8: Chatbot AI Giải thích lời giải -->
+            <div class="ai-guide-insight ai-guide-explain-chat" data-explain-chat-panel hidden></div>
           </div>
-
-          <!-- Phần 3: Lời giải chi tiết chuẩn Olympic -->
-          <div class="ai-section ai-section-solution" data-guide-field="solution">
-            <div class="ai-section-title">
-              <span>${sec3}</span>
-            </div>
-            <div class="ai-section-content">
-              ${guideData.solution}
-            </div>
-          </div>
-
-          <!-- Phần 4: Lưu ý sư phạm & Sai lầm thường gặp -->
-          <div class="ai-section ai-section-notes" data-guide-field="pitfalls">
-            <div class="ai-section-title">
-              <span>${sec4}</span>
-            </div>
-            <div class="ai-section-content">
-              ${guideData.pitfalls}
-            </div>
-          </div>
-
-          <!-- Phần 5: AI Red Team (phản biện độc lập) -->
-          <div class="ai-guide-insight ai-guide-redteam" data-redteam-panel hidden></div>
-          <!-- Phần 6: Math DNA (cấu trúc kỹ thuật) -->
-          <div class="ai-guide-insight ai-guide-dna" data-dna-panel hidden></div>
-          <!-- Phần 7: Problem Decomposer (Sơ đồ tư duy xé nhỏ bài toán) -->
-          <div class="ai-guide-insight ai-guide-decomposer" data-decomposer-panel hidden></div>
-          <!-- Thanh kêu gọi trò chuyện hỏi đáp sau lời giải -->
-          <div class="ai-explain-chat-cta">
-            <span class="ai-explain-chat-cta-text">${isEn ? '💬 Want a clearer explanation of any step or idea in this solution?' : '💬 Bạn chưa rõ bước biến đổi hoặc ý tưởng nào trong lời giải trên?'}</span>
-            <button type="button" class="btn-ai-explain-cta" onclick="openExplainChat('${problemId}')">${isEn ? 'Chat with Solution Explainer AI' : 'Trò chuyện với AI giải thích lời giải'}</button>
-          </div>
-          <!-- Phần 8: Chatbot AI Giải thích lời giải -->
-          <div class="ai-guide-insight ai-guide-explain-chat" data-explain-chat-panel hidden></div>
         </div>
       </div>
     `;
@@ -725,7 +730,7 @@
         throw new Error(result.error || 'AI chưa tạo được lời giải đạt chuẩn');
       }
     } catch (err) {
-      if(options.regenerate && existingPanel){tempPanel.remove();existingPanel.querySelector('.ai-guide-refresh-error')?.remove();const error=document.createElement('p');error.className='ai-guide-refresh-error';error.setAttribute('role','alert');error.textContent=(err.message || 'Chưa tạo được hướng dẫn mới')+'. Lời giải hiện tại được giữ nguyên.';existingPanel.querySelector('.ai-guide-body')?.prepend(error);window.showVMOToast?.(error.textContent,false);return false;}
+      if(options.regenerate && existingPanel){tempPanel.remove();existingPanel.querySelector('.ai-guide-refresh-error')?.remove();const error=document.createElement('p');error.className='ai-guide-refresh-error';error.setAttribute('role','alert');error.textContent=(err.message || 'Chưa tạo được hướng dẫn mới')+'. Lời giải hiện tại được giữ nguyên.';existingPanel.querySelector('.ai-guide-main-col, .ai-guide-body')?.prepend(error);window.showVMOToast?.(error.textContent,false);return false;}
       const isEn = window.currentLang === 'en';
       tempPanel.dataset.guideError = 'true';
       tempPanel.innerHTML = `<div class="ai-guide-header"><div class="ai-guide-title"><span>⚠️ ${isEn ? 'Guide not displayed' : 'Chưa hiển thị lời giải'}</span></div></div><div style="padding:18px;color:#991b1b;background:#fff7ed;"><strong>${isEn ? 'Quality gate rejected this result.' : 'Kết quả chưa vượt qua kiểm định chất lượng.'}</strong><div class="ai-guide-error-detail" data-guide-error-message role="alert" style="margin-top:8px;">${String(err.message || '').replace(/[<>&]/g, '')}</div><div style="margin-top:8px;color:#475569;">${isEn ? 'Click the AI Solution Guide button again to retry.' : 'Bấm lại nút AI Hướng dẫn giải để thử lại.'}</div></div>`;
@@ -767,7 +772,7 @@
     // Typeset LaTeX bằng MathJax
     const finalPanel = document.getElementById(`ai-panel-${problemId}`);
     if(options.regenerate){
-      const notice=document.createElement('p');notice.className='ai-guide-refresh-notice';notice.textContent=window.currentLang==='en'?'Sources rechecked and a new guide generated. Save/Update to store this result.':'Đã đối chiếu lại nguồn và tạo hướng dẫn mới. Bấm Lưu/Cập nhật để lưu kết quả này.';finalPanel?.querySelector('.ai-guide-body')?.prepend(notice);
+      const notice=document.createElement('p');notice.className='ai-guide-refresh-notice';notice.textContent=window.currentLang==='en'?'Sources rechecked and a new guide generated. Save/Update to store this result.':'Đã đối chiếu lại nguồn và tạo hướng dẫn mới. Bấm Lưu/Cập nhật để lưu kết quả này.';finalPanel?.querySelector('.ai-guide-main-col, .ai-guide-body')?.prepend(notice);
     }
     mountGuideGeometry(finalPanel, rawGuide);
     mountGuideInsights(finalPanel, rawGuide);
@@ -968,12 +973,59 @@
     algebra: { vi: 'Đại số', en: 'Algebra' }
   };
 
+  function syncAiGuideSplitLayout(panel) {
+    const body = panel?.querySelector('.ai-guide-body');
+    const insightsCol = body?.querySelector('.ai-guide-insights-col');
+    if (!body || !insightsCol) return;
+    const hasVisibleInsight = [...insightsCol.querySelectorAll('.ai-guide-insight')].some(
+      el => !el.hidden && el.childElementCount > 0
+    );
+    body.classList.toggle('ai-guide-split-active', hasVisibleInsight);
+    insightsCol.hidden = !hasVisibleInsight;
+  }
+  window.syncAiGuideSplitLayout = syncAiGuideSplitLayout;
+
+  window.syncProblemSplitWorkspace = function(card) {
+    if (!card) return;
+    const socratic = card.querySelector('.socratic-panel');
+    const decomposer = card.querySelector('.ai-standalone-decomposer-host');
+    const socraticOpen = Boolean(socratic && socratic.style.display !== 'none');
+    const decomposerOpen = Boolean(decomposer && !decomposer.hidden && decomposer.childElementCount > 0);
+    const active = socraticOpen || decomposerOpen;
+
+    let split = card.querySelector('.ai-problem-split');
+    if (active && !split) {
+      const contentEl = card.querySelector('.problem-content, .box-content, .exercise-content');
+      if (contentEl && contentEl.parentNode === card) {
+        split = document.createElement('div');
+        split.className = 'ai-problem-split';
+        const left = document.createElement('div');
+        left.className = 'ai-problem-split-left';
+        const right = document.createElement('div');
+        right.className = 'ai-problem-split-right';
+        contentEl.parentNode.insertBefore(split, contentEl);
+        left.appendChild(contentEl);
+        split.append(left, right);
+      }
+    }
+    if (split) {
+      const right = split.querySelector('.ai-problem-split-right');
+      if (right) {
+        if (socratic && socratic.parentNode !== right) right.appendChild(socratic);
+        if (decomposer && decomposer.parentNode !== right) right.appendChild(decomposer);
+      }
+      split.classList.toggle('is-active', active);
+    }
+    card.classList.toggle('has-problem-split', active);
+  };
+
   function renderRedTeamPanel(panel, report) {
     const host = panel?.querySelector('[data-redteam-panel]');
     if (!host) return;
     if (!report || typeof report !== 'object') {
       host.hidden = true;
       host.replaceChildren();
+      syncAiGuideSplitLayout(panel);
       return;
     }
     const isEn = window.currentLang === 'en';
@@ -1063,6 +1115,7 @@
     }
     host.replaceChildren(wrap);
     host.hidden = false;
+    syncAiGuideSplitLayout(panel);
     if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([host]).catch(() => {});
   }
 
@@ -1072,6 +1125,7 @@
     if (!dna || typeof dna !== 'object') {
       host.hidden = true;
       host.replaceChildren();
+      syncAiGuideSplitLayout(panel);
       return;
     }
     const isEn = window.currentLang === 'en';
@@ -1156,6 +1210,7 @@
     wrap.append(similar);
     host.replaceChildren(wrap);
     host.hidden = false;
+    syncAiGuideSplitLayout(panel);
     if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([host]).catch(() => {});
   }
 
@@ -1252,6 +1307,7 @@
         : 'Ba AI độc lập đang tấn công lời giải; mọi phản biện sẽ được kiểm tra bằng chứng trước khi trọng tài kết luận.';
       loading.append(text);
       host.append(loading);
+      syncAiGuideSplitLayout(panel);
     }
     const stopKeepAlive = keepSessionAlive();
     try {
@@ -1338,6 +1394,7 @@
         : 'Đang trích xuất kỹ thuật, phụ thuộc giả thiết và kiến thức tiên quyết…';
       loading.append(text);
       host.append(loading);
+      syncAiGuideSplitLayout(panel);
     }
     const stopKeepAlive = keepSessionAlive();
     try {
@@ -2059,6 +2116,7 @@
       const visible = panel.style.display !== 'none';
       panel.style.display = visible ? 'none' : 'block';
       btn.classList.toggle('active', !visible);
+      window.syncProblemSplitWorkspace?.(card);
       if (!visible && window.MathJax?.typesetPromise) window.MathJax.typesetPromise([panel]).catch(() => {});
       return;
     }
@@ -2084,6 +2142,7 @@
     if (contentEl && contentEl.nextSibling) contentEl.parentNode.insertBefore(panel, contentEl.nextSibling);
     else card.appendChild(panel);
     btn.classList.add('active');
+    window.syncProblemSplitWorkspace?.(card);
 
     const history = loadSocraticHistory(problemKey);
     renderSocraticThread(panel, history);
@@ -2095,6 +2154,7 @@
     panel.querySelector('.socratic-close').onclick = () => {
       panel.style.display = 'none';
       btn.classList.remove('active');
+      window.syncProblemSplitWorkspace?.(card);
     };
     panel.querySelector('.socratic-reset').onclick = () => {
       if (!window.confirm(isEn ? 'Clear the Socratic conversation for this problem?' : 'Xóa toàn bộ hội thoại Socratic của bài này?')) return;
@@ -2413,6 +2473,7 @@
     if (!context?.rawGuide || !host) return false;
     host.hidden = false;
     renderExplainChatPanel(problemId);
+    syncAiGuideSplitLayout(panel);
     host.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
     const input = host.querySelector('.ai-explain-chat-input');
     input?.focus();
@@ -2422,7 +2483,10 @@
   window.closeExplainChat = function(problemId) {
     const panel = document.getElementById(`ai-panel-${problemId}`);
     const host = panel?.querySelector('[data-explain-chat-panel]');
-    if (host) host.hidden = true;
+    if (host) {
+      host.hidden = true;
+      syncAiGuideSplitLayout(panel);
+    }
   };
 
   window.clearExplainChat = function(problemId) {
