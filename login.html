@@ -133,6 +133,10 @@
       gap: 18px;
     }
 
+    .login-form[hidden] {
+      display: none !important;
+    }
+
     .input-group {
       display: flex;
       flex-direction: column;
@@ -551,7 +555,7 @@
         </button>
       </form>
 
-      <form id="registerForm" class="login-form" autocomplete="on" hidden>
+      <form id="registerForm" class="login-form" autocomplete="on" hidden style="display:none">
         <div class="input-group">
           <label for="regFullName">Họ và tên</label>
           <div class="input-wrapper">
@@ -733,8 +737,16 @@
       tabAuthLogin.setAttribute('aria-selected', String(!isRegister));
       tabAuthRegister.setAttribute('aria-selected', String(isRegister));
       loginForm.hidden = isRegister;
+      loginForm.style.display = isRegister ? 'none' : 'flex';
       registerForm.hidden = !isRegister;
+      registerForm.style.display = isRegister ? 'flex' : 'none';
       alertBox.style.display = 'none';
+      const oauthDividerText = document.getElementById('oauthDividerText');
+      if (oauthDividerText) {
+        oauthDividerText.textContent = isRegister
+          ? loginText('Hoặc đăng ký nhanh với', 'Or register with')
+          : loginText('Hoặc tiếp tục với', 'Or continue with');
+      }
       if (authPageTitle) {
         authPageTitle.textContent = isRegister
           ? loginText('ĐĂNG KÝ TÀI KHOẢN', 'CREATE ACCOUNT')

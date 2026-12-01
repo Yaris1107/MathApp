@@ -23,6 +23,8 @@ assert.equal(globalThis.MathAppEducation.modules.primary, undefined);
   assert.ok(document.getElementById('btnGoogleAuth'));
   assert.ok(document.getElementById('btnFacebookAuth'));
   assert.equal(document.getElementById('registerForm').hidden, true);
+  assert.equal(dom.window.getComputedStyle(document.getElementById('registerForm')).display, 'none');
+  assert.notEqual(dom.window.getComputedStyle(document.getElementById('loginForm')).display, 'none');
   dom.window.close();
 }
 
