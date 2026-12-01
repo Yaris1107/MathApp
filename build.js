@@ -35,6 +35,7 @@ export function build() {
   // Bản đồ các khối module thành phần
   const injections = [
     { tag: '<!-- INJECT:SIDEBAR_DANANG -->', file: 'sidebars/sidebar-danang.html' },
+    { tag: '<!-- INJECT:SIDEBAR_ADMISSION_MATERIALS -->', file: 'sidebars/sidebar-admission-materials.html' },
     { tag: '<!-- INJECT:SIDEBAR_MOCK -->', file: 'sidebars/sidebar-mock.html',
       apiShell: '<div id="sidebar-mock" style="display:none"><div class="sidebar-title">Bộ Đề Thi Thử VMO</div><nav class="book-toc" aria-label="Mục lục bộ đề thi thử"></nav></div>' },
     { tag: '<!-- INJECT:SIDEBAR_TST -->', file: 'sidebars/sidebar-tst.html',
@@ -42,6 +43,7 @@ export function build() {
     { tag: '<!-- INJECT:SIDEBAR_HISTORY -->', file: 'sidebars/sidebar-history.html',
       apiShell: '<div id="sidebar-history" style="display:none"><div class="sidebar-title">Đề Đà Nẵng – Quảng Nam</div><div class="nav-year-group"><div class="nav-year-title">📘 ĐÀ NẴNG</div></div><div class="nav-year-group"><div class="nav-year-title">📙 QUẢNG NAM</div></div></div>' },
     { tag: '<!-- INJECT:TAB_DANANG -->', file: 'content/tab-danang.html' },
+    { tag: '<!-- INJECT:TAB_ADMISSION_MATERIALS -->', file: 'content/tab-admission-materials.html' },
     { tag: '<!-- INJECT:TAB_MOCK -->', file: 'content/tab-mock.html', apiTab: 'tab-mock',
       title: 'BỘ ĐỀ THI THỬ VMO' },
     { tag: '<!-- INJECT:TAB_TST -->', file: 'content/tab-tst.html', apiTab: 'tab-tst',
@@ -70,7 +72,10 @@ export function build() {
       console.warn(`[Build Cảnh báo] Thẻ ${item.tag} không tìm thấy trong template.html`);
     }
     const protectedContent = ['<!-- INJECT:TAB_DANANG -->', '<!-- INJECT:SIDEBAR_DANANG -->'].includes(item.tag)
-      ? `<!-- EDUCATION:upper_secondary:START -->${content}<!-- EDUCATION:upper_secondary:END -->` : content;
+      ? `<!-- EDUCATION:upper_secondary:START -->${content}<!-- EDUCATION:upper_secondary:END -->`
+      : ['<!-- INJECT:TAB_ADMISSION_MATERIALS -->', '<!-- INJECT:SIDEBAR_ADMISSION_MATERIALS -->'].includes(item.tag)
+        ? `<!-- EDUCATION:lower_secondary:START -->${content}<!-- EDUCATION:lower_secondary:END -->`
+        : content;
     html = html.replace(item.tag, protectedContent);
   }
 

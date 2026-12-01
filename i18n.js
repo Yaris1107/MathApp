@@ -23,6 +23,7 @@
 
       // 2. Navigation Tabs
       'tabPrimary': '🌱 Primary School',
+      'tabAdmissionMaterials': '📚 Grade-10 math knowledge system',
       'tabAdmission': '🎓 Specialized grade-10 admissions',
       'tabDanang': '📚 VMO Topic Materials',
       'tabMock': '🎯 VMO Mock Exams',
@@ -413,6 +414,7 @@
     // 3. Thanh Tab Navigation (Định vị chính xác theo ID và hành vi onclick, không dùng chỉ mục mảng)
     const tabMap = [
       ['tab-btn-primary', '🌱 Tiểu học', UI_TRANSLATIONS.en.tabPrimary],
+      ['tab-btn-admission-materials', '📚 Hệ thống kiến thức 10 chuyên', UI_TRANSLATIONS.en.tabAdmissionMaterials],
       ['tab-btn-admission', '🎓 Đề thi vào lớp 10 chuyên', UI_TRANSLATIONS.en.tabAdmission],
       ['tab-btn-danang', '📚 Tài liệu chuyên đề VMO', UI_TRANSLATIONS.en.tabDanang],
       ['tab-btn-mock', '🎯 Bộ đề thi thử VMO', UI_TRANSLATIONS.en.tabMock],
@@ -547,6 +549,9 @@
 
     const sbAdmissionTitle = document.querySelector('#sidebar-admission .sidebar-title');
     if (sbAdmissionTitle) setNodeText(sbAdmissionTitle, 'Đề thi vào lớp 10 chuyên', 'Specialized Grade-10 Admissions', isEn);
+
+    const sbAdmissionMatTitle = document.querySelector('#sidebar-admission-materials .sidebar-title');
+    if (sbAdmissionMatTitle) setNodeText(sbAdmissionMatTitle, 'Tài Liệu Chuyên Toán 10', 'Grade-10 Math Materials', isEn);
 
     const sbOlympic30Title = document.querySelector('#sidebar-olympic30 .sidebar-title');
     if (sbOlympic30Title) setNodeText(sbOlympic30Title, 'Đề Olympic 30/4', 'April 30 Olympiad Exams', isEn);

@@ -210,6 +210,7 @@ try { if (localStorage.getItem('vmo-theme') !== 'light') document.body.classList
       </div>
       <div class="navigation-group" data-navigation-level="lower_secondary" role="group" aria-label="Trung học cơ sở" hidden>
         <div class="navigation-group-items">
+          <button class="tab-btn" id="tab-btn-admission-materials" type="button" onclick="switchTab('tab-admission-materials',this)">📚 Hệ thống kiến thức 10 chuyên</button>
           <button class="tab-btn" id="tab-btn-admission" type="button" onclick="switchTab('tab-admission',this)">🎓 Đề thi vào lớp 10 chuyên</button>
         </div>
       </div>
@@ -281,6 +282,7 @@ try { if (localStorage.getItem('vmo-theme') !== 'light') document.body.classList
   <aside class="sidebar" id="mainSidebar" aria-label="Mục lục đề và tài liệu">
     <div class="mobile-sidebar-header"><strong>Mục lục</strong><button id="mobileTocClose" class="responsive-icon-button" type="button" aria-label="Đóng mục lục">✕</button></div>
     <!-- INJECT:SIDEBAR_DANANG -->
+    <!-- INJECT:SIDEBAR_ADMISSION_MATERIALS -->
     <!-- INJECT:SIDEBAR_MOCK -->
     <!-- INJECT:SIDEBAR_TST -->
     <div id="sidebar-vmo" style="display:none"><div class="sidebar-title">Đề VMO</div><div class="nav-year-group"><div class="nav-year-title">🇻🇳 ĐỀ VMO</div></div></div>
@@ -365,6 +367,7 @@ try { if (localStorage.getItem('vmo-theme') !== 'light') document.body.classList
 <div class="tab-pane" id="tab-university"><section class="feed-container"><div class="section-header-box"><h2 data-university-label>Các học phần Đại học</h2><label for="universityCourseSelect">Chọn học phần</label><select id="universityCourseSelect" style="display:block;max-width:100%;width:100%;padding:10px;margin:8px 0;font:inherit;"></select><label for="universitySectionSelect">Chuyên đề con</label><select id="universitySectionSelect" style="display:block;width:100%;padding:10px;margin:8px 0;font:inherit;"></select><h3 id="universityCourseTitle"></h3></div></section></div>
 <div class="tab-pane" id="tab-pending"><section class="feed-container"><h2 data-pending-title>Chờ phân cấp học</h2><p data-pending-note>Vui lòng liên hệ Admin để được cấp quyền nội dung theo cấp học.</p></section></div>
 <!-- INJECT:TAB_DANANG -->
+    <!-- INJECT:TAB_ADMISSION_MATERIALS -->
     <!-- INJECT:TAB_MOCK -->
     <!-- INJECT:TAB_TST -->
     <!-- INJECT:TAB_VMO -->

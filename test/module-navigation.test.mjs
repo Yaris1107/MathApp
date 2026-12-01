@@ -12,10 +12,10 @@ function harness(compact=true) {
   return{dom,window,doc,media,toggle:doc.getElementById('moduleNavigationToggle'),nav:doc.getElementById('moduleNavigation')};
 }
 const h=harness();
-assert.equal(h.nav.querySelectorAll('.tab-btn').length,16);assert.equal(h.nav.querySelectorAll('.navigation-group').length,4);
-assert.equal(new Set([...h.nav.querySelectorAll('.tab-btn')].map(x=>x.id)).size,16,'One real button per module, no duplicated IDs');
+assert.equal(h.nav.querySelectorAll('.tab-btn').length,17);assert.equal(h.nav.querySelectorAll('.navigation-group').length,4);
+assert.equal(new Set([...h.nav.querySelectorAll('.tab-btn')].map(x=>x.id)).size,17,'One real button per module, no duplicated IDs');
 assert.equal(h.nav.hidden,true);h.toggle.click();assert.equal(h.nav.hidden,false);assert.equal(h.toggle.getAttribute('aria-expanded'),'true');
-for(const key of ['danang','books','mock','support','coach','admission','tst','vmo','topics','history','olympic','olympic30','duyenhai']){
+for(const key of ['danang','books','mock','support','coach','admission-materials','admission','tst','vmo','topics','history','olympic','olympic30','duyenhai']){
   if(h.nav.hidden)h.toggle.click();
   const button=h.doc.getElementById('tab-btn-'+key);button.focus();
   await h.window.switchTab('tab-'+key,button);
@@ -44,7 +44,7 @@ for(const language of ['en','vi','en','vi']){
  assert.equal(h.doc.querySelector('[data-education-level=university]').textContent,language==='en'?'University':'Đại học');
 }
 // Level chooser exposes one group, preserves all canonical module buttons and shared support.
-for(const [level,key] of [['primary','primary'],['lower_secondary','admission'],['upper_secondary','danang'],['university','university-materials']]){
+for(const [level,key] of [['primary','primary'],['lower_secondary','admission-materials'],['upper_secondary','danang'],['university','university-materials']]){
  await h.window.chooseEducationLevel(level);
  assert.equal(h.doc.querySelectorAll('[data-navigation-level]:not([hidden])').length,1);
  assert.equal(h.doc.querySelector('[data-navigation-level]:not([hidden])').dataset.navigationLevel,level);

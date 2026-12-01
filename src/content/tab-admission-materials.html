@@ -1,0 +1,354 @@
+<div class="tab-pane" id="tab-admission-materials">
+  <section class="book-dashboard" aria-label="Bảng điều khiển tài liệu chuyên Toán tuyển sinh lớp 10">
+    <div class="dashboard-copy">
+      <div class="dashboard-kicker">TRUNG HỌC CƠ SỞ · ÔN THI VÀO LỚP 10 CHUYÊN TOÁN</div>
+      <h2>Hệ thống Kiến thức Chuyên Toán Tuyển sinh Lớp 10</h2>
+      <p>Cẩm nang lý thuyết và phương pháp chuyên sâu tổng hợp đầy đủ nền tảng Đại số, Bất đẳng thức, Số học, Hình học phẳng và Tổ hợp giúp học sinh nắm chắc bản chất thay vì học mẹo rời rạc.</p>
+    </div>
+    <div class="dashboard-stats">
+      <div class="dash-stat"><div class="dash-stat-num">05</div><div class="dash-stat-label">Chương trọng tâm</div></div>
+      <div class="dash-stat"><div class="dash-stat-num">22</div><div class="dash-stat-label">Tiểu mục chuyên sâu</div></div>
+      <div class="dash-stat"><div class="dash-stat-num">4</div><div class="dash-stat-label">Phân môn cốt lõi</div></div>
+      <div class="dash-stat"><div class="dash-stat-num">100%</div><div class="dash-stat-label">Chuẩn LaTeX &amp; Bảng tra</div></div>
+    </div>
+    <div class="dashboard-actions">
+      <a class="dash-btn primary" href="#thcs-ch1">Bắt đầu học Chương 1</a>
+      <a class="dash-btn" href="#thcs-sec5-3">Bảng tra cứu Dạng bài</a>
+      <button class="dash-btn" type="button" onclick="switchTab('tab-admission', document.getElementById('tab-btn-admission'))">🎓 Mở kho đề 10 chuyên</button>
+    </div>
+  </section>
+
+  <div class="book-content tex2jax_process" id="admission-book-content">
+    <div class="document-cover" id="thcs-cover">
+      <div class="cover-eyebrow">CẨM NANG LÝ THUYẾT &amp; PHƯƠNG PHÁP CHUYÊN SÂU</div>
+      <h1>Hệ thống Kiến thức Chuyên Toán Tuyển sinh Lớp 10</h1>
+      <p class="subtitle">Tổng hợp đầy đủ nền tảng lý thuyết, định lý, kỹ thuật biến đổi và dạng toán trọng tâm thuộc Đại số, Số học, Hình học phẳng và Tổ hợp.</p>
+      <div class="meta"><strong>Định hướng sử dụng tài liệu:</strong> Sổ tay chuyên sâu dành cho học sinh ôn thi vào lớp 10 chuyên Toán. Mỗi chương trình bày hệ thống định nghĩa, định lý nền tảng, công thức biến đổi, phương pháp xử lý từng dạng bài và lưu ý lỗi sai thường gặp.</div>
+    </div>
+
+    <!-- CHƯƠNG 1 -->
+    <section class="chapter-block" id="thcs-ch1">
+      <div class="chapter-badge">CHƯƠNG 1</div>
+      <h2 class="chapter-title">Đại số, Đa thức, Phương trình &amp; Hệ phương trình</h2>
+
+      <div class="book-subsection" id="thcs-sec1-1">
+        <h3>1.1. Hằng đẳng thức bậc cao &amp; Phân tích đa thức thành nhân tử</h3>
+        <p>Ngoài bảy hằng đẳng thức cơ bản, bài toán chuyên thường khai thác các đẳng thức bậc cao và phân tích đa thức đa biến. Việc nhận diện nhanh cấu trúc đối xứng, hoán vị vòng quanh hoặc cấu trúc tổng bình phương giúp rút ngắn đáng kể thời gian biến đổi.</p>
+        <div class="theorybox">
+          <div class="box-heading">Các hằng đẳng thức mở rộng trọng tâm</div>
+          <ul>
+            <li>$$(a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca)$$</li>
+            <li>$$a^3 + b^3 + c^3 - 3abc = (a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca)$$</li>
+            <li>$$a^2 + b^2 + c^2 - ab - bc - ca = \frac{1}{2}\left[(a - b)^2 + (b - c)^2 + (c - a)^2\right]$$</li>
+            <li>$$x^n - y^n = (x - y)(x^{n-1} + x^{n-2}y + \dots + xy^{n-2} + y^{n-1}) \quad (\forall n \in \mathbb{N}^*)$$</li>
+          </ul>
+        </div>
+        <ul>
+          <li><strong>Kỹ thuật tách và thêm bớt:</strong> Tạo nhân tử chung hoặc đưa về tổng các bình phương để đánh giá dấu và giá trị nhỏ nhất.</li>
+          <li><strong>Phương pháp hệ số bất định:</strong> Dùng cho đa thức bậc hai, bậc ba hoặc bậc bốn khi cần phân tích thành tích hai đa thức bậc thấp hơn hoặc tìm đồng nhất thức.</li>
+          <li><strong>Đặt ẩn phụ:</strong> Thay cụm biểu thức lặp lại hoặc biểu thức liên hợp bằng ẩn mới để hạ bậc và làm gọn cấu trúc.</li>
+          <li><strong>Nghiệm hữu tỉ của đa thức hệ số nguyên:</strong> Nếu đa thức nguyên $P(x) = a_n x^n + \dots + a_1 x + a_0$ ($a_n \neq 0$) có nghiệm hữu tỉ tối giản $\frac{p}{q}$ ($q &gt; 0, \gcd(|p|, q) = 1$) thì $p \mid a_0$ và $q \mid a_n$.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec1-1b">
+        <h3>1.1b. Kỹ thuật Chuyên sâu về Đa thức Bậc cao &amp; Đồng nhất thức</h3>
+        <ul>
+          <li><strong>Phân tích đa thức bậc bốn về tích hai tam thức bậc hai:</strong> Với đa thức $x^4 + ax^3 + bx^2 + cx + d$, khi tách thành $(x^2 + ux + v)(x^2 + px + q)$, ta cân bằng hệ số để thu được hệ điều kiện cho $u, v, p, q$. Trường hợp đặc biệt (<em>đồng nhất thức Sophie Germain</em>):
+            $$x^4 + 4a^4 = (x^2 - 2ax + 2a^2)(x^2 + 2ax + 2a^2)$$
+            thường dùng trực tiếp trong giải phương trình và chứng minh hợp số.</li>
+          <li><strong>Đa thức giá trị nguyên &amp; Sai phân cơ bản:</strong> Nếu đa thức $P(x)$ có hệ số nguyên (hoặc nhận giá trị nguyên tại mọi số nguyên $x$), thì với mọi số nguyên $a, b$ ($a \neq b$) ta luôn có:
+            $$(a - b) \mid \bigl(P(a) - P(b)\bigr)$$
+            Đây là chìa khóa cho nhiều bài toán chứng minh đa thức không có nghiệm nguyên hoặc tìm tham số của đa thức.</li>
+          <li><strong>Định lý về số nghiệm của đa thức:</strong> Một đa thức khác đa thức không có bậc $n$ ($n \ge 1$) có không quá $n$ nghiệm phân biệt. Nếu đa thức bậc không quá $n$ nhận giá trị bằng nhau tại $n + 1$ giá trị phân biệt của biến thì đó là đa thức đồng nhất.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec1-2">
+        <h3>1.2. Chia đa thức, Định lý Bézout &amp; Giá trị đặc biệt</h3>
+        <div class="theorybox">
+          <div class="box-heading">Phép chia đa thức &amp; Định lý Bézout</div>
+          <ul>
+            <li><strong>Phép chia đa thức:</strong> Với hai đa thức $A(x)$ và $B(x) \neq 0$, tồn tại duy nhất cặp đa thức thương $Q(x)$ và dư $R(x)$ sao cho $A(x) = B(x)Q(x) + R(x)$, với $R(x) = 0$ hoặc $\deg R &lt; \deg B$.</li>
+            <li><strong>Định lý Bézout:</strong> Số dư khi chia đa thức $P(x)$ cho nhị thức $x - a$ chính bằng $P(a)$. Hệ quả: $P(x)$ chia hết cho $x - a$ khi và chỉ khi $P(a) = 0$.</li>
+            <li><strong>Đồng nhất đa thức &amp; Thay giá trị riêng:</strong> Hai đa thức bằng nhau trên $\mathbb{R}$ khi và chỉ khi các hệ số tương ứng của cùng lũy thừa của $x$ bằng nhau. Khi cần tìm nhanh hệ số hoặc giá trị tại một điểm, có thể thay các giá trị thuận tiện của biến vào đẳng thức đa thức.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec1-3">
+        <h3>1.3. Phương trình vô tỉ &amp; Hệ phương trình nâng cao</h3>
+        <ul>
+          <li><strong>Phương trình vô tỉ:</strong> Luôn đặt điều kiện xác định trước khi biến đổi. Các hướng giải chính gồm: nâng lũy thừa (kèm điều kiện dấu hai vế); đặt ẩn phụ hoàn toàn (đưa về phương trình một ẩn mới) hoặc ẩn phụ không hoàn toàn (coi phương trình là phương trình bậc hai theo căn thức hoặc theo ẩn ban đầu); nhân lượng liên hợp khi nhẩm được nghiệm hoặc khi hiệu/tổng hai căn thức tạo nhân tử chung; đánh giá miền giá trị hoặc tính đơn điệu hai vế.</li>
+          <li><strong>Hệ phương trình đối xứng loại I:</strong> Hai phương trình không đổi khi hoán vị $x$ và $y$. Thường đặt $S = x + y$ và $P = xy$ với điều kiện tồn tại nghiệm thực $S^2 \ge 4P$.</li>
+          <li><strong>Hệ phương trình đối xứng loại II:</strong> Đổi vai trò $x$ và $y$ thì phương trình này biến thành phương trình kia. Hướng xử lý thường là trừ vế theo vế để xuất hiện nhân tử $(x - y)$ và đánh giá biểu thức còn lại (thường luôn dương hoặc luôn âm).</li>
+          <li><strong>Hệ đẳng cấp &amp; Phương trình tích:</strong> Khi các hạng tử có cùng bậc, thường xét trường hợp biến bằng $0$ rồi đặt $y = kx$ (hoặc $x = ty$), hoặc biến đổi đưa về phương trình tích.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec1-3b">
+        <h3>1.3b. Phương pháp Nâng cao trong Phương trình Vô tỉ &amp; Hệ Phương trình</h3>
+        <ul>
+          <li><strong>Đặt ẩn phụ không hoàn toàn:</strong> Coi phương trình đã cho là phương trình bậc hai theo một ẩn phụ $t$ (thường là căn thức hoặc một biểu thức của $x$), với tham số là ẩn còn lại. Khi đó biệt thức $\Delta$ (hoặc $\Delta'$) của phương trình bậc hai theo $t$ thường có dạng bình phương đúng hoặc biểu thức thuận lợi để phân tích nhân tử.</li>
+          <li><strong>Liên hợp bậc hai và bậc ba:</strong>
+            <ul>
+              <li>Với $\sqrt{A} - \sqrt{B}$, nhân lượng liên hợp $\sqrt{A} + \sqrt{B}$ để đưa về $\dfrac{A - B}{\sqrt{A} + \sqrt{B}}$.</li>
+              <li>Với căn bậc ba $\sqrt[3]{A} - \sqrt[3]{B}$, nhân với $(\sqrt[3]{A})^2 + \sqrt[3]{AB} + (\sqrt[3]{B})^2$ để đưa về $A - B$.</li>
+            </ul>
+            Luôn kiểm tra tính không triệt tiêu hoặc dấu của biểu thức liên hợp trên miền xác định.
+          </li>
+          <li><strong>Đánh giá miền giá trị và tính đơn điệu:</strong> Khi hai vế có dạng $f(x) = g(y)$ với $f$ đồng biến và $g$ nghịch biến (hoặc hai vế cùng lớn hơn/nhỏ hơn một giá trị biên tại cùng một điểm), ta chỉ ra nghiệm duy nhất hoặc chứng minh hai vế không thể bằng nhau.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec1-4">
+        <h3>1.4. Định lý Vi-ét, Phương trình bậc hai chứa tham số &amp; Hàm số</h3>
+        <div class="theorybox">
+          <div class="box-heading">Định lý Vi-ét thuận – đảo &amp; Điều kiện dấu nghiệm</div>
+          <ul>
+            <li><strong>Vi-ét thuận và đảo:</strong> Nếu $ax^2 + bx + c = 0$ ($a \neq 0$) có hai nghiệm $x_1, x_2$ thì $x_1 + x_2 = -\dfrac{b}{a}$ và $x_1 x_2 = \dfrac{c}{a}$. Ngược lại, hai số $u, v$ có tổng $S$ và tích $P$ là nghiệm của phương trình $X^2 - SX + P = 0$ (khi $S^2 - 4P \ge 0$).</li>
+            <li><strong>Điều kiện nghiệm &amp; Dấu nghiệm:</strong> Phân biệt rõ “có nghiệm” ($\Delta \ge 0$ hoặc $\Delta' \ge 0$) với “có hai nghiệm phân biệt” ($\Delta &gt; 0$ hoặc $\Delta' &gt; 0$). Hai nghiệm trái dấu khi $ac &lt; 0$ ($a \neq 0$); cùng dương khi $\Delta \ge 0, S &gt; 0, P &gt; 0$; cùng âm khi $\Delta \ge 0, S &lt; 0, P &gt; 0$.</li>
+            <li><strong>Hàm số &amp; Tương giao:</strong> Khảo sát vị trí tương đối giữa đường thẳng và parabol $y = ax^2$ ($a \neq 0$) thông qua phương trình hoành độ giao điểm; tính độ dài đoạn thẳng, khoảng cách hoặc diện tích tam giác gắn với tọa độ giao điểm.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 2 -->
+    <section class="chapter-block" id="thcs-ch2">
+      <div class="chapter-badge">CHƯƠNG 2</div>
+      <h2 class="chapter-title">Bất đẳng thức &amp; Cực trị Đại số</h2>
+
+      <div class="book-subsection" id="thcs-sec2-1">
+        <h3>2.1. Các bất đẳng thức nền tảng &amp; Cổ điển</h3>
+        <div class="theorybox">
+          <div class="box-heading">Hệ thống bất đẳng thức cốt lõi</div>
+          <ul>
+            <li>$a^2 + b^2 \ge 2ab$ với mọi $a, b \in \mathbb{R}$; dấu bằng xảy ra khi và chỉ khi $a = b$.</li>
+            <li>$(a + b + c)^2 \ge 3(ab + bc + ca)$ và $a^2 + b^2 + c^2 \ge ab + bc + ca$ với mọi $a, b, c \in \mathbb{R}$.</li>
+            <li>$|a + b| \le |a| + |b|$ và $\bigl||a| - |b|\bigr| \le |a - b|$.</li>
+            <li><strong>Bất đẳng thức AM–GM (Cô-si):</strong> Với $x_1, x_2, \dots, x_n \ge 0$, ta có:
+              $$\frac{x_1 + x_2 + \dots + x_n}{n} \ge \sqrt[n]{x_1 x_2 \dots x_n}$$
+              Đẳng thức xảy ra khi và chỉ khi $x_1 = x_2 = \dots = x_n$. Trường hợp hai số: $a + b \ge 2\sqrt{ab}$ ($a, b \ge 0$).</li>
+            <li><strong>Bất đẳng thức Cauchy–Schwarz (Bunhiacôpxki):</strong> Với mọi số thực $a_i, b_i$ ($i = 1, 2, \dots, n$):
+              $$(a_1 b_1 + a_2 b_2 + \dots + a_n b_n)^2 \le (a_1^2 + a_2^2 + \dots + a_n^2)(b_1^2 + b_2^2 + \dots + b_n^2)$$</li>
+            <li><strong>Dạng phân thức (Engel / Schwarz):</strong> Với $y_i &gt; 0$, ta có:
+              $$\frac{x_1^2}{y_1} + \frac{x_2^2}{y_2} + \dots + \frac{x_n^2}{y_n} \ge \frac{(x_1 + x_2 + \dots + x_n)^2}{y_1 + y_2 + \dots + y_n}$$</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec2-2">
+        <h3>2.2. Kỹ thuật tìm điểm rơi &amp; Phương pháp đánh giá</h3>
+        <ul>
+          <li><strong>Xác định điểm rơi:</strong> Dựa vào giả thiết đối xứng hoặc giá trị biên để dự đoán bộ giá trị biến đạt cực trị (thường là khi các biến bằng nhau, hoặc khi một biến tiến về biên / $0$ / giá trị đặc biệt).</li>
+          <li><strong>Tách ghép AM–GM có hệ số:</strong> Khi dấu bằng không xảy ra tại $a = b$ trong biểu thức nguyên thủy mà tại $a = kb$ (hoặc điểm rơi xác định trước), nhân thêm hệ số thích hợp để cân bằng bậc và điểm rơi.</li>
+          <li><strong>Đánh giá từng phần &amp; Làm trội / làm giảm mẫu số:</strong> Với phân thức dương, muốn đánh giá cận dưới thì làm trội mẫu số (hoặc dùng Cauchy–Schwarz dạng phân thức); muốn đánh giá cận trên thì làm giảm mẫu số hoặc tách thành tổng các phân thức đơn giản hơn.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec2-3">
+        <h3>2.3. Các Kỹ thuật Bất đẳng thức Nâng cao Thường gặp</h3>
+        <ul>
+          <li><strong>Kỹ thuật chuẩn hóa biến:</strong> Khi bất đẳng thức thuần nhất (bậc của tử và mẫu bằng nhau, hoặc các giả thiết có thể đưa về dạng thuần nhất), có thể chọn điều kiện chuẩn hóa thuận tiện (ví dụ $a + b + c = 3$ hoặc $abc = 1$) khi các biến dương, giúp giữ nguyên chiều bất đẳng thức.</li>
+          <li><strong>Kỹ thuật thêm bớt tạo nhân tử chung (SOS / Phân tích tổng bình phương):</strong> Biến đổi hiệu hai vế về dạng
+            $$u(a,b,c)(a - b)^2 + v(a,b,c)(b - c)^2 + w(a,b,c)(c - a)^2 \ge 0$$
+            hoặc nhóm các hạng tử theo cặp đối xứng/hoán vị để thấy rõ dấu của hiệu.</li>
+          <li><strong>Bất đẳng thức phụ cho hai/ba biến:</strong> Với $a, b, c \ge 0$, các đánh giá như $\dfrac{1}{x} + \dfrac{1}{y} \ge \dfrac{4}{x + y}$ ($x, y &gt; 0$), $a^2 + b^2 + c^2 \ge \dfrac{(a + b + c)^2}{3}$, và $ab + bc + ca \le \dfrac{(a + b + c)^2}{3}$ được dùng liên tục để rút gọn biểu thức phức tạp về các đại lượng đối xứng cơ bản $a + b + c$, $ab + bc + ca$, $abc$.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 3 -->
+    <section class="chapter-block" id="thcs-ch3">
+      <div class="chapter-badge">CHƯƠNG 3</div>
+      <h2 class="chapter-title">Số học Chuyên sâu</h2>
+
+      <div class="book-subsection" id="thcs-sec3-1">
+        <h3>3.1. Chia hết, Phép chia có dư, Ước – Bội &amp; Nguyên tố cùng nhau</h3>
+        <ul>
+          <li><strong>Thuật toán chia có dư:</strong> Với số nguyên $a$ và số nguyên dương $b$, tồn tại duy nhất cặp số nguyên $q, r$ sao cho $a = bq + r$ với $0 \le r &lt; b$.</li>
+          <li><strong>Tính chất chia hết:</strong> Nếu $m \mid a$ và $m \mid b$... (hay $a \mid m, b \mid m$ với $\gcd(a, b) = 1$) thì $ab \mid m$. Nếu tích $ab$ chia hết cho số nguyên tố $p$ thì ít nhất một trong hai số $a, b$ chia hết cho $p$.</li>
+          <li><strong>Ước chung lớn nhất &amp; Bội chung nhỏ nhất:</strong> Mọi ước chung của $a$ và $b$ đều là ước của $\gcd(a, b)$. Với mọi số nguyên dương $a, b$:
+            $$\gcd(a, b) \cdot \operatorname{lcm}(a, b) = ab$$
+            Hai số nguyên $a, b$ nguyên tố cùng nhau khi $\gcd(a, b) = 1$.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec3-2">
+        <h3>3.2. Số nguyên tố, Hợp số &amp; Số chính phương</h3>
+        <ul>
+          <li><strong>Dấu hiệu nhận biết hợp số:</strong> Để chứng minh $N &gt; 1$ là hợp số, có thể phân tích $N$ thành tích hai số nguyên lớn hơn $1$ hoặc chỉ ra một ước nguyên tố $p$ của $N$ thỏa mãn $p \le \sqrt{N}$.</li>
+          <li><strong>Tính chất số chính phương:</strong>
+            <ul>
+              <li>Số chính phương không bao giờ có chữ số tận cùng là $2, 3, 7, 8$.</li>
+              <li>Khi chia cho $3$ hoặc $4$, số chính phương chỉ có số dư $0$ hoặc $1$.</li>
+              <li>Khi chia cho $8$, số chính phương lẻ dư $1$, số chính phương chẵn dư $0$ hoặc $4$.</li>
+            </ul>
+          </li>
+          <li><strong>Chữ số tận cùng của lũy thừa:</strong> Dựa vào tính tuần hoàn theo chu kỳ của chữ số tận cùng theo số mũ (ví dụ chữ số tận cùng của $2^n, 3^n, 7^n, 8^n$ lặp lại theo chu kỳ $4$).</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec3-3">
+        <h3>3.3. Đồng dư thức &amp; Định lý Fermat nhỏ</h3>
+        <div class="theorybox">
+          <div class="box-heading">Đồng dư thức &amp; Định lý Fermat nhỏ</div>
+          <ul>
+            <li><strong>Quan hệ đồng dư:</strong> Viết $a \equiv b \pmod{m}$ ($m \in \mathbb{N}^*$) khi $a - b$ chia hết cho $m$. Đồng dư thức có tính phản xạ, đối xứng, bắc cầu và bảo toàn dưới phép cộng, trừ, nhân cũng như nâng lên lũy thừa nguyên dương: nếu $a \equiv b \pmod{m}$ và $k \in \mathbb{N}^*$ thì $a^k \equiv b^k \pmod{m}$.</li>
+            <li><strong>Định lý Fermat nhỏ:</strong> Nếu $p$ là số nguyên tố và $a$ là số nguyên không chia hết cho $p$ thì:
+              $$a^{p-1} \equiv 1 \pmod{p}$$
+              Với mọi số nguyên $a$ bất kỳ, ta luôn có $a^p \equiv a \pmod{p}$.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec3-4">
+        <h3>3.4. Phương pháp giải Phương trình nghiệm nguyên</h3>
+        <ul>
+          <li><strong>Đưa về phương trình ước số:</strong> Biến đổi phương trình về dạng $f(x, y) \cdot g(x, y) = k$ với $f, g$ nhận giá trị nguyên, sau đó xét các cặp ước nguyên của $k$.</li>
+          <li><strong>Xét số dư (đồng dư) &amp; Tính chẵn lẻ:</strong> Kiểm tra tính chẵn lẻ hoặc xét theo mô-đun $3, 4, 5, 8, 9$ để loại trường hợp vô nghiệm.</li>
+          <li><strong>Kẹp giá trị (chặn bất đẳng thức):</strong> Đưa biểu thức về dạng tổng các bình phương không âm, hoặc kẹp một biểu thức giữa hai bình phương (hay hai lũy thừa) liên tiếp của các số nguyên.</li>
+          <li><strong>Lùi vô hạn (xuống thang):</strong> Giả sử tồn tại nghiệm nguyên dương (hoặc nghiệm có giá trị nhỏ nhất theo một tiêu chí nào đó), từ đó xây dựng được nghiệm nhỏ hơn nghiêm ngặt, dẫn đến mâu thuẫn.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec3-5">
+        <h3>3.5. Dãy số Nguyên, Đếm Ước &amp; Cấu trúc Số học Nâng cao</h3>
+        <ul>
+          <li><strong>Bài toán chia hết liên tiếp &amp; Tính chất số dư chu kỳ:</strong> Khi xét biểu thức dạng $a^n + b^n$ hoặc $a^n - b^n$, chú ý các hằng đẳng thức chia hết như $a^n - b^n$ luôn chia hết cho $a - b$ với mọi $n \in \mathbb{N}^*$, và $a^{2k+1} + b^{2k+1}$ luôn chia hết cho $a + b$ với mọi $k \in \mathbb{N}$.</li>
+          <li><strong>Số lượng ước nguyên dương &amp; Tổng các ước:</strong> Nếu số nguyên dương $N$ có phân tích tiêu chuẩn $N = p_1^{\alpha_1} p_2^{\alpha_2} \dots p_k^{\alpha_k}$ (với $p_1, \dots, p_k$ là các số nguyên tố phân biệt và $\alpha_i \in \mathbb{N}^*$), thì số ước nguyên dương của $N$ là:
+            $$d(N) = (\alpha_1 + 1)(\alpha_2 + 1)\dots(\alpha_k + 1)$$
+            Đặc biệt, $N$ là số chính phương khi và chỉ khi mọi số mũ $\alpha_i$ đều chẵn (tương đương $d(N)$ lẻ).</li>
+          <li><strong>Tính chất tổng chữ số &amp; Dấu hiệu chia hết theo mô-đun:</strong> Một số nguyên chia hết cho $3$ (hoặc $9$) khi và chỉ khi tổng các chữ số của nó chia hết cho $3$ (hoặc $9$). Hiệu giữa một số nguyên và tổng các chữ số của nó luôn chia hết cho $9$, giúp giải quyết nhanh các bài toán liên quan đến tổng chữ số.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 4 -->
+    <section class="chapter-block" id="thcs-ch4">
+      <div class="chapter-badge">CHƯƠNG 4</div>
+      <h2 class="chapter-title">Hình học phẳng Chuyên sâu</h2>
+
+      <div class="book-subsection" id="thcs-sec4-1">
+        <h3>4.1. Tam giác đồng dạng, Hệ thức lượng &amp; Đường thẳng đặc biệt</h3>
+        <ul>
+          <li><strong>Tam giác đồng dạng &amp; Định lý Thales:</strong> Các trường hợp đồng dạng (g.g, c.g.c, c.c.c) là công cụ trực tiếp để thiết lập tỉ số đoạn thẳng và đẳng thức tích như $AB \cdot CD = AC \cdot BE$.</li>
+          <li><strong>Hệ thức lượng trong tam giác vuông:</strong> Với $\triangle ABC$ vuông tại $A$, đường cao $AH$:
+            $$AB^2 = BH \cdot BC, \quad AC^2 = CH \cdot BC, \quad AH^2 = BH \cdot CH, \quad AB \cdot AC = AH \cdot BC, \quad \frac{1}{AH^2} = \frac{1}{AB^2} + \frac{1}{AC^2}$$</li>
+          <li><strong>Đường phân giác &amp; Các tâm của tam giác:</strong> Tia phân giác trong chia cạnh đối diện thành hai đoạn tỉ lệ với hai cạnh kề; trọng tâm $G$ chia mỗi trung tuyến theo tỉ số $\frac{2}{3}$ tính từ đỉnh; trực tâm $H$ là giao điểm ba đường cao; tâm đường tròn nội tiếp $I$ cách đều ba cạnh; tâm đường tròn ngoại tiếp $O$ cách đều ba đỉnh.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec4-2">
+        <h3>4.2. Đường tròn, Tiếp tuyến, Góc &amp; Tứ giác nội tiếp</h3>
+        <div class="theorybox">
+          <div class="box-heading">Góc với đường tròn, Phương tích &amp; Tứ giác nội tiếp</div>
+          <ul>
+            <li><strong>Góc và tiếp tuyến:</strong> Góc nội tiếp bằng nửa góc ở tâm cùng chắn một cung; góc tạo bởi tia tiếp tuyến và dây cung bằng góc nội tiếp cùng chắn cung đó. Hai tiếp tuyến cắt nhau tại một điểm tạo hai đoạn tiếp tuyến bằng nhau và tia nối điểm đó với tâm là phân giác của góc tạo bởi hai tiếp tuyến.</li>
+            <li><strong>Phương tích cơ bản:</strong> Nếu hai dây cung $AB, CD$ cắt nhau tại $M$ (trong hoặc ngoài đường tròn) thì $MA \cdot MB = MC \cdot MD$. Nếu từ $P$ nằm ngoài đường tròn kẻ tiếp tuyến $PT$ và cát tuyến $PAB$ thì $PT^2 = PA \cdot PB$.</li>
+            <li><strong>Tứ giác nội tiếp:</strong> Dấu hiệu nhận biết thường dùng: tổng hai góc đối bằng $180^\circ$; hai đỉnh kề nhau cùng nhìn đoạn nối hai đỉnh còn lại dưới các góc bằng nhau; góc ngoài tại một đỉnh bằng góc trong tại đỉnh đối diện; bốn điểm cách đều một điểm cố định.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec4-3">
+        <h3>4.3. Thẳng hàng, Đồng quy, Quỹ tích &amp; Cực trị hình học</h3>
+        <ul>
+          <li><strong>Chứng minh thẳng hàng:</strong> Chứng minh góc tạo bởi các tia bằng $180^\circ$; chứng minh cùng nằm trên một đường thẳng đặc biệt (đường kính, đường trung trực, đường thẳng nối các điểm đối xứng/trung điểm); hoặc dùng tính chất cộng góc qua các tứ giác nội tiếp.</li>
+          <li><strong>Chứng minh đồng quy:</strong> Chứng minh ba đường thẳng cùng đi qua một giao điểm xác định (như trực tâm, trọng tâm, tâm đường tròn ngoại tiếp/nội tiếp, trung điểm hoặc chân đường cao).</li>
+          <li><strong>Quỹ tích &amp; Điểm/đường thẳng cố định:</strong> Phân tích yếu tố không đổi của hình (tâm đường tròn cố định, dây cung cố định, góc không đổi, khoảng cách từ một điểm tới đường thẳng cố định không đổi) để suy ra tập hợp điểm hoặc đường thẳng luôn đi qua.</li>
+          <li><strong>Cực trị hình học:</strong> Sử dụng bất đẳng thức tam giác ($MA + MB \ge AB$), quan hệ giữa đường vuông góc và đường xiên, quan hệ giữa dây cung và đường kính / khoảng cách tới tâm để tìm giá trị lớn nhất hoặc nhỏ nhất của đoạn thẳng, góc, chu vi hoặc diện tích.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec4-4">
+        <h3>4.4. Các Mô hình Hình học Đặc trưng trong Đề Chuyên</h3>
+        <ul>
+          <li><strong>Mô hình trực tâm &amp; Điểm đối xứng của trực tâm:</strong> Trong tam giác nhọn $ABC$ trực tâm $H$, các điểm đối xứng với $H$ qua các cạnh $BC, CA, AB$ đều nằm trên đường tròn ngoại tiếp $(ABC)$. Tia $AD$ (đường cao) kéo dài cắt $(ABC)$ tại $K$ thì $BC$ là đường trung trực của $HK$, từ đó suy ra nhiều hệ thức góc và tính chất phân giác.</li>
+          <li><strong>Mô hình tâm đường tròn nội tiếp – bàng tiếp &amp; Đường tròn đi qua $B, I, C$:</strong> Với $\triangle ABC$, tia phân giác $AI$ cắt $(ABC)$ tại $M$ thì $MB = MC = MI$. Nếu $I_a$ là tâm đường tròn bàng tiếp góc $A$ thì $M$ cũng là tâm đường tròn đi qua bốn điểm $B, I, C, I_a$ và $I, B, I_a, C$ tạo thành tứ giác nội tiếp có đường kính $II_a$.</li>
+          <li><strong>Trục đẳng phương, Tiếp tuyến chung &amp; Hàng điểm điều hòa cơ bản:</strong> Trục đẳng phương của hai đường tròn cắt nhau là đường thẳng đi qua hai giao điểm; của hai đường tròn tiếp xúc nhau là tiếp tuyến chung tại tiếp điểm. Trong bài toán cát tuyến – tiếp tuyến, các tích đoạn thẳng như $PA \cdot PB = PC \cdot PD$ thường dẫn đến các tứ giác nội tiếp phụ và tính chất vuông góc/song song.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHƯƠNG 5 -->
+    <section class="chapter-block" id="thcs-ch5">
+      <div class="chapter-badge">CHƯƠNG 5</div>
+      <h2 class="chapter-title">Tổ hợp, Nguyên lý Suy luận &amp; Toán rời rạc</h2>
+
+      <div class="book-subsection" id="thcs-sec5-1">
+        <h3>5.1. Quy tắc đếm, Tổ hợp sơ cấp &amp; Xác suất</h3>
+        <ul>
+          <li><strong>Quy tắc cộng &amp; Quy tắc nhân:</strong> Phân biệt rõ các trường hợp loại trừ nhau (dùng quy tắc cộng hoặc đếm phần bù $N(A) = N(\Omega) - N(\overline{A})$) với các công đoạn thực hiện nối tiếp nhau (dùng quy tắc nhân).</li>
+          <li><strong>Tổ hợp &amp; Xác suất:</strong> Tổ hợp chập $k$ của $n$ phần tử:
+            $$C(n, k) = \binom{n}{k} = \frac{n!}{k!(n - k)!}$$
+            dùng cho các bài toán chọn tập hợp, chọn cặp điểm, lập tam giác hoặc đếm cấu hình không phân biệt thứ tự. Xác suất của biến cố $A$ trong không gian mẫu hữu hạn đồng khả năng: $P(A) = \dfrac{n(A)}{n(\Omega)}$.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec5-2">
+        <h3>5.2. Các nguyên lý suy luận tổ hợp cốt lõi</h3>
+        <div class="theorybox">
+          <div class="box-heading">Ba nguyên lý suy luận kinh điển</div>
+          <ul>
+            <li><strong>Nguyên lý Dirichlet:</strong> Nếu xếp $m$ đối tượng vào $n$ ngăn ($m &gt; n, n \in \mathbb{N}^*$) thì có ít nhất một ngăn chứa từ $\left\lfloor \dfrac{m - 1}{n} \right\rfloor + 1$ đối tượng trở lên. Trong bài toán số học, thường chia các số theo số dư khi chia cho một số nguyên dương $d$; trong hình học, thường chia miền hoặc góc thành các phần nhỏ hơn.</li>
+            <li><strong>Nguyên lý bất biến &amp; Đơn biến:</strong> Tìm đại lượng không đổi (như tính chẵn lẻ của tổng/hiệu, số dư theo mô-đun, màu sắc, số lượng cấu phần) hoặc đại lượng luôn tăng/giảm nghiêm ngặt sau mỗi bước thao tác để chứng minh một trạng thái không thể đạt được hoặc quá trình phải dừng lại.</li>
+            <li><strong>Nguyên lý cực hạn:</strong> Xét phần tử có giá trị lớn nhất hoặc nhỏ nhất (về độ dài, diện tích, số lượng, chỉ số) trong một tập hữu hạn khác rỗng để phản chứng hoặc chỉ ra tính chất đặc biệt của cấu hình cực trị.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec5-2b">
+        <h3>5.2b. Các Dạng Toán Tổ hợp Đặc trưng (Tô màu, Bảng ô vuông, Trò chơi &amp; Đồ thị)</h3>
+        <ul>
+          <li><strong>Tô màu &amp; Phủ bảng ô vuông:</strong> Khi làm việc với bảng ô vuông $m \times n$, tô màu xen kẽ đen – trắng (như bàn cờ vua) giúp so sánh số lượng ô đen và ô trắng mà mỗi quân domino $1 \times 2$ hoặc hình chữ $L$ phủ được. Nếu số ô đen và số ô trắng được phủ không cân bằng theo quy luật bắt buộc thì bảng không thể phủ kín.</li>
+          <li><strong>Trò chơi chiến thuật trên bảng / dãy số / đống sỏi:</strong> Phân tích trạng thái thắng/thua từ trạng thái kết thúc hoặc tìm chiến lược đối xứng/bất biến cho người đi trước hoặc người đi sau (ví dụ: thực hiện thao tác đối xứng qua tâm hoặc giữ bất biến số dư/tổng).</li>
+          <li><strong>Bài toán tập hợp, chia nhóm &amp; quan hệ cặp:</strong> Khi chọn tối đa hoặc tối thiểu phần tử thỏa mãn điều kiện không có hai phần tử nào có tổng/hiệu/tích thuộc một tập cấm, thường chia tập gốc thành các cặp hoặc nhóm rời nhau sao cho mỗi nhóm chỉ lấy được tối đa một (hoặc một số lượng xác định) phần tử.</li>
+        </ul>
+      </div>
+
+      <div class="book-subsection" id="thcs-sec5-3">
+        <h3>5.3. Bảng tra cứu Tổng hợp Dạng bài &amp; Hướng tiếp cận</h3>
+        <div style="overflow-x:auto;">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Dạng bài thường gặp</th>
+                <th>Công cụ / Kỹ thuật trọng tâm</th>
+                <th>Lưu ý trình bày &amp; Lỗi cần tránh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phương trình / Hệ phương trình</strong></td>
+                <td>Điều kiện xác định, liên hợp, đặt ẩn phụ, $S = x + y$, $P = xy$</td>
+                <td>Không quên điều kiện dưới căn và mẫu số; kiểm tra điều kiện $S^2 \ge 4P$ và thử lại nghiệm khi biến đổi hệ quả.</td>
+              </tr>
+              <tr>
+                <td><strong>Bất đẳng thức &amp; Cực trị</strong></td>
+                <td>AM–GM, Cauchy–Schwarz, tách ghép theo điểm rơi</td>
+                <td>Nêu rõ điều kiện tồn tại và chỉ ra cụ thể bộ giá trị dấu bằng xảy ra; tránh đánh giá ngược chiều bất đẳng thức.</td>
+              </tr>
+              <tr>
+                <td><strong>Số học &amp; Nghiệm nguyên</strong></td>
+                <td>Chia hết, đồng dư ($\bmod\ 3, 4, 8$), kẹp bình phương, phân tích tích</td>
+                <td>Xét đầy đủ các trường hợp nhỏ (như $p = 2, 3$ với số nguyên tố) trước khi lập luận cho trường hợp tổng quát.</td>
+              </tr>
+              <tr>
+                <td><strong>Hình học phẳng</strong></td>
+                <td>Tứ giác nội tiếp, tam giác đồng dạng, phương tích, quỹ tích</td>
+                <td>Trình bày rõ chứng minh tứ giác nội tiếp và góc bằng nhau; phân đủ trường hợp vị trí điểm nếu bài toán không cố định thứ tự.</td>
+              </tr>
+              <tr>
+                <td><strong>Tổ hợp &amp; Suy luận</strong></td>
+                <td>Dirichlet, bất biến, cực hạn, phản chứng, đếm phần bù</td>
+                <td>Định nghĩa rõ “đối tượng” và “ngăn/nhóm” khi dùng Dirichlet; chỉ ra rõ ràng đại lượng bất biến/đơn biến sau mỗi bước.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

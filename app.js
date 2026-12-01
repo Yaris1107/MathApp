@@ -418,7 +418,7 @@
     let targetPane = qs('#' + tabId);
     if (targetPane) targetPane.classList.add('active');
 
-    const targetBtn = btn || (window.event && window.event.currentTarget) || qs(`.tab-btn[onclick*="${tabId}"]`);
+    const targetBtn = btn || (window.event && window.event.currentTarget) || qs(`.tab-btn[onclick*="'${tabId}'"]`);
     if (targetBtn) targetBtn.classList.add('active');
     window.refreshModuleNavigation();
 
@@ -439,6 +439,8 @@
     const isAdmission = tabId === 'tab-admission';
     if (qs('#admissionFilterPills')) qs('#admissionFilterPills').style.display = isAdmission ? 'flex' : 'none';
     if (qs('#sidebar-admission')) qs('#sidebar-admission').style.display = isAdmission ? 'block' : 'none';
+    const isAdmissionMaterials = tabId === 'tab-admission-materials';
+    if (qs('#sidebar-admission-materials')) qs('#sidebar-admission-materials').style.display = isAdmissionMaterials ? 'block' : 'none';
     const isGradeCatalog = ['tab-olympic30', 'tab-duyenhai'].includes(tabId);
     ['olympic30', 'duyenhai'].forEach(key => {
       if (qs('#sidebar-' + key)) qs('#sidebar-' + key).style.display = tabId === 'tab-' + key ? 'block' : 'none';
@@ -455,7 +457,7 @@
     const sbTst = qs('#sidebar-tst');
     const sbHistory = qs('#sidebar-history');
 
-    if (sbDanang) sbDanang.style.display = (!isM && !isT && !isH && !isV && !isO && !isGradeCatalog && !isSupport && !isCoach && !isAdmission && !isUniversity && !isUniversityMaterials && !isBooks && !isTopics) ? 'block' : 'none';
+    if (sbDanang) sbDanang.style.display = (!isM && !isT && !isH && !isV && !isO && !isGradeCatalog && !isSupport && !isCoach && !isAdmission && !isAdmissionMaterials && !isUniversity && !isUniversityMaterials && !isBooks && !isTopics) ? 'block' : 'none';
     if (sbMock) sbMock.style.display = isM ? 'block' : 'none';
     if (sbTst) sbTst.style.display = isT ? 'block' : 'none';
     if (sbHistory) sbHistory.style.display = isH ? 'block' : 'none';
