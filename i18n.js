@@ -370,6 +370,10 @@
     const heroSlogan = document.querySelector('.hero-slogan');
     if (heroSlogan) setNodeText(heroSlogan, 'Hiểu sâu bản chất · Rèn tư duy sắc bén · Vững bước đến kỳ thi lớn.', UI_TRANSLATIONS.en.heroSlogan, isEn);
     const statLabels = {
+      primary: ['🌱 Tiểu học', '🌱 Primary school'],
+      admission: ['🎓 Đề thi vào lớp 10 chuyên', '🎓 Grade-10 specialized exams'],
+      danang: ['📚 Tài liệu chuyên đề VMO', '📚 VMO topic materials'],
+      topics: ['🏷️ Đề theo chuyên đề', '🏷️ Problems by topic'],
       mock: ['🎯 Bộ đề thi thử VMO', '🎯 VMO practice exams'],
       support: ['🧩 Hỗ trợ giải toán', '🧩 Problem-solving support'],
       tst: ['🏛️ Đề TST', '🏛️ TST exams'],
@@ -377,14 +381,22 @@
       olympic: ['🌐 Đề IMO–Olympic', '🌐 IMO–Olympiad exams'],
       regional: ['🗂️ Đề Đà Nẵng–Quảng Nam', '🗂️ Da Nang–Quang Nam exams'],
       olympic30: ['🏅 Đề Olympic 30/4', '🏅 April 30 Olympiad exams'],
-      duyenhai: ['🌊 Đề Duyên hải miền Bắc', '🌊 Northern Coastal exams']
+      duyenhai: ['🌊 Đề Duyên hải miền Bắc', '🌊 Northern Coastal exams'],
+      'university-materials': ['📚 Tài liệu Toán–Đại học', '📚 University math materials'],
+      books: ['📖 Sách học', '📖 Textbooks'],
+      university: ['🎓 Đại học', '🎓 University exams']
     };
     document.querySelectorAll('[data-hero-stat-label]').forEach(node => {
       const labels = statLabels[node.dataset.heroStatLabel];
       if (labels) node.textContent = labels[isEn ? 1 : 0];
     });
     document.querySelectorAll('[data-stat-unit]').forEach(node => {
-      node.textContent = node.dataset.statUnit === 'support' ? (isEn ? 'problems' : 'bài toán') : (isEn ? 'exams' : 'đề');
+      const key = node.dataset.statUnit;
+      if (key === 'support') node.textContent = isEn ? 'problems' : 'bài toán';
+      else if (key === 'university-materials') node.textContent = isEn ? 'courses' : 'học phần';
+      else if (key === 'books') node.textContent = isEn ? 'books' : 'sách';
+      else if (key === 'danang') node.textContent = isEn ? 'chapters' : 'chương';
+      else node.textContent = isEn ? 'exams' : 'đề';
     });
     const statNote = document.querySelector('.hero-stat-note');
     if (statNote?.firstChild) statNote.firstChild.textContent = isEn ? 'Each exam day counts as one exam. ' : 'Mỗi đề/ngày thi được tính là một đề. ';

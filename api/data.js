@@ -540,6 +540,12 @@ export default async function handler(req, res) {
       }
 
       if (resource === 'home_stats') {
+        if (process.env.MONGODB_URI) {
+          try {
+            const { ensureAdmissionSeedData } = await import('../lib/admission-seed.js');
+            await ensureAdmissionSeedData(db);
+          } catch {}
+        }
         // Chỉ lấy khóa định danh và số ví dụ từ MongoDB để hiển thị thống kê.
         // Không tải problems/nội dung đề, nên request này vẫn nhẹ.
         const homeExamFilter = {

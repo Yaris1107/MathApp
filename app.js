@@ -22,6 +22,30 @@
   const mobileWidth = window.matchMedia?.('(max-width: 680px)') || { matches: false };
   let focusBeforeToc = null;
 
+  const HERO_LEVEL_CHIPS = {
+    primary: ['primary', 'support'],
+    lower_secondary: ['admission', 'support'],
+    upper_secondary: ['mock', 'support', 'tst', 'vmo', 'olympic', 'regional', 'olympic30', 'duyenhai'],
+    university: ['university-materials', 'books', 'university', 'support']
+  };
+  const HERO_CHIP_META = {
+    primary: { module: 'primary', vi: '🌱 Tiểu học', en: '🌱 Primary school', unitVi: 'đề', unitEn: 'exams' },
+    admission: { module: 'admission', vi: '🎓 Đề thi vào lớp 10 chuyên', en: '🎓 Grade-10 specialized exams', unitVi: 'đề', unitEn: 'exams' },
+    mock: { module: 'mock', vi: '🎯 Bộ đề thi thử VMO', en: '🎯 VMO practice exams', unitVi: 'đề', unitEn: 'exams' },
+    support: { module: 'support', vi: '🧩 Hỗ trợ giải toán', en: '🧩 Problem-solving support', unitVi: 'bài toán', unitEn: 'problems' },
+    tst: { module: 'tst', vi: '🏛️ Đề TST', en: '🏛️ TST exams', unitVi: 'đề', unitEn: 'exams' },
+    vmo: { module: 'vmo', vi: '🇻🇳 Đề VMO', en: '🇻🇳 VMO exams', unitVi: 'đề', unitEn: 'exams' },
+    olympic: { module: 'olympic', vi: '🌐 Đề IMO–Olympic', en: '🌐 IMO–Olympiad exams', unitVi: 'đề', unitEn: 'exams' },
+    regional: { module: 'history', vi: '🗂️ Đề Đà Nẵng–Quảng Nam', en: '🗂️ Da Nang–Quang Nam exams', unitVi: 'đề', unitEn: 'exams' },
+    olympic30: { module: 'olympic30', vi: '🏅 Đề Olympic 30/4', en: '🏅 April 30 Olympiad exams', unitVi: 'đề', unitEn: 'exams' },
+    duyenhai: { module: 'duyenhai', vi: '🌊 Đề Duyên hải miền Bắc', en: '🌊 Northern Coastal exams', unitVi: 'đề', unitEn: 'exams' },
+    'university-materials': { module: 'university-materials', vi: '📚 Tài liệu Toán–Đại học', en: '📚 University math materials', unitVi: 'học phần', unitEn: 'courses' },
+    books: { module: 'books', vi: '📖 Sách học', en: '📖 Textbooks', unitVi: 'sách', unitEn: 'books' },
+    university: { module: 'university', vi: '🎓 Đại học', en: '🎓 University exams', unitVi: 'đề', unitEn: 'exams' }
+  };
+  let latestHeroStats = {};
+  let latestSupportScope = '';
+
   function syncStickyOffset() {
     const controls = qs('.controls-sticky');
     const controlsHidden = document.body.classList.contains('controls-hidden');
@@ -112,6 +136,7 @@
     if(select){select.setAttribute('aria-label',en?'Education level':'Cấp học');[...select.options].forEach(o=>{o.hidden=!grants.includes(o.value);o.disabled=o.hidden;o.textContent=levelNames[o.value][en?1:0];});select.value=navigationLevel;select.disabled=!grants.length;}
     qs('.education-level-bar')?.setAttribute('aria-label',en?'Education level':'Cấp học');
     const summary=qs('#educationAccessSummary');if(summary)summary.classList.toggle('levels-assigned',!!grants.length);
+    renderHeroStatsForLevel(navigationLevel);
   }
   window.chooseEducationLevel=async level=>{
     const control=qs(`.education-level-button[data-education-level="${level}"]`);
@@ -184,11 +209,76 @@
     });
   }
 
+  function renderHeroStatsForLevel(level) {
+    const container = qs('.hero-stats');
+    if (!container) return;
+    // Preserve custom/standalone test harnesses that don't have level buttons
+    if (!qs('.education-level-button') && !qs('#moduleNavigation [data-navigation-level]')) return;
+
+    const targetLevel = HERO_LEVEL_CHIPS[level] ? level : 'upper_secondary';
+    const policy = window.MathAppEducation;
+    const user = window.VMOAuth?.getSession?.();
+    const isEn = window.currentLang === 'en';
+
+    const desiredKeys = HERO_LEVEL_CHIPS[targetLevel].filter(key => {
+      const meta = HERO_CHIP_META[key];
+      return meta && (!policy || policy.moduleAllowed(user, meta.module));
+    });
+
+    const currentKeys = [...container.querySelectorAll('.stat-chip [data-catalog-stat]')].map(n => n.dataset.catalogStat);
+    const sameOrder = currentKeys.length === desiredKeys.length && currentKeys.every((k, i) => k === desiredKeys[i]);
+
+    if (!sameOrder) {
+      container.replaceChildren();
+      for (const key of desiredKeys) {
+        const meta = HERO_CHIP_META[key];
+        const chip = document.createElement('div');
+        chip.className = 'stat-chip';
+
+        const label = document.createElement('span');
+        label.className = 'label';
+        label.dataset.heroStatLabel = key;
+        label.textContent = isEn ? meta.en : meta.vi;
+
+        const valWrap = document.createElement('span');
+        valWrap.className = 'stat-value';
+
+        const num = document.createElement('span');
+        num.className = 'num';
+        num.dataset.catalogStat = key;
+        num.textContent = latestHeroStats[key] ?? '—';
+        if (key === 'support' && latestSupportScope) num.dataset.scope = latestSupportScope;
+
+        const unit = document.createElement('span');
+        unit.className = 'stat-unit';
+        unit.dataset.statUnit = key;
+        unit.textContent = isEn ? meta.unitEn : meta.unitVi;
+
+        valWrap.append(num, unit);
+        chip.append(label, valWrap);
+        container.append(chip);
+      }
+    } else {
+      desiredKeys.forEach(key => {
+        const meta = HERO_CHIP_META[key];
+        const label = container.querySelector(`[data-hero-stat-label="${key}"]`);
+        if (label) label.textContent = isEn ? meta.en : meta.vi;
+        const unit = container.querySelector(`[data-stat-unit="${key}"]`);
+        if (unit) unit.textContent = isEn ? meta.unitEn : meta.unitVi;
+        const num = container.querySelector(`[data-catalog-stat="${key}"]`);
+        if (num && latestHeroStats[key] !== undefined) num.textContent = latestHeroStats[key];
+      });
+    }
+    container.dataset.chipCount = String(desiredKeys.length);
+  }
+  window.renderHeroStatsForLevel = renderHeroStatsForLevel;
+
   function formatCount(value) {
     return String(Math.max(0, Number(value) || 0)).padStart(2, '0');
   }
 
   function renderCatalogStats(values) {
+    Object.assign(latestHeroStats, values);
     Object.entries(values).forEach(([key, value]) => {
       qsa(`[data-catalog-stat="${key}"]`).forEach(node => {
         node.textContent = String(value);
@@ -237,13 +327,18 @@
         olympic: formatCount(stats.examCounts?.['imo-olympic']),
         olympic30: formatCount(stats.examCounts?.['olympic-30-4']),
         duyenhai: formatCount(stats.examCounts?.['duyen-hai-bac']),
+        admission: formatCount(stats.examCounts?.['specialized-admission']),
+        university: formatCount(stats.examCounts?.university),
+        primary: formatCount(stats.examCounts?.primary),
+        'university-materials': formatCount(stats.universityMaterialsCount ?? 10),
+        books: formatCount(stats.booksCount ?? 1),
         mockSets: formatCount(mock.sets)
       });
     };
 
     // A dash means unavailable/loading; zero is reserved for a successful count.
     qs('.hero-stats')?.setAttribute('aria-busy', 'true');
-    const databaseKeys = ['mock', 'support', 'tst', 'vmo', 'olympic', 'regional', 'olympic30', 'duyenhai', 'mockSets', 'examples'];
+    const databaseKeys = ['mock', 'support', 'tst', 'vmo', 'olympic', 'regional', 'olympic30', 'duyenhai', 'admission', 'university', 'primary', 'university-materials', 'books', 'mockSets', 'examples'];
     renderCatalogStats(Object.fromEntries(databaseKeys.map(key => [key, '—'])));
     renderCatalogStats({ chapters: formatCount(stats.chapters), theory: formatCount(stats.theory) });
     if (!window.VMODataService?.getHomeStats) { qs('.hero-stats')?.setAttribute('aria-busy', 'false'); return; }
@@ -253,8 +348,11 @@
       if (version !== catalogStatsVersion) return;
       stats.examCounts = databaseStats?.examCounts;
       stats.standaloneProblems = databaseStats?.standaloneProblems;
+      stats.universityMaterialsCount = databaseStats?.universityMaterialsCount;
+      stats.booksCount = databaseStats?.booksCount;
+      latestSupportScope = databaseStats?.supportScope === 'all' ? 'all' : 'own';
       const supportCount = qs('.hero-stats [data-catalog-stat="support"]');
-      if (supportCount) supportCount.dataset.scope = databaseStats?.supportScope === 'all' ? 'all' : 'own';
+      if (supportCount) supportCount.dataset.scope = latestSupportScope;
       const scopeNote = qs('#supportStatsScope');
       const all = databaseStats?.supportScope === 'all';
       if (scopeNote) scopeNote.textContent = window.currentLang === 'en' ? (all ? 'Standalone problems: all accounts.' : 'Standalone problems: your account.') : (all ? 'Bài toán riêng lẻ: toàn hệ thống.' : 'Bài toán riêng lẻ: của bạn.');
@@ -770,8 +868,9 @@
     }
     qsa('.hero-stats [data-catalog-stat]').forEach(node => {
       const key = node.dataset.catalogStat;
-      const module = { support: 'support', mockSets: 'mock', tst: 'tst', vmo: 'vmo', olympic: 'olympic', regional: 'history', olympic30: 'olympic30', duyenhai: 'duyenhai' }[key];
-      if (module) { node.parentElement.hidden = !policy.moduleAllowed(user, module);node.parentElement.style.display = node.parentElement.hidden ? 'none' : ''; }
+      const module = { support: 'support', mock: 'mock', mockSets: 'mock', tst: 'tst', vmo: 'vmo', olympic: 'olympic', regional: 'history', olympic30: 'olympic30', duyenhai: 'duyenhai', admission: 'admission', primary: 'primary', university: 'university', 'university-materials': 'university-materials', books: 'books' }[key];
+      const chip = node.closest('.stat-chip') || node.parentElement;
+      if (module && chip) { chip.hidden = !policy.moduleAllowed(user, module); chip.style.display = chip.hidden ? 'none' : ''; }
     });
     window.refreshModuleNavigation?.();
     document.body.classList.remove('controls-hidden');

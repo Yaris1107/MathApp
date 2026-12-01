@@ -133,5 +133,40 @@ for (const language of ['en', 'vi', 'en', 'vi']) {
   assert.match(page.title, /MathApp/);
   assert.doesNotMatch(page.querySelector('.hero').textContent, /Trần Hoàng Kiên|VMO ĐÀ NẴNG 2026/);
 }
+// Switching education levels updates .hero-stats to show the corresponding level's sections and counts.
+builtDom.window.eval(fs.readFileSync(path.join(root, 'education_access.js'), 'utf8'));
+builtDom.window.VMOAuth = { getSession: () => ({ role: 'admin', username: 'admin' }) };
+builtDom.window.VMODataService = {
+  getHomeStats: async () => ({
+    examCounts: { 'vmo-mock': 22, 'tst-national': 77, 'vmo-official': 20, 'imo-olympic': 8, 'history-dn-qn': 22, 'olympic-30-4': 15, 'duyen-hai-bac': 5, 'specialized-admission': 75, university: 12, primary: 4 },
+    standaloneProblems: 9,
+    universityMaterialsCount: 10,
+    booksCount: 1,
+    supportScope: 'all'
+  })
+};
+builtDom.window.eval(fs.readFileSync(path.join(root, 'app.js'), 'utf8'));
+await builtDom.window.refreshVMOCatalogStats();
+await builtDom.window.chooseEducationLevel('lower_secondary');
+assert.deepEqual(
+  [...builtDom.window.document.querySelectorAll('.hero-stats [data-catalog-stat]')].map(n => n.dataset.catalogStat),
+  ['admission', 'support']
+);
+assert.equal(builtDom.window.document.querySelector('.hero-stats [data-catalog-stat="admission"]').textContent, '75');
+await builtDom.window.chooseEducationLevel('university');
+assert.deepEqual(
+  [...builtDom.window.document.querySelectorAll('.hero-stats [data-catalog-stat]')].map(n => n.dataset.catalogStat),
+  ['university-materials', 'books', 'university', 'support']
+);
+assert.equal(builtDom.window.document.querySelector('.hero-stats [data-catalog-stat="university-materials"]').textContent, '10');
+assert.equal(builtDom.window.document.querySelector('.hero-stats [data-catalog-stat="university"]').textContent, '12');
+await builtDom.window.chooseEducationLevel('primary');
+assert.deepEqual(
+  [...builtDom.window.document.querySelectorAll('.hero-stats [data-catalog-stat]')].map(n => n.dataset.catalogStat),
+  ['primary', 'support']
+);
+assert.equal(builtDom.window.document.querySelector('.hero-stats [data-catalog-stat="primary"]').textContent, '04');
+await builtDom.window.chooseEducationLevel('upper_secondary');
+assert.equal(builtDom.window.document.querySelectorAll('.hero-stats .stat-chip').length, 8);
 builtDom.window.close();
 console.log('catalog-stats tests passed');
