@@ -408,6 +408,11 @@
     if (heroStats) heroStats.setAttribute('aria-label', isEn ? 'Exam and problem library statistics' : 'Thống kê kho đề và bài toán');
     const brandTag = document.querySelector('.app-topbar-brand .brand-tag');
     if (brandTag) brandTag.textContent = isEn ? 'Advanced math & Olympiads' : 'Toán chuyên & Olympic';
+    const tourBtn = document.getElementById('btnStartTour');
+    if (tourBtn) {
+      tourBtn.textContent = isEn ? '🧭 User Guide' : '🧭 Hướng dẫn';
+      tourBtn.title = isEn ? 'Interactive step-by-step user guide' : 'Hướng dẫn sử dụng web từng bước';
+    }
 
     // 3. Thanh Tab Navigation (Định vị chính xác theo ID và hành vi onclick, không dùng chỉ mục mảng)
     const tabMap = [
